@@ -5,7 +5,6 @@ import AboutSources from "./AboutSources.vue";
 <template>
   <main id="main-content" class="about-main" tabindex="-1">
     <header class="about-heading">
-      <p class="about-eyebrow">星布谷地 · 资料手册</p>
       <h1>关于 Petit</h1>
       <p class="about-intro">
         一个非官方的《星布谷地》资料站，方便玩家查阅游戏信息。目前提供菜谱速查。
@@ -27,50 +26,43 @@ import AboutSources from "./AboutSources.vue";
 .about-main {
   max-width: 880px;
   margin: 0 auto;
-  padding: 2.8rem 48px 3rem;
+  padding: 3rem 48px;
 }
 .about-heading {
-  margin-bottom: 2rem;
-}
-.about-eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  color: var(--petit-color-foreground-muted);
+  margin-bottom: 2.5rem;
 }
 .about-heading h1 {
-  margin-top: 0.8rem;
-  color: var(--petit-color-foreground-heading);
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
-  font-weight: 800;
+  color: var(--petit-color-foreground);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
   letter-spacing: -0.04em;
+  line-height: 1.3;
 }
 .about-intro {
-  margin-top: 0.9rem;
-  font-size: 0.9rem;
-  line-height: 1.9;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.75;
 }
 .copyright-note {
-  padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 25%, transparent);
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
 }
 .copyright-note h2 {
-  font-size: 1rem;
-  font-weight: 750;
-  color: var(--petit-color-foreground-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--petit-color-foreground);
 }
 .copyright-note p {
-  margin-top: 0.6rem;
-  font-size: 0.8rem;
-  line-height: 1.9;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
   color: var(--petit-color-foreground-muted);
 }
 .back-to-home {
   display: inline-block;
-  margin-top: 1.5rem;
-  padding: 0.6rem 0;
+  margin-top: 2rem;
+  padding: 0.5rem 0;
   color: var(--petit-color-link);
-  font-size: 0.83rem;
+  font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 4px;
 }

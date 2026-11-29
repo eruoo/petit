@@ -17,15 +17,15 @@ defineProps<{ quality?: RecipeQuality }>();
 .quality-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   color: var(--dish-quality-foreground, var(--petit-color-foreground-muted));
-  font-size: 0.68rem;
-  line-height: 1.6;
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 .quality-badge::before {
   content: "";
-  width: 0.4rem;
-  height: 0.4rem;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;

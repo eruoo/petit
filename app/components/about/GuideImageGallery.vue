@@ -42,7 +42,7 @@ function imageDateLabel(source: RecipeSource) {
         />
       </a>
       <figcaption>
-        {{ source.creator }} · 图片日期 {{ imageDateLabel(source) }} · 点击图片放大 ·
+        {{ source.creator }} · 图片日期 {{ imageDateLabel(source) }} ·
         <a :href="imageUrl" target="_blank" rel="noopener">打开原图</a>
       </figcaption>
     </figure>
@@ -59,7 +59,7 @@ function imageDateLabel(source: RecipeSource) {
 .guide-image-link {
   display: block;
   border: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 25%, transparent);
-  border-radius: 0.5rem;
+  border-radius: var(--petit-radius-sm);
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -70,9 +70,9 @@ function imageDateLabel(source: RecipeSource) {
 }
 .recipe-guide figcaption,
 p {
-  margin-top: 0.65rem;
+  margin-top: 0.75rem;
   color: var(--petit-color-foreground-muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.7;
 }
 .recipe-guide figcaption a {

@@ -28,10 +28,12 @@ import SiteFooter from "../components/site/SiteFooter.vue";
   left: 1rem;
   top: 0.5rem;
   transform: translateY(-160%);
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 1rem;
   background: var(--petit-color-primary);
   color: var(--petit-color-on-primary);
   border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .skip-link:focus {
   transform: translateY(0);
