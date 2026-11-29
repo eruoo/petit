@@ -84,39 +84,37 @@ const taptapPosts = [
 
 <style scoped>
 .about-sources > section + section {
-  padding-top: 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 25%, transparent);
-  margin-top: 1.75rem;
+  margin-top: 2.5rem;
 }
 .about-sources h2 {
-  font-size: 1rem;
-  font-weight: 750;
-  color: var(--petit-color-foreground-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--petit-color-foreground);
 }
 .about-sources p {
-  margin-top: 0.6rem;
-  font-size: 0.83rem;
-  line-height: 1.9;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
 }
 .source-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
-  margin-top: 0.6rem;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
 }
 .source-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
   color: var(--petit-color-link);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .source-links svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
 }
 </style>

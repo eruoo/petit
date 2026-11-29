@@ -34,15 +34,15 @@ const freeCookingNotes = primaryRecipeSource.notes.filter(
 
 <style scoped>
 .effect-evidence {
-  margin-top: 0.8rem;
-  font-size: 0.8rem;
-  line-height: 1.8;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 .effect-evidence p + p {
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
 }
 .evidence-note {
   color: var(--petit-color-foreground-muted);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 </style>

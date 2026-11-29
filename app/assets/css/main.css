@@ -3,7 +3,8 @@
 
 @layer base {
   body {
-    @apply bg-petit-background text-petit-foreground antialiased;
+    @apply bg-petit-background antialiased;
+    color: var(--petit-color-foreground-heading);
   }
 }
 
@@ -67,8 +68,8 @@
     border-radius: 0.5rem;
     background: var(--petit-color-primary);
     color: var(--petit-color-on-primary);
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.875rem;
+    font-weight: 600;
     transition: background 0.15s ease;
   }
   .primary-button:hover {

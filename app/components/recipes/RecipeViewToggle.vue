@@ -31,21 +31,22 @@ const options = [
 .view-toggle {
   display: inline-flex;
   flex-shrink: 0;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 4px;
   border: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 25%, transparent);
-  border-radius: 0.6rem;
+  border-radius: var(--petit-radius-sm);
 }
 .view-toggle button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  min-height: 38px;
-  padding: 0.4rem 0.65rem;
-  border-radius: 0.35rem;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
   color: var(--petit-color-foreground-muted);
-  font-size: 0.73rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   transition: background 0.15s ease;
 }
 .view-toggle button:hover {
@@ -54,7 +55,7 @@ const options = [
 .view-toggle button[aria-pressed="true"] {
   background: var(--petit-color-primary);
   color: var(--petit-color-on-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 .view-toggle svg {
   width: 16px;

@@ -89,7 +89,7 @@ function restoreFocus(event: Event) {
   max-height: min(880px, calc(100svh - 64px));
   display: flex;
   flex-direction: column;
-  border-radius: 18px;
+  border-radius: var(--petit-radius-lg);
   background: var(--petit-color-background);
   box-shadow: 0 24px 90px rgb(37 42 40 / 22%);
   overflow: hidden;
@@ -105,13 +105,14 @@ function restoreFocus(event: Event) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.8rem 2rem 1.5rem;
+  padding: 1.5rem 2rem;
   border-bottom: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 22%, transparent);
 }
 .detail-image {
   width: 112px;
   flex: 0 0 112px;
   align-self: center;
+  --recipe-image-radius: var(--petit-radius-md);
 }
 .dialog-heading {
   flex: 1;
@@ -119,16 +120,16 @@ function restoreFocus(event: Event) {
 }
 .dialog-eyebrow {
   color: var(--petit-color-foreground-muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.07em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
 }
 .dialog-title {
-  margin-top: 0.55rem;
-  font-size: clamp(1.3rem, 4vw, 1.7rem);
-  font-weight: 800;
-  color: var(--petit-color-foreground-heading);
-  letter-spacing: -0.035em;
-  line-height: 1.45;
+  margin: 0.25rem 0;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 700;
+  color: var(--petit-color-foreground);
+  letter-spacing: -0.03em;
+  line-height: 1.4;
 }
 .dialog-close {
   flex-shrink: 0;
@@ -181,18 +182,19 @@ function restoreFocus(event: Event) {
     bottom: 0;
     width: 100%;
     max-height: 92svh;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--petit-radius-lg) var(--petit-radius-lg) 0 0;
   }
   .dialog-header {
-    padding: 1.4rem 1.25rem 1.2rem;
-    gap: 0.8rem;
+    padding: 1.25rem 1.25rem 1rem;
+    gap: 0.75rem;
   }
   .detail-image {
     width: 76px;
     flex-basis: 76px;
+    --recipe-image-radius: var(--petit-radius-sm);
   }
   .dialog-body {
-    padding: 1.35rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+    padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
   }
 }
 </style>

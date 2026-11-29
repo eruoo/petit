@@ -47,8 +47,8 @@ const slots = computed(() =>
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0;
-  font-size: 0.84rem;
+  gap: 0.25rem 0;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 .ingredient-slot {
@@ -58,11 +58,11 @@ const slots = computed(() =>
 .ingredient-value {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .ingredient-value[data-quality] {
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.3rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
   color: var(--ingredient-quality-foreground);
   background: var(--ingredient-quality-background);
 }
@@ -79,14 +79,14 @@ const slots = computed(() =>
   --ingredient-quality-foreground: #805719;
 }
 .ingredient-quality-label {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 .ingredient-slot + .ingredient-slot::before {
   content: "+";
   color: var(--petit-color-foreground-muted);
-  font-size: 0.7rem;
-  margin: 0 0.4rem;
+  font-size: 0.75rem;
+  margin: 0 0.5rem;
 }
 .uncertain .ingredient-text {
   color: var(--petit-color-warning);
@@ -100,7 +100,7 @@ const slots = computed(() =>
 }
 .expanded .ingredient-slot {
   gap: 1rem;
-  padding: 0.85rem 0;
+  padding: 0.75rem 0;
   border-bottom: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 16%, transparent);
 }
 .expanded .ingredient-slot::before {
@@ -108,12 +108,12 @@ const slots = computed(() =>
 }
 .slot-index {
   color: var(--petit-color-foreground-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 .slot-status {
   margin-left: auto;
   color: var(--petit-color-warning);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 </style>

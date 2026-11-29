@@ -69,7 +69,7 @@ const regionStyle = computed(() => {
   aspect-ratio: 1;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 16%;
+  border-radius: var(--recipe-image-radius, var(--petit-radius-sm));
   background: var(--dish-quality-background, var(--petit-color-surface-hover));
 }
 .recipe-image > img {
@@ -89,9 +89,9 @@ const regionStyle = computed(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   color: var(--petit-color-foreground-muted);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 .image-placeholder svg {
   width: 24px;

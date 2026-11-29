@@ -41,11 +41,7 @@ async function restoreFocus() {
   <div class="recipe-app">
     <main id="main-content" class="app-main" tabindex="-1">
       <div class="page-heading">
-        <div>
-          <p class="page-eyebrow">星布谷地 · 烹饪速查</p>
-          <h1>菜谱速查</h1>
-          <p class="page-description">按菜名、食材、词条与烹饪方式查找配方。</p>
-        </div>
+        <h1>菜谱速查</h1>
       </div>
       <div class="browser-layout">
         <div class="search-controls">
@@ -116,36 +112,25 @@ async function restoreFocus() {
 .app-main {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 3.2rem 48px 3rem;
+  padding: 3rem 48px;
 }
 .page-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 3.4rem;
-}
-.page-eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  color: var(--petit-color-foreground-muted);
+  margin-bottom: 2.5rem;
 }
 .page-heading h1 {
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  color: var(--petit-color-foreground-heading);
-  margin-top: 0.7rem;
-  line-height: 1.4;
-}
-.page-description {
-  font-size: 0.85rem;
-  color: var(--petit-color-foreground-muted);
-  margin-top: 0.65rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--petit-color-foreground);
+  line-height: 1.3;
 }
 .browser-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.5rem;
   align-items: start;
 }
 .results {
@@ -162,7 +147,7 @@ async function restoreFocus() {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  margin: 0.6rem 0 0.9rem;
+  margin: 0 0 1rem;
 }
 .results-actions {
   display: flex;
@@ -170,41 +155,44 @@ async function restoreFocus() {
   gap: 1rem;
 }
 .results-toolbar h2 {
-  font-size: 0.83rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--petit-color-foreground);
 }
 .results-toolbar h2 strong {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 700;
   margin-right: 0.25rem;
   font-variant-numeric: tabular-nums;
 }
 .search-label {
   margin-left: 0.75rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 400;
   color: var(--petit-color-foreground-muted);
 }
 .sort-label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--petit-color-foreground-muted);
 }
 .sort-label select {
-  min-height: 38px;
-  padding: 0.4rem 0.3rem;
+  min-height: 40px;
+  padding: 0.5rem 0.25rem;
   background: transparent;
   color: var(--petit-color-foreground);
   cursor: pointer;
-  font-size: 0.76rem;
+  font-size: 0.875rem;
 }
 .results-footer {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.8rem;
+  padding-top: 2rem;
   color: var(--petit-color-foreground-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 .results-footer a {
   color: var(--petit-color-link);
@@ -213,28 +201,21 @@ async function restoreFocus() {
 }
 @media (max-width: 900px) {
   .app-main {
-    padding: 2.3rem 24px 2.5rem;
-  }
-  .page-heading {
-    margin-bottom: 2.5rem;
-  }
-}
-@media (max-width: 600px) {
-  .app-main {
-    padding-top: 1.9rem;
-  }
-  .page-heading h1 {
-    font-size: 1.85rem;
-  }
-  .page-description {
-    font-size: 0.78rem;
+    padding: 2rem 24px 2.5rem;
   }
   .page-heading {
     margin-bottom: 2rem;
   }
+}
+@media (max-width: 600px) {
+  .app-main {
+    padding-top: 2rem;
+  }
+  .page-heading {
+    margin-bottom: 1.5rem;
+  }
   .results-toolbar {
-    margin-top: 0.2rem;
-    gap: 0.6rem;
+    gap: 0.75rem;
   }
   .results-actions {
     width: 100%;

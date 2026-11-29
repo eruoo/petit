@@ -44,10 +44,10 @@ defineProps<{ disabled: boolean }>();
   min-height: 44px;
   padding: 0.5rem 1rem;
   border: 1px solid color-mix(in srgb, var(--petit-color-border-strong) 25%, transparent);
-  border-radius: 0.6rem;
+  border-radius: var(--petit-radius-sm);
   color: var(--petit-color-foreground-muted);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -58,6 +58,7 @@ defineProps<{ disabled: boolean }>();
   border-color: var(--petit-color-primary);
   background: var(--petit-color-primary);
   color: var(--petit-color-on-primary);
+  font-weight: 600;
 }
 .category-input:focus-visible + .category-label {
   outline: 2px solid var(--petit-color-foreground);
@@ -66,6 +67,11 @@ defineProps<{ disabled: boolean }>();
 .category-filter:disabled .category-label {
   cursor: wait;
   opacity: 0.65;
+}
+@media (max-width: 768px) {
+  .category-label {
+    padding-inline: 0.75rem;
+  }
 }
 @media (max-width: 600px) {
   .category-filter {

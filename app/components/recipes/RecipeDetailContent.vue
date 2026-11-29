@@ -68,40 +68,48 @@ const accessNotes = computed(() => {
 
 <style scoped>
 .detail-section {
-  margin-bottom: 1.8rem;
+  margin-bottom: 2rem;
+}
+.detail-section:last-child {
+  margin-bottom: 0;
 }
 .detail-heading {
-  font-size: 0.85rem;
-  font-weight: 750;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--petit-color-foreground);
 }
 .section-title {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 0.25rem;
 }
 .section-title > span {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--petit-color-foreground-muted);
 }
 .recipe-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  margin-bottom: 1.9rem;
+  margin-bottom: 2rem;
 }
 .recipe-facts dt {
   color: var(--petit-color-foreground-muted);
-  font-size: 0.7rem;
-  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 .recipe-facts dd {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .recipe-facts .energy-value {
-  font-weight: 800;
-  font-size: 1.2rem;
-  line-height: 1;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--petit-color-foreground);
 }
 .fact-tags {
   grid-column: 1 / -1;
@@ -109,28 +117,24 @@ const accessNotes = computed(() => {
 .pending-text {
   color: var(--petit-color-warning);
 }
-.effect-detail {
-  padding: 1.2rem 1.3rem;
-  background: var(--petit-color-surface-hover);
-  border-radius: 0.65rem;
-}
 .effect-name {
-  margin-top: 0.7rem;
-  font-size: 1.05rem;
-  font-weight: 700;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--petit-color-foreground);
 }
 .detail-muted {
-  font-size: 0.74rem;
-  line-height: 1.9;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
   color: var(--petit-color-foreground-muted);
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
 }
 .access-note {
-  padding: 0.85rem 1rem;
-  border-left: 3px solid var(--petit-color-border-selected);
-  background: var(--petit-color-surface-hover);
-  font-size: 0.8rem;
-  line-height: 1.8;
-  margin-bottom: 1.6rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--petit-color-border-selected);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 </style>
