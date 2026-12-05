@@ -10,7 +10,7 @@ export function useSiteSeo(metadata: MaybeRefOrGetter<PageMetadata> = siteMetada
   const route = useRoute();
   const siteUrl = useRuntimeConfig().public.siteUrl;
   const pageMetadata = computed(() => toValue(metadata));
-  // 搜索、排序与视图参数只改变菜谱展示，不创建独立页面。
+  // 搜索、排序与筛选参数只改变当前列表展示，不创建独立页面。
   const canonicalUrl = computed(() => {
     if (!siteUrl) return undefined;
     const path = route.path.replace(/\/$/, "") || "/";

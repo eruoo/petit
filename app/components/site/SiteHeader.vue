@@ -10,9 +10,9 @@ import {
   DialogTitle,
 } from "reka-ui";
 import GlobalSearchDialog from "./GlobalSearchDialog.vue";
-import { activeCatalogDomains } from "#shared/routes";
+import { catalogDomains } from "#shared/routes";
 
-const searchOpen = ref(false);
+const searchOpen = useState<boolean>("petit-search-open", () => false);
 const mobileMenuOpen = ref(false);
 </script>
 
@@ -28,7 +28,7 @@ const mobileMenuOpen = ref(false);
       <nav class="site-nav" aria-label="主导航">
         <NuxtLink to="/" exact-active-class="is-current">总览</NuxtLink>
         <NuxtLink
-          v-for="item in activeCatalogDomains"
+          v-for="item in catalogDomains"
           :key="item.domain"
           :to="item.path"
           active-class="is-current"
@@ -81,7 +81,7 @@ const mobileMenuOpen = ref(false);
               总览首页
             </NuxtLink>
             <NuxtLink
-              v-for="item in activeCatalogDomains"
+              v-for="item in catalogDomains"
               :key="item.domain"
               :to="item.path"
               active-class="is-current"

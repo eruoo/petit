@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { entityPinyinMap } from "~/generated/catalog-links";
 import { ssrNeighbors } from "~/generated/catalog-neighbors";
 import { useChecklist } from "~/composables/useChecklist";
+import { usePathEntityDrawer } from "~/composables/usePathEntityDrawer";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityDetailDrawer from "~/components/catalog/EntityDetailDrawer.vue";
 import EntityIcon from "~/components/catalog/EntityIcon.vue";
@@ -20,16 +21,18 @@ useSiteSeo({
 const route = useRoute();
 const router = useRouter();
 const checklist = useChecklist();
+const {
+  activeEntity: activeNeighbor,
+  drawerOpen,
+  openDrawer,
+  handleDrawerClosed,
+} = usePathEntityDrawer<NeighborEntity>("/neighbors");
 
 const galaxyOptions = ["all", "禾夏星系", "塔法星系", "诺森星系", "帕沙星系"] as const;
 const hydrated = ref(false);
 const galaxy = ref<string>("all");
 const query = ref("");
 const onlyUncollected = ref(false);
-
-const activeNeighbor = ref<NeighborEntity | null>(null);
-const drawerOpen = ref(false);
-const savedListUrl = ref<string | null>(null);
 
 watch([galaxy, query], () => {
   if (!hydrated.value || drawerOpen.value) return;
@@ -51,44 +54,21 @@ const filtered = computed(() =>
 
 const collectedCount = computed(() => checklist.countIn(ssrNeighbors.map((n) => n.id)));
 
-function openDrawer(item: NeighborEntity, event: MouseEvent) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-    return;
-  }
-  event.preventDefault();
-  savedListUrl.value = `${window.location.pathname}${window.location.search}`;
-  activeNeighbor.value = item;
-  drawerOpen.value = true;
-  window.history.pushState({ petitDrawer: item.slug }, "", `/neighbors/${item.slug}`);
-}
-
-function handleDrawerClosed() {
-  activeNeighbor.value = null;
-  if (import.meta.client && savedListUrl.value && window.location.pathname !== "/neighbors") {
-    window.history.replaceState(null, "", savedListUrl.value);
-  }
-  savedListUrl.value = null;
-}
-
-function handlePopState() {
-  if (drawerOpen.value && window.location.pathname === "/neighbors") {
-    drawerOpen.value = false;
-    activeNeighbor.value = null;
-    savedListUrl.value = null;
-  }
+function resetFilters() {
+  galaxy.value = "all";
+  query.value = "";
+  onlyUncollected.value = false;
 }
 
 onMounted(() => {
-  if (typeof route.query.galaxy === "string") galaxy.value = route.query.galaxy;
+  if (
+    typeof route.query.galaxy === "string" &&
+    galaxyOptions.includes(route.query.galaxy as (typeof galaxyOptions)[number])
+  ) {
+    galaxy.value = route.query.galaxy;
+  }
   if (typeof route.query.q === "string") query.value = route.query.q;
   hydrated.value = true;
-  window.addEventListener("popstate", handlePopState);
-});
-
-onUnmounted(() => {
-  if (import.meta.client) {
-    window.removeEventListener("popstate", handlePopState);
-  }
 });
 </script>
 
@@ -136,7 +116,24 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <div class="neighbor-grid">
+    <div class="result-meta" aria-live="polite">
+      <span>显示 {{ filtered.length }} 位友邻</span>
+      <button
+        v-if="galaxy !== 'all' || query || onlyUncollected"
+        type="button"
+        class="reset-link"
+        @click="resetFilters"
+      >
+        重置筛选
+      </button>
+    </div>
+
+    <div v-if="filtered.length === 0" class="empty-state">
+      <p>没有匹配的友邻居民。</p>
+      <button type="button" class="primary-button" @click="resetFilters">清除搜索条件</button>
+    </div>
+
+    <div v-else class="neighbor-grid">
       <article v-for="neighbor in filtered" :key="neighbor.id" class="neighbor-card">
         <a
           :href="`/neighbors/${neighbor.slug}`"
@@ -165,7 +162,7 @@ onUnmounted(() => {
         </a>
         <button
           type="button"
-          class="card-check-btn"
+          class="card-check-btn neighbor-check-btn"
           :class="{ 'is-checked': checklist.isChecked(neighbor.id) }"
           :aria-pressed="checklist.isChecked(neighbor.id)"
           :aria-label="
@@ -189,105 +186,6 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.catalog-main {
-  width: min(1344px, calc(100% - 96px));
-  margin: 0 auto;
-  padding: 2rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.page-head h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 800;
-}
-.page-sub {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--petit-color-foreground-muted);
-}
-.controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.category-strip {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.category-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--petit-color-foreground-muted);
-  cursor: pointer;
-}
-.category-pill input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-}
-.category-pill.is-selected {
-  background: var(--petit-color-surface-accent-soft);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-foreground-heading);
-}
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  align-items: center;
-}
-.search-box {
-  flex: 1 1 280px;
-  display: flex;
-  align-items: center;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  padding-right: 0.4rem;
-}
-.search-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 0;
-  background: transparent;
-  font-size: 0.92rem;
-  color: var(--petit-color-foreground);
-  outline: none;
-}
-.clear-btn {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-  color: var(--petit-color-foreground-muted);
-}
-.checkbox-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  cursor: pointer;
-}
 .neighbor-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -301,13 +199,6 @@ onUnmounted(() => {
 }
 .neighbor-card:hover {
   border-color: var(--petit-color-border-selected);
-}
-.card-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.1rem;
-  height: 100%;
 }
 .card-top {
   display: flex;
@@ -350,44 +241,11 @@ onUnmounted(() => {
 .pref-line.is-muted {
   color: var(--petit-color-foreground-muted);
 }
-.card-check-btn {
-  position: absolute;
+.neighbor-check-btn {
   top: 0.75rem;
   right: 0.75rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-background);
-  color: var(--petit-color-foreground-muted);
-  font-weight: 700;
-}
-.card-check-btn.is-checked {
-  background: var(--petit-color-primary);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-on-primary);
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-@media (max-width: 900px) {
-  .catalog-main {
-    width: calc(100% - 48px);
-  }
 }
 @media (max-width: 600px) {
-  .catalog-main {
-    width: calc(100% - 32px);
-    padding: 1.25rem 0 3rem;
-  }
   .neighbor-grid {
     grid-template-columns: 1fr;
   }

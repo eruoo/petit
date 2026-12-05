@@ -13,6 +13,13 @@ import type {
 
 export type RecipeSortMode = "default" | "energy-desc" | "energy-asc";
 
+export interface CommonFilterOptions {
+  query?: string;
+  onlyUncollected?: boolean;
+  collectedIds?: ReadonlySet<string>;
+  pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
+}
+
 export function normalizeQueryText(input: string): string {
   return input.normalize("NFKC").toLowerCase().trim();
 }
@@ -30,6 +37,24 @@ export function matchesSearchTokens(
   if (tokens.length === 0) return true;
   const normalizedFields = haystack.map((field) => normalizeQueryText(field)).filter(Boolean);
   return tokens.every((token) => normalizedFields.some((field) => field.includes(token)));
+}
+
+function filterCatalogEntities<T extends { id: string }>(
+  items: readonly T[],
+  options: CommonFilterOptions,
+  predicate: (item: T) => boolean,
+  extractFields: (item: T) => readonly string[],
+): T[] {
+  const tokens = tokenizeQuery(options.query ?? "");
+  return items.filter((item) => {
+    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
+    if (!predicate(item)) return false;
+    if (tokens.length === 0) return true;
+
+    const py = options.pinyinMap?.[item.id];
+    const fields = py ? [...extractFields(item), py.pinyin, py.initials] : extractFields(item);
+    return matchesSearchTokens(fields, tokens);
+  });
 }
 
 export function filterSearchIndex(
@@ -60,34 +85,26 @@ export function filterSearchIndex(
 
 export function filterAndSortRecipes(
   recipes: readonly RecipeEntity[],
-  options: {
+  options: CommonFilterOptions & {
     category?: RecipeCategory | "all";
     cookware?: string;
-    query?: string;
     sort?: RecipeSortMode;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): RecipeEntity[] {
   const category = options.category ?? "all";
   const cookware = options.cookware ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
   const sort = options.sort ?? "default";
 
-  const filtered = recipes.filter((recipe) => {
-    if (category !== "all" && recipe.category !== category) return false;
-    if (cookware !== "all" && recipe.cookware !== cookware) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(recipe.id)) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[recipe.id];
-    const fields = [
+  const filtered = filterCatalogEntities(
+    recipes,
+    options,
+    (recipe) =>
+      (category === "all" || recipe.category === category) &&
+      (cookware === "all" || recipe.cookware === cookware),
+    (recipe) => [
       recipe.name,
       recipe.enName ?? "",
       ...recipe.aliases,
-      py?.pinyin ?? "",
-      py?.initials ?? "",
       recipe.cookware ?? "",
       recipe.difficulty ?? "",
       recipe.regionTag ?? "",
@@ -100,9 +117,8 @@ export function filterAndSortRecipes(
         slot.label,
         ...(slot.options?.map((opt) => opt.label) ?? []),
       ]),
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 
   if (sort === "default") return filtered;
 
@@ -116,17 +132,13 @@ export function filterAndSortRecipes(
 
 export function filterCreatures(
   creatures: readonly CreatureEntity[],
-  options: {
+  options: CommonFilterOptions & {
     subCategory?: CreatureEntity["subCategory"] | "all";
     season?: string;
     timeOfDay?: "all" | "day" | "night";
     weather?: "all" | "any" | "rain" | "snow";
     region?: string;
     quality?: EntityQuality | "all";
-    query?: string;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): CreatureEntity[] {
   const subCategory = options.subCategory ?? "all";
@@ -135,22 +147,27 @@ export function filterCreatures(
   const weather = options.weather ?? "all";
   const region = options.region ?? "all";
   const quality = options.quality ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
+  const hasSpawnFilter =
+    season !== "all" || timeOfDay !== "all" || weather !== "all" || region !== "all";
 
-  return creatures.filter((item) => {
-    if (subCategory !== "all" && item.subCategory !== subCategory) return false;
-    if (quality !== "all" && item.quality !== quality) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
+  return filterCatalogEntities(
+    creatures,
+    options,
+    (item) => {
+      if (subCategory !== "all" && item.subCategory !== subCategory) return false;
+      if (quality !== "all" && item.quality !== quality) return false;
+      if (!hasSpawnFilter) return true;
 
-    if (season !== "all" || timeOfDay !== "all" || weather !== "all" || region !== "all") {
-      const spawnHit = item.spawns.some((spawn) => {
-        if (season !== "all") {
-          const matchesSeason = spawn.seasons.includes("全年") || spawn.seasons.includes(season);
-          if (!matchesSeason) return false;
+      return item.spawns.some((spawn) => {
+        if (
+          season !== "all" &&
+          !spawn.seasons.includes("全年") &&
+          !spawn.seasons.includes(season)
+        ) {
+          return false;
         }
-        if (timeOfDay !== "all") {
-          const matchesTime = spawn.timeOfDay === "all" || spawn.timeOfDay === timeOfDay;
-          if (!matchesTime) return false;
+        if (timeOfDay !== "all" && spawn.timeOfDay !== "all" && spawn.timeOfDay !== timeOfDay) {
+          return false;
         }
         if (weather !== "all") {
           const matchesWeather =
@@ -163,22 +180,16 @@ export function filterCreatures(
           const r = spawn.region ?? "";
           if (region === "沐雪") {
             if (!r.includes("沐雪")) return false;
-          } else if (region === "禾夏") {
-            if (!r.includes("禾夏") && r !== "全地区") return false;
-          } else if (region === "塔法") {
-            if (!r.includes("塔法") && r !== "全地区") return false;
+          } else if (region === "禾夏" || region === "塔法") {
+            if (!r.includes(region) && r !== "全地区") return false;
           } else if (!r.includes(region)) {
             return false;
           }
         }
         return true;
       });
-      if (!spawnHit) return false;
-    }
-
-    if (tokens.length === 0) return true;
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
+    },
+    (item) => [
       item.name,
       item.enName ?? "",
       item.scientificName ?? "",
@@ -189,34 +200,23 @@ export function filterCreatures(
       item.habit ?? "",
       ...item.aliases,
       ...item.tags,
-      py?.pinyin ?? "",
-      py?.initials ?? "",
       ...item.spawns.flatMap((s) => [s.region ?? "", s.habitat ?? "", ...s.seasons]),
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 }
 
 export function filterFlora(
   items: readonly FloraEntity[],
-  options: {
+  options: CommonFilterOptions & {
     subCategory?: FloraEntity["subCategory"] | "all";
-    query?: string;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): FloraEntity[] {
   const subCategory = options.subCategory ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
-
-  return items.filter((item) => {
-    if (subCategory !== "all" && item.subCategory !== subCategory) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
+  return filterCatalogEntities(
+    items,
+    options,
+    (item) => subCategory === "all" || item.subCategory === subCategory,
+    (item) => [
       item.name,
       item.enName ?? "",
       item.regionTag ?? "",
@@ -226,33 +226,22 @@ export function filterFlora(
       ...item.aliases,
       ...item.tags,
       ...item.variants.map((v) => v.name),
-      py?.pinyin ?? "",
-      py?.initials ?? "",
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 }
 
 export function filterNeighbors(
   items: readonly NeighborEntity[],
-  options: {
+  options: CommonFilterOptions & {
     galaxy?: string;
-    query?: string;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): NeighborEntity[] {
   const galaxy = options.galaxy ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
-
-  return items.filter((item) => {
-    if (galaxy !== "all" && item.galaxy !== galaxy) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
+  return filterCatalogEntities(
+    items,
+    options,
+    (item) => galaxy === "all" || item.galaxy === galaxy,
+    (item) => [
       item.name,
       item.nickname ?? "",
       item.role ?? "",
@@ -266,72 +255,31 @@ export function filterNeighbors(
       ...item.likedTags,
       ...item.dislikedTags,
       ...item.tags,
-      py?.pinyin ?? "",
-      py?.initials ?? "",
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
-}
-
-export function filterExplore(
-  items: readonly ExploreEntity[],
-  options: {
-    category?: ExploreEntity["exploreCategory"] | "all";
-    query?: string;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
-  },
-): ExploreEntity[] {
-  const category = options.category ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
-
-  return items.filter((item) => {
-    if (category !== "all" && item.exploreCategory !== category) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
-      item.name,
-      item.code ?? "",
-      item.rewards ?? "",
-      item.subType ?? "",
-      item.unlockCondition ?? "",
-      item.description ?? "",
-      ...item.tags,
-      py?.pinyin ?? "",
-      py?.initials ?? "",
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 }
 
 export function filterFurniture(
   items: readonly FurnitureEntity[],
-  options: {
+  options: CommonFilterOptions & {
     category?: string;
     material?: string;
     color?: string;
     onlyCraftable?: boolean;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    query?: string;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): FurnitureEntity[] {
   const category = options.category ?? "all";
   const material = options.material ?? "all";
   const color = options.color ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
-
-  return items.filter((item) => {
-    if (category !== "all" && item.furnitureCategory !== category) return false;
-    if (material !== "all" && !item.materials.includes(material)) return false;
-    if (color !== "all" && !item.colors.includes(color)) return false;
-    if (options.onlyCraftable && item.craftMaterials.length === 0) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
+  return filterCatalogEntities(
+    items,
+    options,
+    (item) =>
+      (category === "all" || item.furnitureCategory === category) &&
+      (material === "all" || item.materials.includes(material)) &&
+      (color === "all" || item.colors.includes(color)) &&
+      (!options.onlyCraftable || item.craftMaterials.length > 0),
+    (item) => [
       item.name,
       item.enName ?? "",
       item.furnitureCategory ?? "",
@@ -341,39 +289,29 @@ export function filterFurniture(
       ...item.colors,
       ...item.tags,
       ...item.craftMaterials.map((m) => m.name),
-      py?.pinyin ?? "",
-      py?.initials ?? "",
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 }
 
 export function filterOutfits(
   items: readonly OutfitEntity[],
-  options: {
+  options: CommonFilterOptions & {
     category?: string;
     style?: string;
     color?: string;
-    onlyUncollected?: boolean;
-    collectedIds?: ReadonlySet<string>;
-    query?: string;
-    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
   },
 ): OutfitEntity[] {
   const category = options.category ?? "all";
   const style = options.style ?? "all";
   const color = options.color ?? "all";
-  const tokens = tokenizeQuery(options.query ?? "");
-
-  return items.filter((item) => {
-    if (category !== "all" && item.outfitCategory !== category) return false;
-    if (style !== "all" && !item.styles.includes(style)) return false;
-    if (color !== "all" && !item.colors.includes(color)) return false;
-    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
-    if (tokens.length === 0) return true;
-
-    const py = options.pinyinMap?.[item.id];
-    const fields = [
+  return filterCatalogEntities(
+    items,
+    options,
+    (item) =>
+      (category === "all" || item.outfitCategory === category) &&
+      (style === "all" || item.styles.includes(style)) &&
+      (color === "all" || item.colors.includes(color)),
+    (item) => [
       item.name,
       item.enName ?? "",
       item.outfitCategory ?? "",
@@ -384,11 +322,8 @@ export function filterOutfits(
       ...item.colors,
       ...item.materials,
       ...item.tags,
-      py?.pinyin ?? "",
-      py?.initials ?? "",
-    ];
-    return matchesSearchTokens(fields, tokens);
-  });
+    ],
+  );
 }
 
 export const recipeCategoryLabels: Readonly<Record<RecipeCategory | "all", string>> = {

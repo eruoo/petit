@@ -1,21 +1,17 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { applyDomainPatches } from "../shared/catalog/patches.ts";
-import { buildCatalogRelations } from "../shared/catalog/relations.ts";
+import { buildCatalogRelations, resolveEntityCrossLinks } from "../shared/catalog/relations.ts";
 import {
-  canonicalDomainFileSchema,
   idRegistryFileSchema,
   ingredientTaxonomyFileSchema,
   mediaManifestSchema,
-  patchFileSchema,
   type CatalogEntity,
 } from "../shared/catalog/schema.ts";
 import { catalogDomains } from "../shared/routes.ts";
+import { loadMergedDomainCatalog } from "./lib/load-catalog.ts";
 
 const ROOT = process.cwd();
-const CANONICAL_DIR = path.join(ROOT, "data", "canonical");
-const PATCHES_DIR = path.join(ROOT, "data", "patches");
 const IDS_DIR = path.join(ROOT, "data", "ids");
 const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "ingredient-tags.json");
 const MEDIA_MANIFEST_PATH = path.join(ROOT, "data", "media-manifest.json");
@@ -44,6 +40,10 @@ function main() {
   for (const [assetId, asset] of Object.entries(mediaManifest.assets)) {
     if (assetId !== asset.id) {
       errors.push(`Media asset key mismatch: ${assetId} !== ${asset.id}`);
+    }
+    const expectedId = `media-${asset.filename.replace(/\.webp$/u, "")}`;
+    if (asset.id !== expectedId) {
+      errors.push(`Media ID/filename naming invariant violated: ${asset.id} vs ${asset.filename}`);
     }
     referencedMediaFiles.add(asset.filename);
     const filePath = path.join(MEDIA_DIR, asset.filename);
@@ -96,25 +96,13 @@ function main() {
       }
     }
 
-    const canonicalPath = path.join(CANONICAL_DIR, `${domainDef.domain}.json`);
-    if (!existsSync(canonicalPath)) {
-      if (domainDef.status === "active") {
-        errors.push(
-          `Active domain "${domainDef.domain}" is missing data/canonical/${domainDef.domain}.json`,
-        );
-      }
+    const applied = loadMergedDomainCatalog(ROOT, domainDef.domain);
+    if (!applied) {
+      errors.push(
+        `Domain "${domainDef.domain}" is missing data/canonical/${domainDef.domain}.json`,
+      );
       continue;
     }
-
-    const canonical = canonicalDomainFileSchema.parse(
-      JSON.parse(readFileSync(canonicalPath, "utf8")),
-    );
-    const patchPath = path.join(PATCHES_DIR, `${domainDef.domain}.json`);
-    const patches = existsSync(patchPath)
-      ? patchFileSchema.parse(JSON.parse(readFileSync(patchPath, "utf8"))).patches
-      : [];
-
-    const applied = applyDomainPatches(canonical.items, patches);
     for (const conflict of applied.conflicts) {
       errors.push(
         `Patch conflict [${conflict.patchId}] on ${conflict.entityId} (${conflict.path ?? "-"}): ${conflict.reason}`,
@@ -159,7 +147,8 @@ function main() {
     allEntities.push(...applied.items);
   }
 
-  // 4. Verify bidirectional relations build cleanly
+  // 4. Resolve cross-links & verify bidirectional relations build cleanly
+  resolveEntityCrossLinks(allEntities);
   buildCatalogRelations(allEntities, taxonomy.tags);
 
   if (warnings.length > 0) {

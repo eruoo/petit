@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { pinyin } from "pinyin-pro";
 import sharp from "sharp";
 import {
@@ -37,15 +38,50 @@ const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "ingredient-tags.json"
 const MEDIA_MANIFEST_PATH = path.join(ROOT, "data", "media-manifest.json");
 const XBG_BASE = "https://xbgdwiki.com";
 
-function parseArgs() {
-  const args = new Map<string, string>();
-  for (const arg of process.argv.slice(2)) {
-    if (arg.startsWith("--")) {
-      const [key, val] = arg.slice(2).split("=");
-      if (key) args.set(key, val ?? "true");
+function parseNamedTemplates(
+  content: string,
+  templateName: string,
+): Array<{ head: string; fields: Record<string, string> }> {
+  const results: Array<{ head: string; fields: Record<string, string> }> = [];
+  const regex = new RegExp(`\\{\\{${templateName}\\|([\\s\\S]*?)\\}\\}`, "gu");
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(content)) !== null) {
+    const parts = match[1]!.split("|");
+    const head = parts[0]?.trim().replace(/^'|'$/gu, "") ?? "";
+    if (!head) continue;
+    const fields: Record<string, string> = {};
+    for (let i = 1; i < parts.length; i++) {
+      const eq = parts[i]!.indexOf("=");
+      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
+    }
+    results.push({ head, fields });
+  }
+  return results;
+}
+
+async function resolveMirrorIcon(
+  mirrorFiles: ReadonlyMap<string, string>,
+  keys: readonly (string | undefined)[],
+  mediaManifest: MediaManifest,
+): Promise<string | null> {
+  let mirrorPath: string | undefined;
+  for (const key of keys) {
+    if (!key) continue;
+    const hit = mirrorFiles.get(key);
+    if (hit) {
+      mirrorPath = hit;
+      break;
     }
   }
-  return args;
+  if (!mirrorPath) return null;
+  const asset = await encodeDeterministicWebp(
+    readFileSync(mirrorPath),
+    256,
+    "xbgdwiki.com (GitHub mirror)",
+    "https://github.com/qingyanghuabendan/xbgd-wiki",
+  );
+  mediaManifest.assets[asset.id] = asset;
+  return asset.id;
 }
 
 function curlText(url: string): string {
@@ -213,7 +249,7 @@ function loadOrCreateRegistry(domain: CatalogDomain): {
   registry: IdRegistryFile;
   allocate: (
     sourceKey: string,
-    prefix?: string,
+    customSlugSeed?: string,
   ) => { id: string; slug: string; legacyIds: string[]; aliases: string[] };
 } {
   const filePath = path.join(ROOT, "data", "ids", `${domain}.json`);
@@ -813,20 +849,12 @@ async function ingestCreatures(
 
       const regEntry = allocate(dedupeKey, card.name);
 
-      let iconId: string | null = null;
-      const mirrorPath =
-        mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
-      if (mirrorPath) {
-        const asset = await encodeDeterministicWebp(
-          readFileSync(mirrorPath),
-          256,
-          "xbgdwiki.com (GitHub mirror)",
-          `https://github.com/qingyanghuabendan/xbgd-wiki`,
-        );
-        mediaManifest.assets[asset.id] = asset;
-        iconId = asset.id;
-        iconCount++;
-      }
+      const iconId = await resolveMirrorIcon(
+        mirrorFiles,
+        [card.fields.icon, card.name],
+        mediaManifest,
+      );
+      if (iconId) iconCount++;
 
       const sizeMin = card.fields["大小min"] ? Number(card.fields["大小min"]) : null;
       const sizeMax = card.fields["大小max"] ? Number(card.fields["大小max"]) : null;
@@ -929,25 +957,17 @@ async function ingestFlora(
   const floraList: FloraEntity[] = [];
   let iconCount = 0;
 
-  async function resolveMirrorIcon(name: string): Promise<string | null> {
-    const filePath = mirrorFiles.get(name);
-    if (!filePath) return null;
-    const asset = await encodeDeterministicWebp(
-      readFileSync(filePath),
-      256,
-      "xbgdwiki.com (GitHub mirror)",
-      "https://github.com/qingyanghuabendan/xbgd-wiki",
-    );
-    mediaManifest.assets[asset.id] = asset;
-    iconCount++;
-    return asset.id;
+  async function resolveFloraIcon(name: string): Promise<string | null> {
+    const iconId = await resolveMirrorIcon(mirrorFiles, [name], mediaManifest);
+    if (iconId) iconCount++;
+    return iconId;
   }
 
   // 1. Crops (aggregated)
   for (const [baseName, group] of cropGroups.entries()) {
     const primary = group.baseCard ?? group.variantCards[0]!.card;
     const regEntry = allocate(baseName);
-    const iconId = await resolveMirrorIcon(baseName);
+    const iconId = await resolveFloraIcon(baseName);
 
     const variants: FloraEntity["variants"] = [];
     if (group.baseCard) {
@@ -965,7 +985,7 @@ async function ingestFlora(
         key: v.key,
         name: v.card.name,
         quality: v.quality,
-        icon: await resolveMirrorIcon(v.card.name),
+        icon: await resolveFloraIcon(v.card.name),
         description: v.card.fields["描述"]?.trim() || null,
         tags: splitList(v.card.fields.tags),
       });
@@ -1005,7 +1025,7 @@ async function ingestFlora(
   for (const card of nonCropCards) {
     const regEntry = allocate(card.name);
     const subCategory = subMap[card.fields["子类"] ?? ""] ?? "forage";
-    const iconId = await resolveMirrorIcon(card.fields.icon || card.name);
+    const iconId = await resolveFloraIcon(card.fields.icon || card.name);
 
     floraList.push({
       id: regEntry.id,
@@ -1042,7 +1062,7 @@ async function ingestFlora(
     const sourceKey = isDuplicate ? `material:${card.name}` : card.name;
     const slugSeed = isDuplicate ? `${card.name}-material` : card.name;
     const regEntry = allocate(sourceKey, slugSeed);
-    const iconId = await resolveMirrorIcon(card.fields.icon || card.name);
+    const iconId = await resolveFloraIcon(card.fields.icon || card.name);
     floraList.push({
       id: regEntry.id,
       slug: regEntry.slug,
@@ -1081,17 +1101,7 @@ function parseNeighborQuickCards(
     string,
     { favoriteItems: string[]; likedTags: string[]; dislikedTags: string[] }
   >();
-  const regex = /\{\{友邻卡\|([\s\S]*?)\}\}/gu;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(content)) !== null) {
-    const parts = match[1]!.split("|");
-    const name = parts[0]?.trim() ?? "";
-    if (!name) continue;
-    const fields: Record<string, string> = {};
-    for (let i = 1; i < parts.length; i++) {
-      const eq = parts[i]!.indexOf("=");
-      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
-    }
+  for (const { head: name, fields } of parseNamedTemplates(content, "友邻卡")) {
     map.set(name, {
       favoriteItems: splitList(fields["喜爱"]),
       likedTags: splitList(fields["好感"]),
@@ -1124,19 +1134,12 @@ async function ingestNeighbors(
     const regEntry = allocate(card.name);
     const quick = quickMap.get(card.name);
 
-    let iconId: string | null = null;
-    const avatarPath = mirrorFiles.get(`头像_${card.name}`) ?? mirrorFiles.get(card.name);
-    if (avatarPath) {
-      const asset = await encodeDeterministicWebp(
-        readFileSync(avatarPath),
-        256,
-        "xbgdwiki.com (GitHub mirror)",
-        "https://github.com/qingyanghuabendan/xbgd-wiki",
-      );
-      mediaManifest.assets[asset.id] = asset;
-      iconId = asset.id;
-      iconCount++;
-    }
+    const iconId = await resolveMirrorIcon(
+      mirrorFiles,
+      [`头像_${card.name}`, card.name],
+      mediaManifest,
+    );
+    if (iconId) iconCount++;
 
     neighbors.push({
       id: regEntry.id,
@@ -1197,17 +1200,7 @@ async function ingestExplore(
   const exploreItems: ExploreEntity[] = [];
 
   // 1. 公测兑换码
-  const codeRegex = /\{\{兑换\|([\s\S]*?)\}\}/gu;
-  let cm: RegExpExecArray | null;
-  while ((cm = codeRegex.exec(codesPage.page.content)) !== null) {
-    const parts = cm[1]!.split("|");
-    const code = parts[0]?.trim() ?? "";
-    if (!code) continue;
-    const fields: Record<string, string> = {};
-    for (let i = 1; i < parts.length; i++) {
-      const eq = parts[i]!.indexOf("=");
-      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
-    }
+  for (const { head: code, fields } of parseNamedTemplates(codesPage.page.content, "兑换")) {
     const regEntry = allocate(`code:${code}`, `code-${code}`);
     exploreItems.push({
       id: regEntry.id,
@@ -1238,17 +1231,7 @@ async function ingestExplore(
   }
 
   // 2. 限时活动日历
-  const actRegex = /\{\{活动\|([\s\S]*?)\}\}/gu;
-  let am: RegExpExecArray | null;
-  while ((am = actRegex.exec(eventsPage.page.content)) !== null) {
-    const parts = am[1]!.split("|");
-    const title = parts[0]?.trim().replace(/^'|'$/gu, "") ?? "";
-    if (!title) continue;
-    const fields: Record<string, string> = {};
-    for (let i = 1; i < parts.length; i++) {
-      const eq = parts[i]!.indexOf("=");
-      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
-    }
+  for (const { head: title, fields } of parseNamedTemplates(eventsPage.page.content, "活动")) {
     const isCbt = title.includes("三测");
     const regEntry = allocate(`event:${title}`, `event-${title}`);
     exploreItems.push({
@@ -1283,18 +1266,7 @@ async function ingestExplore(
   const lucaCards = parseItemTemplates(lucaPage.page.content);
   for (const card of lucaCards) {
     const regEntry = allocate(`luca:${card.name}`, `luca-${card.name}`);
-    let iconId: string | null = null;
-    const mirrorPath = mirrorFiles.get(card.name);
-    if (mirrorPath) {
-      const asset = await encodeDeterministicWebp(
-        readFileSync(mirrorPath),
-        256,
-        "xbgdwiki.com (GitHub mirror)",
-        "https://github.com/qingyanghuabendan/xbgd-wiki",
-      );
-      mediaManifest.assets[asset.id] = asset;
-      iconId = asset.id;
-    }
+    const iconId = await resolveMirrorIcon(mirrorFiles, [card.name], mediaManifest);
     exploreItems.push({
       id: regEntry.id,
       slug: regEntry.slug,
@@ -1457,19 +1429,12 @@ async function ingestFurniture(
     }
 
     const regEntry = allocate(card.name);
-    let iconId: string | null = null;
-    const mirrorPath = mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
-    if (mirrorPath) {
-      const asset = await encodeDeterministicWebp(
-        readFileSync(mirrorPath),
-        256,
-        "xbgdwiki.com (GitHub mirror)",
-        "https://github.com/qingyanghuabendan/xbgd-wiki",
-      );
-      mediaManifest.assets[asset.id] = asset;
-      iconId = asset.id;
-      iconCount++;
-    }
+    const iconId = await resolveMirrorIcon(
+      mirrorFiles,
+      [card.fields.icon, card.name],
+      mediaManifest,
+    );
+    if (iconId) iconCount++;
 
     const setName = card.fields["所属套组"]?.trim() || null;
     const tags = splitList(card.fields.tags);
@@ -1535,19 +1500,12 @@ async function ingestOutfits(
     seenNames.add(card.name);
 
     const regEntry = allocate(card.name);
-    let iconId: string | null = null;
-    const mirrorPath = mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
-    if (mirrorPath) {
-      const asset = await encodeDeterministicWebp(
-        readFileSync(mirrorPath),
-        256,
-        "xbgdwiki.com (GitHub mirror)",
-        "https://github.com/qingyanghuabendan/xbgd-wiki",
-      );
-      mediaManifest.assets[asset.id] = asset;
-      iconId = asset.id;
-      iconCount++;
-    }
+    const iconId = await resolveMirrorIcon(
+      mirrorFiles,
+      [card.fields.icon, card.name],
+      mediaManifest,
+    );
+    if (iconId) iconCount++;
 
     const setName = card.fields["所属套装"]?.trim() || null;
     const tags = splitList(card.fields.tags);
@@ -1607,11 +1565,19 @@ function saveCanonicalAndIds(
 }
 
 async function main() {
-  const args = parseArgs();
-  const cacheDir = args.get("cache-dir") ?? CACHE_DIR;
-  const useCacheOnly = args.get("from-cache") === "true";
-  const offlineMedia = args.get("offline-media") === "true";
-  const domainArg = args.get("domain") ?? "all";
+  const { values } = parseArgs({
+    options: {
+      "cache-dir": { type: "string", default: CACHE_DIR },
+      "from-cache": { type: "string", default: "false" },
+      "offline-media": { type: "string", default: "false" },
+      domain: { type: "string", default: "all" },
+    },
+    strict: false,
+  });
+  const cacheDir = typeof values["cache-dir"] === "string" ? values["cache-dir"] : CACHE_DIR;
+  const useCacheOnly = values["from-cache"] === "true";
+  const offlineMedia = values["offline-media"] === "true";
+  const domainArg = typeof values.domain === "string" ? values.domain : "all";
   const nowIso = new Date().toISOString();
 
   const taxonomy = ingredientTaxonomyFileSchema.parse(

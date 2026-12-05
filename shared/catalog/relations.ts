@@ -40,6 +40,66 @@ function pushUnique(list: EntityLinkSummary[], entry: EntityLinkSummary): void {
   }
 }
 
+export function hasAnyRelation(rel: EntityRelations | null | undefined): boolean {
+  if (!rel) return false;
+  return (
+    rel.usedInRecipesDirect.length > 0 ||
+    rel.usedInRecipesByTag.length > 0 ||
+    rel.giftedToNeighbors.length > 0 ||
+    rel.secretRecipesFromNeighbor.length > 0 ||
+    rel.usedInFurnitureCraft.length > 0 ||
+    rel.sameSetItems.length > 0
+  );
+}
+
+export function resolveEntityCrossLinks(allEntities: readonly CatalogEntity[]): void {
+  const targetsByName = new Map<string, CatalogEntity>();
+  for (const entity of allEntities) {
+    if (entity.domain === "flora" || entity.domain === "creatures") {
+      if (!targetsByName.has(entity.name)) {
+        targetsByName.set(entity.name, entity);
+      }
+      for (const alias of entity.aliases) {
+        if (!targetsByName.has(alias)) {
+          targetsByName.set(alias, entity);
+        }
+      }
+      if (entity.domain === "flora") {
+        for (const variant of entity.variants) {
+          if (!targetsByName.has(variant.name)) {
+            targetsByName.set(variant.name, entity);
+          }
+        }
+      }
+    }
+  }
+
+  for (const entity of allEntities) {
+    if (entity.domain === "recipes") {
+      for (const slot of entity.ingredients) {
+        if (slot.kind === "entity" && !slot.ref) {
+          const matched = targetsByName.get(slot.label);
+          if (matched) slot.ref = matched.id;
+        } else if (slot.kind === "any-of" && slot.options) {
+          for (const opt of slot.options) {
+            if (opt.kind === "entity" && !opt.ref) {
+              const matched = targetsByName.get(opt.label);
+              if (matched) opt.ref = matched.id;
+            }
+          }
+        }
+      }
+    } else if (entity.domain === "furniture") {
+      for (const mat of entity.craftMaterials) {
+        if (!mat.ref) {
+          const matched = targetsByName.get(mat.name);
+          if (matched) mat.ref = matched.id;
+        }
+      }
+    }
+  }
+}
+
 export function matchEntitiesForIngredientTag(
   tag: IngredientTag,
   entities: readonly CatalogEntity[],

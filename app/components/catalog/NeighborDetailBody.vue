@@ -1,72 +1,39 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { entityLinkByName } from "~/generated/catalog-links";
-import { useChecklist } from "~/composables/useChecklist";
-import EntityIcon from "./EntityIcon.vue";
-import EntityRelationsSection from "./EntityRelationsSection.vue";
-import VersionBadge from "./VersionBadge.vue";
+import { entityPathByName } from "~/generated/catalog-links";
+import EntityDetailShell from "./EntityDetailShell.vue";
 import type { NeighborEntity } from "#shared/catalog/schema";
 
 const props = defineProps<{
   neighbor: NeighborEntity;
   showFullPageLink?: boolean;
 }>();
-
-const checklist = useChecklist();
-const collected = computed(() => checklist.isChecked(props.neighbor.id));
 </script>
 
 <template>
-  <div class="detail-body">
-    <div class="detail-hero">
-      <EntityIcon
-        :icon-id="props.neighbor.icon"
-        :name="props.neighbor.name"
-        quality="blue"
-        size="lg"
-        eager
-      />
-      <div class="hero-meta">
-        <div class="badge-row">
-          <span v-if="props.neighbor.galaxy" class="category-chip">{{
-            props.neighbor.galaxy
-          }}</span>
-          <span v-if="props.neighbor.debutSeason" class="season-chip">
-            {{ props.neighbor.debutSeason }}
-          </span>
-          <VersionBadge :status="props.neighbor.versionStatus" />
-        </div>
-        <h2 class="detail-title">
-          {{ props.neighbor.name }}
-          <span v-if="props.neighbor.nickname" class="nickname"
-            >（{{ props.neighbor.nickname }}）</span
-          >
-        </h2>
-        <p v-if="props.neighbor.description" class="detail-desc">
-          {{ props.neighbor.description }}
-        </p>
-        <div class="hero-actions">
-          <button
-            type="button"
-            class="collect-button"
-            :class="{ 'is-collected': collected }"
-            :aria-pressed="collected"
-            @click="checklist.toggle(props.neighbor.id)"
-          >
-            {{ collected ? "已结识 / 入住" : "标记已结识" }}
-          </button>
-          <NuxtLink
-            v-if="props.showFullPageLink"
-            :to="`/neighbors/${props.neighbor.slug}`"
-            class="link-button"
-          >
-            打开独立页面
-          </NuxtLink>
-        </div>
-      </div>
-    </div>
+  <EntityDetailShell
+    :entity-id="props.neighbor.id"
+    :name="props.neighbor.name"
+    :icon="props.neighbor.icon"
+    quality="blue"
+    :version-status="props.neighbor.versionStatus"
+    :description="props.neighbor.description"
+    :sources="props.neighbor.sources"
+    :full-page-path="props.showFullPageLink ? `/neighbors/${props.neighbor.slug}` : null"
+    collected-label="已结识 / 入住"
+    uncollected-label="标记已结识"
+  >
+    <template #badges>
+      <span v-if="props.neighbor.galaxy" class="category-chip">{{ props.neighbor.galaxy }}</span>
+      <span v-if="props.neighbor.debutSeason" class="season-chip">
+        {{ props.neighbor.debutSeason }}
+      </span>
+    </template>
 
-    <dl class="facts-grid">
+    <template #title-extra>
+      <span v-if="props.neighbor.nickname" class="nickname">（{{ props.neighbor.nickname }}）</span>
+    </template>
+
+    <template #facts>
       <div v-if="props.neighbor.role" class="fact-item">
         <dt>身份</dt>
         <dd>{{ props.neighbor.role }}</dd>
@@ -83,7 +50,7 @@ const collected = computed(() => checklist.isChecked(props.neighbor.id));
         <dt>原生星球</dt>
         <dd>{{ props.neighbor.planet }}</dd>
       </div>
-    </dl>
+    </template>
 
     <section class="detail-section" aria-label="送礼偏好">
       <h3 class="section-title">送礼偏好与标签</h3>
@@ -93,8 +60,8 @@ const collected = computed(() => checklist.isChecked(props.neighbor.id));
         <div class="pill-wrap">
           <template v-for="itemName in props.neighbor.favoriteItems" :key="itemName">
             <NuxtLink
-              v-if="entityLinkByName[itemName]"
-              :to="entityLinkByName[itemName]?.path ?? '/'"
+              v-if="entityPathByName[itemName]"
+              :to="entityPathByName[itemName] ?? '/'"
               class="gift-link"
             >
               {{ itemName }}
@@ -136,54 +103,10 @@ const collected = computed(() => checklist.isChecked(props.neighbor.id));
         <strong>擅长：</strong>{{ props.neighbor.talents.join("、") }}
       </p>
     </section>
-
-    <EntityRelationsSection :entity-id="props.neighbor.id" />
-
-    <section class="detail-section source-section" aria-label="资料来源">
-      <h3 class="section-title">数据来源与核验</h3>
-      <ul class="source-list">
-        <li v-for="(src, idx) in props.neighbor.sources" :key="`${src.site}-${src.page}-${idx}`">
-          <a :href="src.url" target="_blank" rel="noopener noreferrer">
-            {{ src.site }} · {{ src.page }}
-          </a>
-          <span v-if="src.updatedAt">（更新：{{ src.updatedAt }}）</span>
-        </li>
-      </ul>
-    </section>
-  </div>
+  </EntityDetailShell>
 </template>
 
 <style scoped>
-.detail-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-.detail-hero {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-.hero-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.category-chip {
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--petit-color-surface-accent-soft);
-  color: var(--petit-color-foreground-accent);
-}
 .season-chip {
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
@@ -192,80 +115,10 @@ const collected = computed(() => checklist.isChecked(props.neighbor.id));
   background: #dceaf0;
   color: #365f78;
 }
-.detail-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
 .nickname {
   font-size: 1rem;
   font-weight: 500;
   color: var(--petit-color-foreground-muted);
-}
-.detail-desc {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--petit-color-foreground-muted);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 0.25rem;
-}
-.collect-button {
-  min-height: 40px;
-  padding: 0.45rem 1rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.collect-button.is-collected {
-  background: var(--petit-color-primary);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-on-primary);
-}
-.link-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--petit-color-link);
-}
-.facts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--petit-radius-md);
-  background: var(--petit-color-surface-band);
-}
-.fact-item dt {
-  font-size: 0.75rem;
-  color: var(--petit-color-foreground-muted);
-}
-.fact-item dd {
-  margin: 0.15rem 0 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-.detail-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-.section-title {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
 }
 .pref-block {
   display: flex;
@@ -320,25 +173,5 @@ const collected = computed(() => checklist.isChecked(props.neighbor.id));
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.6;
-}
-.source-section {
-  padding-top: 1rem;
-  border-top: 1px solid var(--petit-color-border);
-}
-.source-list {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.82rem;
-  color: var(--petit-color-foreground-muted);
-}
-.source-list a {
-  color: var(--petit-color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 600px) {
-  .detail-hero {
-    flex-direction: column;
-  }
 }
 </style>

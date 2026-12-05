@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, watch } from "vue";
+import { computed } from "vue";
 import { useCatalogShards } from "~/composables/useCatalogShards";
+import { hasAnyRelation } from "#shared/catalog/relations";
 import type { EntityRelations } from "#shared/catalog/schema";
 
 const props = defineProps<{
@@ -16,46 +17,17 @@ const { data: ssrSingleRel } = await useAsyncData<EntityRelations | null>(
       const mod = await import("~/generated/catalog-relations");
       return mod.ssrRelations[props.entityId] ?? null;
     }
-    if (relationsMap.value) {
-      return relationsMap.value[props.entityId] ?? null;
-    }
     const map = await loadRelationsShard();
     return map[props.entityId] ?? null;
   },
   { watch: [() => props.entityId] },
 );
 
-onMounted(() => {
-  if (!ssrSingleRel.value && !relationsMap.value) {
-    void loadRelationsShard();
-  }
-});
-
-watch(
-  () => props.entityId,
-  () => {
-    if (import.meta.client && !relationsMap.value) {
-      void loadRelationsShard();
-    }
-  },
-);
-
 const rel = computed<EntityRelations | null>(
   () => relationsMap.value?.[props.entityId] ?? ssrSingleRel.value ?? null,
 );
 
-const hasAny = computed(() => {
-  const r = rel.value;
-  if (!r) return false;
-  return (
-    r.usedInRecipesDirect.length > 0 ||
-    r.usedInRecipesByTag.length > 0 ||
-    r.giftedToNeighbors.length > 0 ||
-    r.secretRecipesFromNeighbor.length > 0 ||
-    r.usedInFurnitureCraft.length > 0 ||
-    r.sameSetItems.length > 0
-  );
-});
+const hasAny = computed(() => hasAnyRelation(rel.value));
 </script>
 
 <template>

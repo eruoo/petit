@@ -10,7 +10,7 @@
     "brand:og-image": "node scripts/generate-og-image.ts",
     "preview": "cf-wrangler dev",
     "deploy": "pnpm build && cf deploy --prebuilt",
-    "check": "pnpm data:check && pnpm data:build && pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "check": "pnpm data:check && pnpm data:build && pnpm lint && pnpm format:check && nuxt typecheck && pnpm test",
     "data:ingest": "node scripts/ingest-xbgdwiki.ts",
     "data:build": "node scripts/build-catalog.ts",
     "data:diff": "node scripts/diff-catalog.ts",

@@ -64,12 +64,12 @@ test("服饰装扮支持部位/风格筛选、抽屉深链与同套装切换", a
   await expect(dialog.getByRole("heading", { name: "露草农裤" }).first()).toBeVisible();
 });
 
-test("全局搜索可检索家具与服饰并直达抽屉，进度中心统计全部 7 栏目", async ({ page }) => {
-  await page.goto("/");
-  await page
-    .getByRole("button", { name: /搜索/ })
-    .first()
-    .click();
+test("全局搜索可检索家具与服饰并直达抽屉，首页快捷键仅开单个弹窗，探索深链可定位条目", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog")).toHaveCount(1);
   const searchInput = page.getByRole("searchbox", { name: "全站搜索" });
   await searchInput.fill("假日渔船");
   await expect(page.getByRole("button", { name: /假日渔船/ })).toBeVisible();
@@ -78,6 +78,11 @@ test("全局搜索可检索家具与服饰并直达抽屉，进度中心统计�
   await expect(
     page.getByRole("dialog").getByRole("heading", { name: "假日渔船" }).first(),
   ).toBeVisible();
+
+  // Deep link to hidden CBT event in /explore auto-reveals and highlights it
+  await page.goto("/explore?item=event-san-ce");
+  await expect(page.locator("#explore-event-san-ce")).toBeVisible();
+  await expect(page.locator("#explore-event-san-ce")).toHaveClass(/is-highlighted/);
 
   await page.goto("/checklist");
   await expect(page.getByRole("heading", { name: "家具与蓝图" })).toBeVisible();

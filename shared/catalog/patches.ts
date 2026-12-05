@@ -1,4 +1,4 @@
-import type { CatalogEntity, PatchEntry } from "./schema.ts";
+import { catalogEntitySchema, type CatalogEntity, type PatchEntry } from "./schema.ts";
 
 export interface PatchConflict {
   patchId: string;
@@ -93,16 +93,26 @@ export function applyDomainPatches<T extends CatalogEntity>(
         });
         continue;
       }
-      if (!patch.value || typeof patch.value !== "object") {
+      const parsedAdded = catalogEntitySchema.safeParse(patch.value);
+      if (!parsedAdded.success) {
         conflicts.push({
           patchId: patch.id,
           entityId: patch.entityId,
-          reason: "add 补丁缺少完整实体对象 value",
+          reason: `add 补丁实体结构校验失败：${parsedAdded.error.issues[0]?.message ?? "invalid entity"}`,
+          targetValue: patch.value,
         });
         continue;
       }
-      const added = structuredClone(patch.value) as T;
-      itemsById.set(patch.entityId, added);
+      if (parsedAdded.data.id !== patch.entityId) {
+        conflicts.push({
+          patchId: patch.id,
+          entityId: patch.entityId,
+          reason: `add 补丁实体 id (${parsedAdded.data.id}) 与 entityId 不一致`,
+          targetValue: patch.value,
+        });
+        continue;
+      }
+      itemsById.set(patch.entityId, structuredClone(parsedAdded.data) as T);
       orderedIds.push(patch.entityId);
       appliedPatchIds.push(patch.id);
       continue;
@@ -175,15 +185,25 @@ export function applyDomainPatches<T extends CatalogEntity>(
       continue;
     }
 
-    setByPath(record, patch.path, patch.value);
-    if (patch.markVerified) {
-      if (!entity.verifiedFields.includes(patch.path)) {
-        entity.verifiedFields.push(patch.path);
-      }
-      if (patch.path === "versionStatus" && patch.value === "ob-verified") {
-        entity.versionStatus = "ob-verified";
-      }
+    const candidate = structuredClone(entity);
+    const candidateRecord = candidate as unknown as Record<string, unknown>;
+    setByPath(candidateRecord, patch.path, patch.value);
+    if (patch.markVerified && !candidate.verifiedFields.includes(patch.path)) {
+      candidate.verifiedFields.push(patch.path);
     }
+    const parsedCandidate = catalogEntitySchema.safeParse(candidate);
+    if (!parsedCandidate.success) {
+      conflicts.push({
+        patchId: patch.id,
+        entityId: patch.entityId,
+        path: patch.path,
+        reason: `override 补丁应用后实体结构校验失败：${parsedCandidate.error.issues[0]?.message ?? "invalid field value"}`,
+        actualBase: currentUpstream,
+        targetValue: patch.value,
+      });
+      continue;
+    }
+    itemsById.set(patch.entityId, parsedCandidate.data as T);
     appliedPatchIds.push(patch.id);
   }
 

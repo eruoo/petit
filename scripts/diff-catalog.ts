@@ -1,19 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { applyDomainPatches } from "../shared/catalog/patches.ts";
-import { buildCatalogRelations } from "../shared/catalog/relations.ts";
-import {
-  canonicalDomainFileSchema,
-  ingredientTaxonomyFileSchema,
-  patchFileSchema,
-  type CatalogEntity,
-} from "../shared/catalog/schema.ts";
+import { buildCatalogRelations, resolveEntityCrossLinks } from "../shared/catalog/relations.ts";
+import { ingredientTaxonomyFileSchema, type CatalogEntity } from "../shared/catalog/schema.ts";
 import { catalogDomains } from "../shared/routes.ts";
+import { loadMergedDomainCatalog } from "./lib/load-catalog.ts";
 
 const ROOT = process.cwd();
-const CANONICAL_DIR = path.join(ROOT, "data", "canonical");
-const PATCHES_DIR = path.join(ROOT, "data", "patches");
 const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "ingredient-tags.json");
 
 function loadArchiveCbt3RecipeNames(): Set<string> | null {
@@ -48,19 +41,11 @@ function main() {
 
   console.log("=== Petit Catalog Coverage & Patch Report ===");
   for (const def of catalogDomains) {
-    const canonicalPath = path.join(CANONICAL_DIR, `${def.domain}.json`);
-    if (!existsSync(canonicalPath)) {
-      console.log(`- ${def.domain.padEnd(10)} (${def.status}): [not ingested yet]`);
+    const res = loadMergedDomainCatalog(ROOT, def.domain);
+    if (!res) {
+      console.log(`- ${def.domain.padEnd(10)}: [not ingested yet]`);
       continue;
     }
-    const canonical = canonicalDomainFileSchema.parse(
-      JSON.parse(readFileSync(canonicalPath, "utf8")),
-    );
-    const patchPath = path.join(PATCHES_DIR, `${def.domain}.json`);
-    const patches = existsSync(patchPath)
-      ? patchFileSchema.parse(JSON.parse(readFileSync(patchPath, "utf8"))).patches
-      : [];
-    const res = applyDomainPatches(canonical.items, patches);
     allEntities.push(...res.items);
 
     const verified = res.items.filter((i) => i.versionStatus === "ob-verified").length;
@@ -69,21 +54,12 @@ function main() {
     const withIcon = res.items.filter((i) => i.icon !== null).length;
 
     console.log(
-      `- ${def.domain.padEnd(10)} (${def.status}): total=${res.items.length}, icon=${withIcon}/${res.items.length}, verified=${verified}, unverified=${unverified}, cbtOnly=${cbtOnly}, patches=${res.appliedPatchIds.length}, stale=${res.staleWarnings.length}, conflicts=${res.conflicts.length}`,
+      `- ${def.domain.padEnd(10)}: total=${res.items.length}, icon=${withIcon}/${res.items.length}, verified=${verified}, unverified=${unverified}, cbtOnly=${cbtOnly}, patches=${res.appliedPatchIds.length}, stale=${res.staleWarnings.length}, conflicts=${res.conflicts.length}`,
     );
   }
 
-  // Cross-link & bidirectional relation metrics
-  const targetNames = new Set<string>();
-  for (const e of allEntities) {
-    if (e.domain === "flora" || e.domain === "creatures") {
-      targetNames.add(e.name);
-      for (const a of e.aliases) targetNames.add(a);
-      if (e.domain === "flora") {
-        for (const v of e.variants) targetNames.add(v.name);
-      }
-    }
-  }
+  // Resolve cross-links before computing relation & link coverage
+  resolveEntityCrossLinks(allEntities);
 
   let recipeEntitySlots = 0;
   let recipeEntitySlotsLinked = 0;
@@ -95,12 +71,12 @@ function main() {
       for (const slot of e.ingredients) {
         if (slot.kind === "entity") {
           recipeEntitySlots++;
-          if (slot.ref || targetNames.has(slot.label)) recipeEntitySlotsLinked++;
+          if (slot.ref) recipeEntitySlotsLinked++;
         } else if (slot.kind === "any-of" && slot.options) {
           for (const opt of slot.options) {
             if (opt.kind === "entity") {
               recipeEntitySlots++;
-              if (opt.ref || targetNames.has(opt.label)) recipeEntitySlotsLinked++;
+              if (opt.ref) recipeEntitySlotsLinked++;
             }
           }
         }
@@ -108,26 +84,27 @@ function main() {
     } else if (e.domain === "furniture") {
       for (const mat of e.craftMaterials) {
         furnitureCraftMats++;
-        if (mat.ref || targetNames.has(mat.name)) furnitureCraftMatsLinked++;
+        if (mat.ref) furnitureCraftMatsLinked++;
       }
     }
   }
 
   const relations = buildCatalogRelations(allEntities, taxonomy.tags);
   const relValues = Object.values(relations);
+  const withDirectRecipe = relValues.filter((r) => r.usedInRecipesDirect.length > 0).length;
   const withSameSet = relValues.filter((r) => r.sameSetItems.length > 0).length;
   const withCraftUse = relValues.filter((r) => r.usedInFurnitureCraft.length > 0).length;
   const withGiftLink = relValues.filter((r) => r.giftedToNeighbors.length > 0).length;
 
   console.log("\n=== Cross-Link & Relation Coverage ===");
   console.log(
-    `- Recipe concrete ingredient slots linkable: ${recipeEntitySlotsLinked}/${recipeEntitySlots}`,
+    `- Recipe concrete ingredient slots linked: ${recipeEntitySlotsLinked}/${recipeEntitySlots}`,
   );
   console.log(
-    `- Furniture craft materials linkable:       ${furnitureCraftMatsLinked}/${furnitureCraftMats}`,
+    `- Furniture craft materials linked:       ${furnitureCraftMatsLinked}/${furnitureCraftMats}`,
   );
   console.log(
-    `- Entities with relations: sameSet=${withSameSet}, usedInCraft=${withCraftUse}, giftedToNeighbors=${withGiftLink}`,
+    `- Entities with relations: directRecipe=${withDirectRecipe}, sameSet=${withSameSet}, usedInCraft=${withCraftUse}, giftedToNeighbors=${withGiftLink}`,
   );
 
   // CBT3 Archive vs Open Beta recipe diff
