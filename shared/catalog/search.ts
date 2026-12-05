@@ -3,7 +3,9 @@ import type {
   EntityQuality,
   ExploreEntity,
   FloraEntity,
+  FurnitureEntity,
   NeighborEntity,
+  OutfitEntity,
   RecipeCategory,
   RecipeEntity,
   SearchIndexEntry,
@@ -294,6 +296,93 @@ export function filterExplore(
       item.subType ?? "",
       item.unlockCondition ?? "",
       item.description ?? "",
+      ...item.tags,
+      py?.pinyin ?? "",
+      py?.initials ?? "",
+    ];
+    return matchesSearchTokens(fields, tokens);
+  });
+}
+
+export function filterFurniture(
+  items: readonly FurnitureEntity[],
+  options: {
+    category?: string;
+    material?: string;
+    color?: string;
+    onlyCraftable?: boolean;
+    onlyUncollected?: boolean;
+    collectedIds?: ReadonlySet<string>;
+    query?: string;
+    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
+  },
+): FurnitureEntity[] {
+  const category = options.category ?? "all";
+  const material = options.material ?? "all";
+  const color = options.color ?? "all";
+  const tokens = tokenizeQuery(options.query ?? "");
+
+  return items.filter((item) => {
+    if (category !== "all" && item.furnitureCategory !== category) return false;
+    if (material !== "all" && !item.materials.includes(material)) return false;
+    if (color !== "all" && !item.colors.includes(color)) return false;
+    if (options.onlyCraftable && item.craftMaterials.length === 0) return false;
+    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
+    if (tokens.length === 0) return true;
+
+    const py = options.pinyinMap?.[item.id];
+    const fields = [
+      item.name,
+      item.enName ?? "",
+      item.furnitureCategory ?? "",
+      item.setName ?? "",
+      item.acquisition ?? "",
+      ...item.materials,
+      ...item.colors,
+      ...item.tags,
+      ...item.craftMaterials.map((m) => m.name),
+      py?.pinyin ?? "",
+      py?.initials ?? "",
+    ];
+    return matchesSearchTokens(fields, tokens);
+  });
+}
+
+export function filterOutfits(
+  items: readonly OutfitEntity[],
+  options: {
+    category?: string;
+    style?: string;
+    color?: string;
+    onlyUncollected?: boolean;
+    collectedIds?: ReadonlySet<string>;
+    query?: string;
+    pinyinMap?: Readonly<Record<string, { pinyin: string; initials: string }>>;
+  },
+): OutfitEntity[] {
+  const category = options.category ?? "all";
+  const style = options.style ?? "all";
+  const color = options.color ?? "all";
+  const tokens = tokenizeQuery(options.query ?? "");
+
+  return items.filter((item) => {
+    if (category !== "all" && item.outfitCategory !== category) return false;
+    if (style !== "all" && !item.styles.includes(style)) return false;
+    if (color !== "all" && !item.colors.includes(color)) return false;
+    if (options.onlyUncollected && options.collectedIds?.has(item.id)) return false;
+    if (tokens.length === 0) return true;
+
+    const py = options.pinyinMap?.[item.id];
+    const fields = [
+      item.name,
+      item.enName ?? "",
+      item.outfitCategory ?? "",
+      item.setName ?? "",
+      item.acquisition ?? "",
+      item.description ?? "",
+      ...item.styles,
+      ...item.colors,
+      ...item.materials,
       ...item.tags,
       py?.pinyin ?? "",
       py?.initials ?? "",

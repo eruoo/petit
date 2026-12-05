@@ -9,7 +9,8 @@ import {
   DialogRoot,
   DialogTitle,
 } from "reka-ui";
-import { catalogShards, ssrSearchIndex } from "~/generated/catalog-manifest";
+import { ssrSearchIndex } from "~/generated/catalog-manifest";
+import { useCatalogShards } from "~/composables/useCatalogShards";
 import EntityIcon from "../catalog/EntityIcon.vue";
 import { filterSearchIndex } from "#shared/catalog/search";
 import { getDomainRoute } from "#shared/routes";
@@ -18,25 +19,14 @@ import type { SearchIndexEntry } from "#shared/catalog/schema";
 const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
 const inputRef = ref<HTMLInputElement | null>(null);
-const entries = ref<readonly SearchIndexEntry[]>(ssrSearchIndex);
-const loadedFullIndex = ref(false);
-
-async function ensureFullIndex() {
-  if (loadedFullIndex.value || !import.meta.client) return;
-  try {
-    const data = await $fetch<SearchIndexEntry[]>(catalogShards.searchIndex);
-    if (Array.isArray(data)) {
-      entries.value = data;
-      loadedFullIndex.value = true;
-    }
-  } catch {
-    // Keep SSR fallback index
-  }
-}
+const { searchIndexItems, loadSearchIndexShard } = useCatalogShards();
+const entries = computed<readonly SearchIndexEntry[]>(
+  () => searchIndexItems.value ?? ssrSearchIndex,
+);
 
 watch(open, async (isOpen) => {
   if (isOpen) {
-    void ensureFullIndex();
+    void loadSearchIndexShard();
     await nextTick();
     inputRef.value?.focus();
   } else {
@@ -86,7 +76,7 @@ function selectEntry(entry: SearchIndexEntry) {
             v-model="query"
             type="search"
             class="search-input"
-            placeholder="搜索料理名、拼音首字母、食材、厨具或增益…"
+            placeholder="搜索料理、生物、作物、友邻、家具、服饰或拼音首字母…"
             aria-label="全站搜索"
           />
           <DialogClose class="icon-button" aria-label="关闭搜索">

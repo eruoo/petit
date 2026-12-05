@@ -49,9 +49,11 @@ pnpm install
 - `tests/unit/catalog-schema.test.ts`：覆盖统一 schema、三方补丁合并（正常/冲突/过时/孤儿）、食材标签匹配与双向关系图。
 - `tests/unit/catalog-search.test.ts`：覆盖多关键词、拼音/首字母搜索、厨具/分类筛选与未知力气排序垫底。
 - `tests/unit/phase2-filters.test.ts`：覆盖生物季节/昼夜/天气/地区组合筛选、作物 5 形态聚合检索、友邻星系/礼物筛选与探索分类。
+- `tests/unit/phase3-catalog.test.ts`：覆盖家具分类/材质/配色/可合成蓝图筛选、服饰部位/风格/配色筛选、`usedInFurnitureCraft` 材料反查与 `sameSetItems` 同套组关联。
 - `tests/unit/checklist.test.ts`：覆盖 `petit.checklist.v1` 序列化、`legacyIds` 迁移、合并/覆盖导入与损坏 JSON 容错。
 - `tests/e2e/handbook-recipes.spec.ts`：覆盖首页门户、旧首页查询参数重定向、料理搜索/筛选/视图切换、抽屉 `pushState` 与刷新直达静态详情页、全局 `Cmd+K` 搜索、收集状态持久化与移动端布局。
 - `tests/e2e/phase2-domains.spec.ts`：覆盖生物环境快筛与静态详情页、作物 5 形态变体与双向料理跳转、友邻偏爱礼物与秘制料理联动、探索兑换码/星系跳转与 `/checklist` 进度中心。
+- `tests/e2e/phase3-large-catalogs.spec.ts`：覆盖家具懒加载分片、蓝图筛选、48 条分块加载、`?item=` 抽屉深链与合成材料跳 `/flora/[slug]`；服饰风格/部位筛选、同套装抽屉切换与全站搜索直达家具/服饰。
 - `tests/e2e/seo.spec.ts`：覆盖核心栏目与静态详情页的无脚本元数据、`robots.txt`、`sitemap.xml`、尾斜杠重定向与 404。
 - `tests/e2e/about.spec.ts`：覆盖关于页来源署名、版本标识说明与收集记录导入导出。
 

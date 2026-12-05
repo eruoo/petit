@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import {
+  catalogIdsByDomain,
   ssrCreatures,
   ssrExplore,
   ssrFlora,
@@ -13,7 +14,7 @@ import { useSiteSeo } from "~/composables/useSiteSeo";
 useSiteSeo({
   title: "本地收集进度 · Petit 星布谷地资料手册",
   description:
-    "查看你在《星布谷地》料理、生物、种植采集、友邻与露卡果实中的收集进度并导入导出备份。",
+    "查看你在《星布谷地》料理、生物、种植采集、友邻、家具、服饰与露卡果实中的收集进度并导入导出备份。",
 });
 
 const checklist = useChecklist();
@@ -55,6 +56,18 @@ const sections = computed(() => [
     label: "露卡果实",
     path: "/explore",
     ids: lucaIds.value,
+  },
+  {
+    key: "furniture",
+    label: "家具与蓝图",
+    path: "/furniture",
+    ids: [...(catalogIdsByDomain.furniture ?? [])],
+  },
+  {
+    key: "outfits",
+    label: "服饰装扮",
+    path: "/outfits",
+    ids: [...(catalogIdsByDomain.outfits ?? [])],
   },
 ]);
 

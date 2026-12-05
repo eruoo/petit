@@ -10,7 +10,9 @@ import {
 } from "reka-ui";
 import CreatureDetailBody from "./CreatureDetailBody.vue";
 import FloraDetailBody from "./FloraDetailBody.vue";
+import FurnitureDetailBody from "./FurnitureDetailBody.vue";
 import NeighborDetailBody from "./NeighborDetailBody.vue";
+import OutfitDetailBody from "./OutfitDetailBody.vue";
 import RecipeDetailBody from "./RecipeDetailBody.vue";
 import type { CatalogEntity } from "#shared/catalog/schema";
 
@@ -69,6 +71,11 @@ function handleOpenChange(next: boolean) {
             :neighbor="props.entity"
             show-full-page-link
           />
+          <FurnitureDetailBody
+            v-else-if="props.entity?.domain === 'furniture'"
+            :furniture="props.entity"
+          />
+          <OutfitDetailBody v-else-if="props.entity?.domain === 'outfits'" :outfit="props.entity" />
         </div>
       </DialogContent>
     </DialogPortal>

@@ -14,12 +14,14 @@ import {
   type EntityQuality,
   type ExploreEntity,
   type FloraEntity,
+  type FurnitureEntity,
   type IdRegistryFile,
   type IngredientSlot,
   type IngredientTag,
   type MediaAsset,
   type MediaManifest,
   type NeighborEntity,
+  type OutfitEntity,
   type RecipeBuff,
   type RecipeCategory,
   type RecipeEntity,
@@ -228,7 +230,9 @@ function loadOrCreateRegistry(domain: CatalogDomain): {
         ? "creature"
         : domain === "neighbors"
           ? "neighbor"
-          : domain;
+          : domain === "outfits"
+            ? "outfit"
+            : domain;
 
   function allocate(sourceKey: string, customSlugSeed?: string) {
     let entry = byKey.get(sourceKey);
@@ -1393,6 +1397,192 @@ async function ingestExplore(
   console.log(`[ingest] explore=${exploreItems.length}`);
 }
 
+// ---------- FURNITURE ----------
+
+function parseCraftMaterials(raw: string | undefined): Array<{ name: string; quantity: number }> {
+  if (!raw) return [];
+  const result: Array<{ name: string; quantity: number }> = [];
+  for (const segment of raw
+    .split(/[、,，\n]+/u)
+    .map((s) => s.trim())
+    .filter(Boolean)) {
+    const match = segment.match(/^([^×xX*]+?)\s*[×xX*]\s*(\d+)$/u);
+    if (match) {
+      const name = match[1]!.trim();
+      const quantity = Number(match[2]);
+      if (name && Number.isInteger(quantity) && quantity > 0) {
+        result.push({ name, quantity });
+      }
+    }
+  }
+  return result;
+}
+
+async function ingestFurniture(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mediaManifest: MediaManifest,
+) {
+  const page = loadPage("数据：家具", cacheDir, useCacheOnly);
+  const srcRef = makeSourceRef(page, nowIso);
+  const cards = parseItemTemplates(page.page.content);
+  const mirrorFiles = buildMirrorFileIndex(path.join(MIRROR_ASSETS_DIR, "furniture"));
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("furniture");
+
+  const items: FurnitureEntity[] = [];
+  const byName = new Map<string, FurnitureEntity>();
+  let iconCount = 0;
+
+  for (const card of cards) {
+    const craftMaterials = parseCraftMaterials(card.fields["合成材料"]);
+    const existing = byName.get(card.name);
+    if (existing) {
+      if (existing.craftMaterials.length === 0 && craftMaterials.length > 0) {
+        existing.craftMaterials = craftMaterials;
+      }
+      if (!existing.setName && card.fields["所属套组"]?.trim()) {
+        existing.setName = card.fields["所属套组"].trim();
+      }
+      if (!existing.acquisition && card.fields["获取方式"]?.trim()) {
+        existing.acquisition = card.fields["获取方式"].trim();
+      }
+      if (existing.materials.length === 0) {
+        existing.materials = splitList(card.fields["材质"]);
+      }
+      if (existing.colors.length === 0) {
+        existing.colors = splitList(card.fields["颜色"]);
+      }
+      continue;
+    }
+
+    const regEntry = allocate(card.name);
+    let iconId: string | null = null;
+    const mirrorPath = mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
+    if (mirrorPath) {
+      const asset = await encodeDeterministicWebp(
+        readFileSync(mirrorPath),
+        256,
+        "xbgdwiki.com (GitHub mirror)",
+        "https://github.com/qingyanghuabendan/xbgd-wiki",
+      );
+      mediaManifest.assets[asset.id] = asset;
+      iconId = asset.id;
+      iconCount++;
+    }
+
+    const setName = card.fields["所属套组"]?.trim() || null;
+    const tags = splitList(card.fields.tags);
+    const isSnowfallOb =
+      (setName ?? "").includes("雪") ||
+      tags.some((t) => t.includes("沐雪")) ||
+      craftMaterials.some((m) => m.name === "雪晶" || m.name === "纯净雪花");
+
+    const entity: FurnitureEntity = {
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "furniture",
+      facets: ["collectible", "gift"],
+      name: card.name,
+      enName: null,
+      aliases: regEntry.aliases,
+      quality: null,
+      icon: iconId,
+      description: card.fields["用途"]?.trim() || null,
+      acquisition: card.fields["获取方式"]?.trim() || null,
+      tags,
+      versionStatus: isSnowfallOb ? "ob-verified" : "ob-unverified",
+      verifiedFields: isSnowfallOb ? ["name"] : [],
+      sources: [srcRef],
+      externalRefs: { xbgdwiki: { title: card.name } },
+      furnitureCategory: card.fields["家具分类"]?.trim() || null,
+      materials: splitList(card.fields["材质"]),
+      colors: splitList(card.fields["颜色"]),
+      setName,
+      craftMaterials,
+    };
+    items.push(entity);
+    byName.set(card.name, entity);
+  }
+
+  saveCanonicalAndIds("furniture", idsPath, registry, [srcRef], items, nowIso);
+  console.log(
+    `[ingest] furniture=${items.length}, craftable=${items.filter((i) => i.craftMaterials.length > 0).length}, icons=${iconCount}/${items.length}`,
+  );
+}
+
+// ---------- OUTFITS ----------
+
+async function ingestOutfits(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mediaManifest: MediaManifest,
+) {
+  const page = loadPage("数据：服饰", cacheDir, useCacheOnly);
+  const srcRef = makeSourceRef(page, nowIso);
+  const cards = parseItemTemplates(page.page.content);
+  const mirrorFiles = buildMirrorFileIndex(path.join(MIRROR_ASSETS_DIR, "clothing"));
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("outfits");
+
+  const items: OutfitEntity[] = [];
+  const seenNames = new Set<string>();
+  let iconCount = 0;
+
+  for (const card of cards) {
+    if (seenNames.has(card.name)) continue;
+    seenNames.add(card.name);
+
+    const regEntry = allocate(card.name);
+    let iconId: string | null = null;
+    const mirrorPath = mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
+    if (mirrorPath) {
+      const asset = await encodeDeterministicWebp(
+        readFileSync(mirrorPath),
+        256,
+        "xbgdwiki.com (GitHub mirror)",
+        "https://github.com/qingyanghuabendan/xbgd-wiki",
+      );
+      mediaManifest.assets[asset.id] = asset;
+      iconId = asset.id;
+      iconCount++;
+    }
+
+    const setName = card.fields["所属套装"]?.trim() || null;
+    const tags = splitList(card.fields.tags);
+    const isSnowfallOb = (setName ?? "").includes("沐雪") || tags.some((t) => t.includes("沐雪"));
+
+    items.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "outfits",
+      facets: ["collectible", "gift"],
+      name: card.name,
+      enName: null,
+      aliases: regEntry.aliases,
+      quality: null,
+      icon: iconId,
+      description: card.fields["描述"]?.trim() || null,
+      acquisition: card.fields["获取方式"]?.trim() || null,
+      tags,
+      versionStatus: isSnowfallOb ? "ob-verified" : "ob-unverified",
+      verifiedFields: isSnowfallOb ? ["name"] : [],
+      sources: [srcRef],
+      externalRefs: { xbgdwiki: { title: card.name } },
+      outfitCategory: card.fields["服饰分类"]?.trim() || null,
+      styles: splitList(card.fields["风格"]),
+      colors: splitList(card.fields["颜色"]),
+      materials: splitList(card.fields["材质"]),
+      setName,
+    });
+  }
+
+  saveCanonicalAndIds("outfits", idsPath, registry, [srcRef], items, nowIso);
+  console.log(`[ingest] outfits=${items.length}, icons=${iconCount}/${items.length}`);
+}
+
 function saveCanonicalAndIds(
   domain: CatalogDomain,
   idsPath: string,
@@ -1436,7 +1626,7 @@ async function main() {
 
   const targets =
     domainArg === "all"
-      ? ["recipes", "creatures", "flora", "neighbors", "explore"]
+      ? ["recipes", "creatures", "flora", "neighbors", "explore", "furniture", "outfits"]
       : domainArg.split(",").map((d) => d.trim());
 
   if (targets.includes("recipes")) {
@@ -1453,6 +1643,12 @@ async function main() {
   }
   if (targets.includes("explore")) {
     await ingestExplore(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+  }
+  if (targets.includes("furniture")) {
+    await ingestFurniture(cacheDir, useCacheOnly, nowIso, mediaManifest);
+  }
+  if (targets.includes("outfits")) {
+    await ingestOutfits(cacheDir, useCacheOnly, nowIso, mediaManifest);
   }
 
   writeFileSync(

@@ -26,8 +26,9 @@ Petit 是面向《星布谷地》（Petit Planet）2026 年公测版本的非官
 
 ## 路由与渲染边界
 
-- **路由单一事实来源**：`shared/routes.ts` 维护全站 7 大栏目定义（当前已激活 `/recipes`、`/creatures`、`/flora`、`/neighbors`、`/explore` 与 `/checklist`，Phase 3 接入 `/furniture` 与 `/outfits`），供页头导航、`nuxt.config.ts` 预渲染清单、`server/routes/sitemap.xml.get.ts` 与 SEO 测试共用。
-- **核心栏目静态详情页 + 站内抽屉增强**：料理、生物、种植采集、友邻等核心栏目在构建时生成规范静态详情页（如 `/recipes/<slug>`），确保无脚本抓取与分享预览完整；列表内普通点击拦截导航，打开 Reka UI 抽屉并通过 `history.pushState` 更新为规范 URL，刷新或直链访问直接落到静态详情页。
+- **路由单一事实来源**：`shared/routes.ts` 维护全站 7 大栏目定义（`/recipes`、`/creatures`、`/flora`、`/neighbors`、`/explore`、`/furniture`、`/outfits` 与 `/checklist` 已全部激活），供页头导航、`nuxt.config.ts` 预渲染清单、`server/routes/sitemap.xml.get.ts` 与 SEO 测试共用。
+- **核心栏目静态详情页 + 站内抽屉增强**：料理、生物、种植采集、友邻 4 个核心栏目在构建时生成规范静态详情页（如 `/recipes/<slug>`），确保无脚本抓取与分享预览完整；列表内普通点击拦截导航，打开 Reka UI 抽屉并通过 `history.pushState` 更新为规范 URL，刷新或直链访问直接落到静态详情页。
+- **海量图鉴分片懒加载与分块渲染**：家具（890 条）与服饰（590 条）不生成独立静态详情页，首屏通过 `ssrFurniturePreview` / `ssrOutfitsPreview` 提供 24 条预渲染预览与 `<link rel="preload" as="fetch">` 预加载，客户端挂载后按需拉取带内容哈希的 `/data/furniture.<hash>.json`、`/data/outfits.<hash>.json` 与 `/data/relations.<hash>.json`，列表采用 48 条分块渐进展开与 `content-visibility: auto`，详情通过 `?item=<slug>` 抽屉深链与同套组双向跳转承载。
 - **旧首页链接兼容**：首页 `/` 升级为全站总览门户后，客户端挂载时自动识别旧菜谱查询参数（`q`、`category`、`sort`、`ingredient`）并跳转至 `/recipes`。
 
 ## 媒体资产与本地收集
