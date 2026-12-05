@@ -3,7 +3,7 @@
 ## 文档导航
 
 - [系统架构](architecture.md)：Petit v2 纯静态资料站的整体数据流、离线采集与编译期分片、路由单一事实来源、静态详情页 + 抽屉增强与媒体托管策略。
-- [图鉴数据契约](catalog-data.md)：6 大数据领域 Zod schema、不可变 `entityId` 与注册表、多形态变体、食材类别标签、三方合并补丁与 `versionStatus` 版本标识规则。
+- [图鉴数据契约](catalog-data.md)：7 大公测图鉴领域 Zod schema、不可变 `entityId` 与注册表、多形态变体、食材类别标签、三方合并补丁与 `versionStatus` 版本标识规则。
 - [开发指南](development.md)：技术栈、环境安装、本地开发、数据管线命令、检查与测试、静态构建、Cloudflare 部署与 Git hooks。
 - [小星球品牌素材](references/branding/cake-planet.md)：矢量星球图标的设计取舍、唯一源文件、favicon 与静态分享图的导出方式。
 

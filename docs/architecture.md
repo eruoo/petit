@@ -36,4 +36,4 @@ Petit 是面向《星布谷地》（Petit Planet）2026 年公测版本的非官
 ## 媒体资产与本地收集
 
 - **媒体托管（Option A）**：图标在 `data:ingest` 阶段通过 `sharp` 确定性转码为无元数据 WebP（`<= 256px`、不放大原图），内容寻址保存于 `public/media/<sha256_12>.webp`，清单由 `data/media-manifest.json` 校验哈希与字节数。预留 `NUXT_PUBLIC_MEDIA_BASE_URL` 环境变量以便未来超 ~100 MB 时平滑切换至 Cloudflare R2。
-- **本地收集追踪**：`useChecklist` 将勾选记录保存在浏览器 `localStorage`（`petit.checklist.v1`），支持 `legacyIds` 自动迁移、多标签页 `storage` 同步与 `/about` 页面 JSON 导出/导入，不上传任何服务器。
+- **本地收集追踪**：`useChecklist` 将勾选记录保存在浏览器 `localStorage`（`petit.checklist.v1`），支持 `legacyIds` 自动迁移、多标签页 `storage` 同步与 `/checklist`、`/about` 页面 JSON 导出/导入，不上传任何服务器。

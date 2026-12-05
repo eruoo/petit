@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { catalogIdsByDomain, collectibleExploreIds } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
+import { allCollectibleIds, collectibleSections } from "~/utils/collectible-sections";
 
 useSiteSeo({
   title: "本地收集进度 · Petit 星布谷地资料手册",
@@ -15,59 +15,11 @@ const importText = ref("");
 const feedback = ref<string | null>(null);
 const confirmClear = ref(false);
 
-const sections = computed(() => [
-  {
-    key: "recipes",
-    label: "料理菜谱",
-    path: "/recipes",
-    ids: [...(catalogIdsByDomain.recipes ?? [])],
-  },
-  {
-    key: "creatures",
-    label: "生物图鉴",
-    path: "/creatures",
-    ids: [...(catalogIdsByDomain.creatures ?? [])],
-  },
-  {
-    key: "flora",
-    label: "种植与采集",
-    path: "/flora",
-    ids: [...(catalogIdsByDomain.flora ?? [])],
-  },
-  {
-    key: "neighbors",
-    label: "友邻居民",
-    path: "/neighbors",
-    ids: [...(catalogIdsByDomain.neighbors ?? [])],
-  },
-  {
-    key: "explore",
-    label: "露卡果实",
-    path: "/explore",
-    ids: [...collectibleExploreIds],
-  },
-  {
-    key: "furniture",
-    label: "家具与蓝图",
-    path: "/furniture",
-    ids: [...(catalogIdsByDomain.furniture ?? [])],
-  },
-  {
-    key: "outfits",
-    label: "服饰装扮",
-    path: "/outfits",
-    ids: [...(catalogIdsByDomain.outfits ?? [])],
-  },
-]);
-
-const totalCollectible = computed(() => sections.value.reduce((acc, s) => acc + s.ids.length, 0));
-const totalCollected = computed(() =>
-  sections.value.reduce((acc, s) => acc + checklist.countIn(s.ids), 0),
-);
+const sections = collectibleSections;
+const totalCollectible = allCollectibleIds.length;
+const totalCollected = computed(() => checklist.countIn(allCollectibleIds));
 const totalPercent = computed(() =>
-  totalCollectible.value > 0
-    ? Math.round((totalCollected.value / totalCollectible.value) * 100)
-    : 0,
+  totalCollectible > 0 ? Math.round((totalCollected.value / totalCollectible) * 100) : 0,
 );
 
 function sectionPercent(ids: readonly string[]): number {

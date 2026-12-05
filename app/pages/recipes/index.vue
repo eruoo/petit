@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { recipePinyinMap } from "~/generated/catalog-links";
+import { computed, onMounted, ref, watch } from "vue";
+import { entityPinyinMap } from "~/generated/catalog-links";
 import { ssrRecipes } from "~/generated/catalog-recipes";
 import { useChecklist } from "~/composables/useChecklist";
+import { usePathEntityDrawer } from "~/composables/usePathEntityDrawer";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityDetailDrawer from "~/components/catalog/EntityDetailDrawer.vue";
 import EntityIcon from "~/components/catalog/EntityIcon.vue";
@@ -25,6 +26,12 @@ useSiteSeo({
 const route = useRoute();
 const router = useRouter();
 const checklist = useChecklist();
+const {
+  activeEntity: activeRecipe,
+  drawerOpen,
+  openDrawer: openRecipeDrawer,
+  handleDrawerClosed,
+} = usePathEntityDrawer<RecipeEntity>("/recipes");
 
 const categoryOptions: Array<RecipeCategory | "all"> = [
   "all",
@@ -45,40 +52,27 @@ const sort = ref<RecipeSortMode>("default");
 const viewMode = ref<"grid" | "list">("grid");
 const onlyUncollected = ref(false);
 
-const activeRecipe = ref<RecipeEntity | null>(null);
-const drawerOpen = ref(false);
-const savedListUrl = ref<string | null>(null);
-
-function parseCategoryParam(value: unknown): RecipeCategory | "all" {
-  if (typeof value === "string" && categoryOptions.includes(value as RecipeCategory | "all")) {
-    return value as RecipeCategory | "all";
-  }
-  return "all";
-}
-
-function parseSortParam(value: unknown): RecipeSortMode {
-  if (value === "energy-desc" || value === "energy-asc") return value;
-  return "default";
-}
-
-function parseCookwareParam(value: unknown): string {
-  if (
-    typeof value === "string" &&
-    cookwareOptions.includes(value as (typeof cookwareOptions)[number])
-  ) {
-    return value;
-  }
-  return "all";
-}
-
 function applyRouteQuery() {
-  selectedCategory.value = parseCategoryParam(route.query.category);
-  selectedCookware.value = parseCookwareParam(route.query.cookware);
-  sort.value = parseSortParam(route.query.sort);
-  query.value = typeof route.query.q === "string" ? route.query.q : "";
+  const q = route.query;
+  if (
+    typeof q.category === "string" &&
+    categoryOptions.includes(q.category as RecipeCategory | "all")
+  ) {
+    selectedCategory.value = q.category as RecipeCategory | "all";
+  }
+  if (
+    typeof q.cookware === "string" &&
+    cookwareOptions.includes(q.cookware as (typeof cookwareOptions)[number])
+  ) {
+    selectedCookware.value = q.cookware;
+  }
+  if (q.sort === "energy-desc" || q.sort === "energy-asc") {
+    sort.value = q.sort;
+  }
+  query.value = typeof q.q === "string" ? q.q : "";
 }
 
-function syncUrlQuery() {
+watch([selectedCategory, selectedCookware, sort, query], () => {
   if (!hydrated.value || drawerOpen.value) return;
   const nextQuery: Record<string, string> = {};
   if (selectedCategory.value !== "all") nextQuery.category = selectedCategory.value;
@@ -86,10 +80,6 @@ function syncUrlQuery() {
   if (query.value.trim()) nextQuery.q = query.value;
   if (sort.value !== "default") nextQuery.sort = sort.value;
   void router.replace({ path: "/recipes", query: nextQuery });
-}
-
-watch([selectedCategory, selectedCookware, sort, query], () => {
-  syncUrlQuery();
 });
 
 const filteredRecipes = computed(() =>
@@ -100,62 +90,29 @@ const filteredRecipes = computed(() =>
     sort: sort.value,
     onlyUncollected: onlyUncollected.value,
     collectedIds: checklist.checkedSet.value,
-    pinyinMap: recipePinyinMap,
+    pinyinMap: entityPinyinMap,
   }),
 );
 
 const collectedCount = computed(() => checklist.countIn(ssrRecipes.map((r) => r.id)));
 
-function openRecipeDrawer(recipe: RecipeEntity, event: MouseEvent) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-    return;
-  }
-  event.preventDefault();
-  savedListUrl.value = `${window.location.pathname}${window.location.search}`;
-  activeRecipe.value = recipe;
-  drawerOpen.value = true;
-  window.history.pushState({ petitDrawer: recipe.slug }, "", `/recipes/${recipe.slug}`);
-}
-
-function handleDrawerClosed() {
-  activeRecipe.value = null;
-  if (import.meta.client && savedListUrl.value && window.location.pathname !== "/recipes") {
-    window.history.replaceState(null, "", savedListUrl.value);
-  }
-  savedListUrl.value = null;
-}
-
-function handlePopState() {
-  if (drawerOpen.value && window.location.pathname === "/recipes") {
-    drawerOpen.value = false;
-    activeRecipe.value = null;
-    savedListUrl.value = null;
-  }
-}
-
 function resetFilters() {
   selectedCategory.value = "all";
   selectedCookware.value = "all";
   query.value = "";
+  sort.value = "default";
   onlyUncollected.value = false;
 }
 
 onMounted(() => {
   applyRouteQuery();
   hydrated.value = true;
-  window.addEventListener("popstate", handlePopState);
-});
-
-onUnmounted(() => {
-  if (import.meta.client) {
-    window.removeEventListener("popstate", handlePopState);
-  }
 });
 </script>
 
 <template>
   <main id="main-content" class="catalog-main">
-    <header class="page-head">
+    <header class="page-head recipes-head">
       <div>
         <h1>料理菜谱</h1>
         <p class="page-sub">
@@ -223,7 +180,7 @@ onUnmounted(() => {
 
         <select
           v-model="selectedCookware"
-          class="control-select"
+          class="filter-select"
           aria-label="按厨具筛选"
           :disabled="!hydrated"
         >
@@ -232,7 +189,7 @@ onUnmounted(() => {
           </option>
         </select>
 
-        <select v-model="sort" class="control-select" aria-label="排序方式" :disabled="!hydrated">
+        <select v-model="sort" class="filter-select" aria-label="排序方式" :disabled="!hydrated">
           <option value="default">默认顺序</option>
           <option value="energy-desc">力气从高到低</option>
           <option value="energy-asc">力气从低到高</option>
@@ -248,7 +205,13 @@ onUnmounted(() => {
     <div class="result-meta" aria-live="polite">
       <span>显示 {{ filteredRecipes.length }} 道料理</span>
       <button
-        v-if="selectedCategory !== 'all' || selectedCookware !== 'all' || query || onlyUncollected"
+        v-if="
+          selectedCategory !== 'all' ||
+          selectedCookware !== 'all' ||
+          sort !== 'default' ||
+          query ||
+          onlyUncollected
+        "
         type="button"
         class="reset-link"
         @click="resetFilters"
@@ -262,8 +225,8 @@ onUnmounted(() => {
       <button type="button" class="primary-button" @click="resetFilters">清除搜索条件</button>
     </div>
 
-    <div v-else-if="viewMode === 'grid'" class="recipe-grid">
-      <article v-for="recipe in filteredRecipes" :key="recipe.id" class="recipe-card">
+    <div v-else-if="viewMode === 'grid'" class="entity-grid">
+      <article v-for="recipe in filteredRecipes" :key="recipe.id" class="entity-card">
         <a
           :href="`/recipes/${recipe.slug}`"
           class="card-link"
@@ -283,7 +246,7 @@ onUnmounted(() => {
               <QualityBadge :quality="recipe.quality" />
               <VersionBadge :status="recipe.versionStatus" />
             </div>
-            <div class="card-facts">
+            <div class="card-facts recipe-facts">
               <span>{{ recipeCategoryLabels[recipe.category] }}</span>
               <span v-if="recipe.cookware">· {{ recipe.cookware }}</span>
               <span v-if="recipe.energy !== null">· {{ recipe.energy }} 力气</span>
@@ -364,30 +327,12 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.catalog-main {
-  width: min(1344px, calc(100% - 96px));
-  margin: 0 auto;
-  padding: 2rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.page-head {
+.recipes-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-}
-.page-head h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 800;
-}
-.page-sub {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--petit-color-foreground-muted);
 }
 .view-toggle {
   display: inline-flex;
@@ -407,197 +352,10 @@ onUnmounted(() => {
   background: var(--petit-color-primary);
   color: var(--petit-color-on-primary);
 }
-.controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.category-strip {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.category-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--petit-color-foreground-muted);
-  cursor: pointer;
-}
-.category-pill input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.category-pill.is-selected {
-  background: var(--petit-color-surface-accent-soft);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-foreground-heading);
-}
-.category-pill:has(input:focus-visible) {
-  outline: 2px solid var(--petit-color-focus);
-  outline-offset: 2px;
-}
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  align-items: center;
-}
-.search-box {
-  flex: 1 1 300px;
-  display: flex;
-  align-items: center;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  padding-right: 0.4rem;
-}
-.search-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 0;
-  background: transparent;
-  font-size: 0.92rem;
-  color: var(--petit-color-foreground);
-  outline: none;
-}
-.clear-btn {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-  color: var(--petit-color-foreground-muted);
-}
-.control-select {
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.875rem;
-  color: var(--petit-color-foreground);
-}
-.checkbox-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-.result-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  color: var(--petit-color-foreground-muted);
-}
-.reset-link {
-  color: var(--petit-color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 0.85rem;
-}
-.empty-state {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  border-radius: var(--petit-radius-lg);
-  background: var(--petit-color-surface);
-  border: 1px dashed var(--petit-color-border-strong);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-.recipe-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1rem;
-}
-.recipe-card {
-  position: relative;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  transition:
-    border-color 0.15s ease,
-    transform 0.15s ease;
-}
-.recipe-card:hover {
-  border-color: var(--petit-color-border-selected);
-  transform: translateY(-1px);
-}
-.card-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem;
-  height: 100%;
-}
-.card-visual {
-  display: flex;
-  justify-content: center;
-  padding-top: 0.25rem;
-}
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.card-name {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--petit-color-foreground-heading);
-}
-.card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.card-facts {
-  font-size: 0.78rem;
-  color: var(--petit-color-foreground-muted);
+.recipe-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-}
-.card-check-btn {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-background);
-  color: var(--petit-color-foreground-muted);
-  font-weight: 700;
-  font-size: 0.85rem;
-}
-.card-check-btn.is-checked {
-  background: var(--petit-color-primary);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-on-primary);
 }
 .recipe-list {
   display: flex;
@@ -674,31 +432,7 @@ onUnmounted(() => {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-@media (max-width: 900px) {
-  .catalog-main {
-    width: calc(100% - 48px);
-  }
-}
 @media (max-width: 600px) {
-  .catalog-main {
-    width: calc(100% - 32px);
-    padding: 1.25rem 0 3rem;
-  }
-  .recipe-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
   .row-link {
     flex-wrap: wrap;
   }

@@ -8,6 +8,9 @@ import {
 } from "#shared/catalog/checklist";
 import type { ChecklistStorage } from "#shared/catalog/schema";
 
+let storageListenerCount = 0;
+let activeStorageListener: ((event: StorageEvent) => void) | null = null;
+
 export function useChecklist() {
   const storage = useState<ChecklistStorage>("petit-checklist-storage", () =>
     createEmptyChecklist("1970-01-01T00:00:00.000Z"),
@@ -61,12 +64,19 @@ export function useChecklist() {
       loadFromLocalStorage();
       hydrated.value = true;
     }
-    window.addEventListener("storage", onStorageEvent);
+    if (storageListenerCount === 0) {
+      activeStorageListener = onStorageEvent;
+      window.addEventListener("storage", activeStorageListener);
+    }
+    storageListenerCount++;
   });
 
   onUnmounted(() => {
-    if (import.meta.client) {
-      window.removeEventListener("storage", onStorageEvent);
+    if (!import.meta.client) return;
+    storageListenerCount = Math.max(0, storageListenerCount - 1);
+    if (storageListenerCount === 0 && activeStorageListener) {
+      window.removeEventListener("storage", activeStorageListener);
+      activeStorageListener = null;
     }
   });
 

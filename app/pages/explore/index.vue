@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { ssrExplore } from "~/generated/catalog-explore";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
@@ -13,9 +13,11 @@ useSiteSeo({
   description: domainDef.seoDescription,
 });
 
+const route = useRoute();
 const checklist = useChecklist();
-const copiedCode = ref<string | null>(null);
+const copyStatus = ref<{ code: string; ok: boolean } | null>(null);
 const showCbtEvents = ref(false);
+const highlightedSlug = ref<string | null>(null);
 
 const redeemCodes = computed(() =>
   ssrExplore.filter((item) => item.exploreCategory === "redeem-code"),
@@ -38,16 +40,51 @@ const galaxyFilterMap: Record<string, string> = {
   "explore:snowfall-islands": "沐雪",
 };
 
+async function focusQueryItem() {
+  if (!import.meta.client) return;
+  const slug = typeof route.query.item === "string" ? route.query.item.trim() : "";
+  if (!slug) {
+    highlightedSlug.value = null;
+    return;
+  }
+  const matched = ssrExplore.find((item) => item.slug === slug);
+  if (!matched) {
+    highlightedSlug.value = null;
+    return;
+  }
+  if (matched.exploreCategory === "event" && matched.versionStatus === "cbt-only") {
+    showCbtEvents.value = true;
+  }
+  highlightedSlug.value = slug;
+  await nextTick();
+  document
+    .getElementById(`explore-${slug}`)
+    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+watch(
+  () => route.query.item,
+  () => {
+    void focusQueryItem();
+  },
+);
+
+onMounted(() => {
+  void focusQueryItem();
+});
+
 async function copyCode(code: string) {
+  let ok = false;
   try {
     await navigator.clipboard.writeText(code);
-    copiedCode.value = code;
-    window.setTimeout(() => {
-      if (copiedCode.value === code) copiedCode.value = null;
-    }, 2000);
+    ok = true;
   } catch {
-    copiedCode.value = code;
+    ok = false;
   }
+  copyStatus.value = { code, ok };
+  window.setTimeout(() => {
+    if (copyStatus.value?.code === code) copyStatus.value = null;
+  }, 2000);
 }
 </script>
 
@@ -61,11 +98,20 @@ async function copyCode(code: string) {
     <section class="explore-section" aria-label="公测兑换码">
       <h2>公测兑换码（{{ redeemCodes.length }}）</h2>
       <div class="code-grid">
-        <article v-for="item in redeemCodes" :key="item.id" class="code-card">
+        <article
+          v-for="item in redeemCodes"
+          :id="`explore-${item.slug}`"
+          :key="item.id"
+          class="code-card"
+          :class="{ 'is-highlighted': highlightedSlug === item.slug }"
+        >
           <div class="code-top">
             <code class="code-value">{{ item.code }}</code>
             <button type="button" class="copy-btn" @click="item.code && copyCode(item.code)">
-              {{ copiedCode === item.code ? "已复制" : "复制" }}
+              <template v-if="copyStatus?.code === item.code">
+                {{ copyStatus.ok ? "已复制" : "请手动复制" }}
+              </template>
+              <template v-else>复制</template>
             </button>
           </div>
           <p class="code-rewards">{{ item.rewards ?? "公测奖励" }}</p>
@@ -77,7 +123,13 @@ async function copyCode(code: string) {
     <section class="explore-section" aria-label="星系与星屿生态区">
       <h2>星系与星屿特产索引</h2>
       <div class="galaxy-grid">
-        <article v-for="g in galaxies" :key="g.id" class="galaxy-card">
+        <article
+          v-for="g in galaxies"
+          :id="`explore-${g.slug}`"
+          :key="g.id"
+          class="galaxy-card"
+          :class="{ 'is-highlighted': highlightedSlug === g.slug }"
+        >
           <div class="galaxy-head">
             <h3>{{ g.name }}</h3>
             <VersionBadge :status="g.versionStatus" />
@@ -104,7 +156,13 @@ async function copyCode(code: string) {
         </label>
       </div>
       <div class="event-list">
-        <article v-for="ev in events" :key="ev.id" class="event-card">
+        <article
+          v-for="ev in events"
+          :id="`explore-${ev.slug}`"
+          :key="ev.id"
+          class="event-card"
+          :class="{ 'is-highlighted': highlightedSlug === ev.slug }"
+        >
           <div>
             <strong>{{ ev.name }}</strong>
             <span class="event-dates">{{ ev.startDate ?? "?" }} — {{ ev.endDate ?? "?" }}</span>
@@ -117,7 +175,13 @@ async function copyCode(code: string) {
     <section class="explore-section" aria-label="露卡果实">
       <h2>露卡果实 · 地貌解锁（{{ lucaFruits.length }}）</h2>
       <div class="luca-grid">
-        <article v-for="item in lucaFruits" :key="item.id" class="luca-card">
+        <article
+          v-for="item in lucaFruits"
+          :id="`explore-${item.slug}`"
+          :key="item.id"
+          class="luca-card"
+          :class="{ 'is-highlighted': highlightedSlug === item.slug }"
+        >
           <EntityIcon :icon-id="item.icon" :name="item.name" size="sm" />
           <div class="luca-body">
             <div class="luca-head">
@@ -348,6 +412,10 @@ async function copyCode(code: string) {
   background: var(--petit-color-primary);
   border-color: var(--petit-color-border-selected);
   color: var(--petit-color-on-primary);
+}
+.is-highlighted {
+  border-color: var(--petit-color-border-selected);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--petit-color-primary) 28%, transparent);
 }
 @media (max-width: 900px) {
   .explore-main {

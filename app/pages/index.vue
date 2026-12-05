@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
-import {
-  catalogCounts,
-  catalogIdsByDomain,
-  collectibleExploreIds,
-} from "~/generated/catalog-manifest";
+import { computed, onMounted } from "vue";
+import { catalogCounts } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
-import GlobalSearchDialog from "~/components/site/GlobalSearchDialog.vue";
+import { allCollectibleIds } from "~/utils/collectible-sections";
 import { catalogDomains } from "#shared/routes";
 import { siteMetadata } from "#shared/site";
 
@@ -16,18 +12,10 @@ useSiteSeo(siteMetadata);
 const route = useRoute();
 const router = useRouter();
 const checklist = useChecklist();
-const searchOpen = ref(false);
+const searchOpen = useState<boolean>("petit-search-open", () => false);
 
-const collectibleIds = computed(() => [
-  ...(catalogIdsByDomain.recipes ?? []),
-  ...(catalogIdsByDomain.creatures ?? []),
-  ...(catalogIdsByDomain.flora ?? []),
-  ...(catalogIdsByDomain.neighbors ?? []),
-  ...collectibleExploreIds,
-  ...(catalogIdsByDomain.furniture ?? []),
-  ...(catalogIdsByDomain.outfits ?? []),
-]);
-const collectedTotal = computed(() => checklist.countIn(collectibleIds.value));
+const collectibleIds = allCollectibleIds;
+const collectedTotal = computed(() => checklist.countIn(collectibleIds));
 
 // 兼容旧版首页菜谱链接（如 /?q=苹果&category=simple&ingredient=小麦）
 onMounted(() => {
@@ -94,29 +82,21 @@ onMounted(() => {
       </div>
 
       <div class="domains-grid">
-        <template v-for="item in catalogDomains" :key="item.domain">
-          <NuxtLink v-if="item.status === 'active'" :to="item.path" class="domain-card is-active">
-            <div class="card-top">
-              <h3>{{ item.label }}</h3>
-              <span class="count-pill">{{ catalogCounts[item.domain] ?? 0 }} 条</span>
-            </div>
-            <p class="card-desc">{{ item.description }}</p>
-            <span class="card-cta">进入查阅 →</span>
-          </NuxtLink>
-
-          <div v-else class="domain-card is-planned" aria-disabled="true">
-            <div class="card-top">
-              <h3>{{ item.label }}</h3>
-              <span class="phase-pill">Phase {{ item.phase }} 接入</span>
-            </div>
-            <p class="card-desc">{{ item.description }}</p>
-            <span class="card-cta is-muted">公测数据建设中</span>
+        <NuxtLink
+          v-for="item in catalogDomains"
+          :key="item.domain"
+          :to="item.path"
+          class="domain-card is-active"
+        >
+          <div class="card-top">
+            <h3>{{ item.label }}</h3>
+            <span class="count-pill">{{ catalogCounts[item.domain] ?? 0 }} 条</span>
           </div>
-        </template>
+          <p class="card-desc">{{ item.description }}</p>
+          <span class="card-cta">进入查阅 →</span>
+        </NuxtLink>
       </div>
     </section>
-
-    <GlobalSearchDialog v-model:open="searchOpen" />
   </main>
 </template>
 
@@ -281,10 +261,6 @@ onMounted(() => {
   background: var(--petit-color-surface-hover);
   transform: translateY(-1px);
 }
-.domain-card.is-planned {
-  opacity: 0.72;
-  background: var(--petit-color-surface-band);
-}
 .card-top {
   display: flex;
   align-items: center;
@@ -305,14 +281,6 @@ onMounted(() => {
   background: var(--petit-color-surface-accent-soft);
   color: var(--petit-color-foreground-accent);
 }
-.phase-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: var(--petit-color-surface);
-  color: var(--petit-color-foreground-muted);
-}
 .card-desc {
   margin: 0;
   flex: 1;
@@ -324,9 +292,6 @@ onMounted(() => {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--petit-color-link);
-}
-.card-cta.is-muted {
-  color: var(--petit-color-foreground-muted);
 }
 @media (max-width: 900px) {
   .home-main {

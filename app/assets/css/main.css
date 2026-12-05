@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "petit-ui/tailwind.css";
+@import "./catalog-list.css";
 
 @layer base {
   body {
@@ -34,18 +35,6 @@
 }
 
 @layer components {
-  .dish-quality[data-quality="blue"] {
-    --dish-quality-background: #dceaf0;
-    --dish-quality-foreground: #365f78;
-  }
-  .dish-quality[data-quality="purple"] {
-    --dish-quality-background: #e8dcf0;
-    --dish-quality-foreground: #704985;
-  }
-  .dish-quality[data-quality="gold"] {
-    --dish-quality-background: #f5dfb8;
-    --dish-quality-foreground: #805719;
-  }
   .icon-button {
     display: inline-flex;
     align-items: center;

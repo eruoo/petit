@@ -9,6 +9,7 @@ import {
 import { ssrOutfitsPreview } from "~/generated/catalog-previews";
 import { useCatalogShards } from "~/composables/useCatalogShards";
 import { useChecklist } from "~/composables/useChecklist";
+import { useQueryEntityDrawer } from "~/composables/useQueryEntityDrawer";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityDetailDrawer from "~/components/catalog/EntityDetailDrawer.vue";
 import EntityIcon from "~/components/catalog/EntityIcon.vue";
@@ -25,18 +26,16 @@ useSiteSeo({
   description: domainDef.seoDescription,
 });
 
-if (catalogShards.domains.outfits) {
-  useHead({
-    link: [
-      {
-        rel: "preload",
-        as: "fetch",
-        href: catalogShards.domains.outfits,
-        crossorigin: "anonymous",
-      },
-    ],
-  });
-}
+useHead({
+  link: [
+    {
+      rel: "preload",
+      as: "fetch",
+      href: catalogShards.outfits,
+      crossorigin: "anonymous",
+    },
+  ],
+});
 
 const route = useRoute();
 const router = useRouter();
@@ -55,9 +54,6 @@ const color = ref<string>("all");
 const onlyUncollected = ref(false);
 const query = ref("");
 const visibleCount = ref(PAGE_SIZE);
-
-const activeItem = ref<OutfitEntity | null>(null);
-const drawerOpen = ref(false);
 
 const categoryOptions = ["all", ...outfitFacets.categories];
 
@@ -87,6 +83,19 @@ function buildFilterQuery(itemSlug?: string | null): Record<string, string> {
   return next;
 }
 
+const {
+  activeEntity: activeItem,
+  drawerOpen,
+  syncDrawerFromQuery,
+  openDrawer,
+  handleDrawerClosed,
+} = useQueryEntityDrawer<OutfitEntity>({
+  basePath: "/outfits",
+  allItems,
+  hydrated,
+  buildFilterQuery,
+});
+
 watch([category, style, color, query], () => {
   visibleCount.value = PAGE_SIZE;
   if (!hydrated.value) return;
@@ -96,27 +105,6 @@ watch([category, style, color, query], () => {
 
 watch(onlyUncollected, () => {
   visibleCount.value = PAGE_SIZE;
-});
-
-function syncDrawerFromQuery() {
-  const slug = typeof route.query.item === "string" ? route.query.item.trim() : "";
-  if (!slug) {
-    if (drawerOpen.value) {
-      drawerOpen.value = false;
-      activeItem.value = null;
-    }
-    return;
-  }
-  const found = allItems.value.find((item) => item.slug === slug);
-  if (found) {
-    activeItem.value = found;
-    drawerOpen.value = true;
-  }
-}
-
-watch([() => route.query.item, allItems], () => {
-  if (!hydrated.value) return;
-  syncDrawerFromQuery();
 });
 
 const filtered = computed(() =>
@@ -145,23 +133,6 @@ const hasActiveFilter = computed(
     onlyUncollected.value ||
     Boolean(query.value.trim()),
 );
-
-function openDrawer(item: OutfitEntity, event: MouseEvent) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-    return;
-  }
-  event.preventDefault();
-  activeItem.value = item;
-  drawerOpen.value = true;
-  void router.replace({ path: "/outfits", query: buildFilterQuery(item.slug) });
-}
-
-function handleDrawerClosed() {
-  activeItem.value = null;
-  if (typeof route.query.item === "string") {
-    void router.replace({ path: "/outfits", query: buildFilterQuery(null) });
-  }
-}
 
 function resetFilters() {
   category.value = "all";
@@ -316,188 +287,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.catalog-main {
-  width: min(1344px, calc(100% - 96px));
-  margin: 0 auto;
-  padding: 2rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.page-head h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 800;
-}
-.page-sub {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--petit-color-foreground-muted);
-}
-.controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.category-strip {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.category-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--petit-color-foreground-muted);
-  cursor: pointer;
-}
-.category-pill input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-}
-.category-pill.is-selected {
-  background: var(--petit-color-surface-accent-soft);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-foreground-heading);
-}
-.search-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  align-items: center;
-}
-.search-box {
-  flex: 1 1 260px;
-  display: flex;
-  align-items: center;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  padding-right: 0.4rem;
-}
-.search-input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 0;
-  background: transparent;
-  font-size: 0.92rem;
-  color: var(--petit-color-foreground);
-  outline: none;
-}
-.clear-btn {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-  color: var(--petit-color-foreground-muted);
-}
-.filter-select {
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  font-size: 0.86rem;
-  color: var(--petit-color-foreground);
-}
-.checkbox-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-.result-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  color: var(--petit-color-foreground-muted);
-}
-.reset-link {
-  color: var(--petit-color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.empty-state {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  border-radius: var(--petit-radius-lg);
-  background: var(--petit-color-surface);
-  border: 1px dashed var(--petit-color-border-strong);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-.entity-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 1rem;
-}
-.entity-card {
-  position: relative;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-  content-visibility: auto;
-  contain-intrinsic-size: 220px;
-}
-.entity-card:hover {
-  border-color: var(--petit-color-border-selected);
-}
-.card-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 1rem;
-  height: 100%;
-}
-.card-visual {
-  display: flex;
-  justify-content: center;
-}
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-.card-name {
-  margin: 0;
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-.card-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.sub-chip {
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: var(--petit-color-surface-band);
-  color: var(--petit-color-foreground-muted);
-}
 .style-chip {
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
@@ -505,72 +294,5 @@ onMounted(async () => {
   font-weight: 700;
   background: var(--petit-color-surface-accent-soft);
   color: var(--petit-color-foreground-accent);
-}
-.card-facts {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--petit-color-foreground-muted);
-}
-.card-check-btn {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-background);
-  color: var(--petit-color-foreground-muted);
-  font-weight: 700;
-}
-.card-check-btn.is-checked {
-  background: var(--petit-color-primary);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-on-primary);
-}
-.load-more-wrap {
-  display: flex;
-  justify-content: center;
-  padding-top: 0.75rem;
-}
-.load-more-btn {
-  min-height: 44px;
-  padding: 0 1.6rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--petit-color-foreground-heading);
-}
-.load-more-btn:hover {
-  border-color: var(--petit-color-border-selected);
-  background: var(--petit-color-surface-hover);
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-@media (max-width: 900px) {
-  .catalog-main {
-    width: calc(100% - 48px);
-  }
-}
-@media (max-width: 600px) {
-  .catalog-main {
-    width: calc(100% - 32px);
-    padding: 1.25rem 0 3rem;
-  }
-  .entity-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
 }
 </style>

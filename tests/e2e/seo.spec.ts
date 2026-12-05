@@ -25,13 +25,11 @@ for (const { path, title, description } of [
     title: siteMetadata.title,
     description: siteMetadata.description,
   },
-  ...catalogDomains
-    .filter((d) => d.status === "active")
-    .map((d) => ({
-      path: d.path,
-      title: d.seoTitle,
-      description: d.seoDescription,
-    })),
+  ...catalogDomains.map((d) => ({
+    path: d.path,
+    title: d.seoTitle,
+    description: d.seoDescription,
+  })),
   {
     path: "/about",
     title: aboutPageMetadata.title,

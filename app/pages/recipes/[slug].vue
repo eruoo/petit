@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { computed } from "vue";
 import { ssrRecipes } from "~/generated/catalog-recipes";
 import { useSiteSeo } from "~/composables/useSiteSeo";
+import EntityDetailPageShell from "~/components/catalog/EntityDetailPageShell.vue";
 import RecipeDetailBody from "~/components/catalog/RecipeDetailBody.vue";
 
 const route = useRoute();
-const slug = computed(() => String(route.params.slug ?? ""));
-const recipe = computed(() => ssrRecipes.find((item) => item.slug === slug.value) ?? null);
+const currentRecipe = ssrRecipes.find((item) => item.slug === String(route.params.slug ?? ""));
 
-if (!recipe.value) {
+if (!currentRecipe) {
   throw createError({
     statusCode: 404,
     statusMessage: "Recipe not found",
   });
 }
-
-const currentRecipe = recipe.value;
 
 const ingredientSummary =
   currentRecipe.ingredients.length > 0
@@ -37,66 +34,11 @@ useSiteSeo({
 </script>
 
 <template>
-  <main id="main-content" class="detail-page">
-    <nav class="breadcrumb" aria-label="面包屑导航">
-      <NuxtLink to="/">首页</NuxtLink>
-      <span aria-hidden="true">/</span>
-      <NuxtLink to="/recipes">料理菜谱</NuxtLink>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{ currentRecipe.name }}</span>
-    </nav>
-
-    <article class="detail-card">
-      <RecipeDetailBody :recipe="currentRecipe" />
-    </article>
-
-    <div class="detail-footer">
-      <NuxtLink to="/recipes" class="back-link">← 返回料理菜谱列表</NuxtLink>
-    </div>
-  </main>
+  <EntityDetailPageShell
+    list-path="/recipes"
+    list-label="料理菜谱"
+    :entity-name="currentRecipe.name"
+  >
+    <RecipeDetailBody :recipe="currentRecipe" />
+  </EntityDetailPageShell>
 </template>
-
-<style scoped>
-.detail-page {
-  width: min(820px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 2rem 0 4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-.breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem;
-  color: var(--petit-color-foreground-muted);
-}
-.breadcrumb a {
-  color: var(--petit-color-link);
-}
-.detail-card {
-  padding: 1.75rem;
-  border-radius: var(--petit-radius-lg);
-  border: 1px solid var(--petit-color-border);
-  background: var(--petit-color-surface);
-}
-.detail-footer {
-  display: flex;
-}
-.back-link {
-  color: var(--petit-color-link);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-@media (max-width: 600px) {
-  .detail-page {
-    width: calc(100% - 32px);
-    padding: 1.25rem 0 3rem;
-  }
-  .detail-card {
-    padding: 1.25rem;
-  }
-}
-</style>

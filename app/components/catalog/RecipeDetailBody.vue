@@ -1,30 +1,17 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { entityLinkById, entityLinkByName } from "~/generated/catalog-links";
+import { entityPathById, entityPathByName } from "~/generated/catalog-links";
 import { ssrIngredientTags } from "~/generated/catalog-manifest";
-import { useChecklist } from "~/composables/useChecklist";
-import EntityIcon from "./EntityIcon.vue";
-import EntityRelationsSection from "./EntityRelationsSection.vue";
+import EntityDetailShell from "./EntityDetailShell.vue";
 import QualityBadge from "./QualityBadge.vue";
-import VersionBadge from "./VersionBadge.vue";
 import { recipeCategoryLabels } from "#shared/catalog/search";
 import type { IngredientTag, RecipeEntity } from "#shared/catalog/schema";
+
+const tagById = new Map<string, IngredientTag>(ssrIngredientTags.map((tag) => [tag.id, tag]));
 
 const props = defineProps<{
   recipe: RecipeEntity;
   showFullPageLink?: boolean;
 }>();
-
-const checklist = useChecklist();
-const collected = computed(() => checklist.isChecked(props.recipe.id));
-
-const tagById = computed(() => {
-  const map = new Map<string, IngredientTag>();
-  for (const tag of ssrIngredientTags) {
-    map.set(tag.id, tag);
-  }
-  return map;
-});
 
 const qualityText: Record<"blue" | "purple" | "gold", string> = {
   blue: "需蓝色品质",
@@ -43,50 +30,28 @@ function formatBuffLimit(buff: NonNullable<RecipeEntity["buff"]>): string | null
 }
 
 function getSlotTag(ref: string | undefined): IngredientTag | undefined {
-  return ref ? tagById.value.get(ref) : undefined;
+  return ref ? tagById.get(ref) : undefined;
 }
 </script>
 
 <template>
-  <div class="detail-body">
-    <div class="detail-hero">
-      <EntityIcon
-        :icon-id="props.recipe.icon"
-        :name="props.recipe.name"
-        :quality="props.recipe.quality"
-        size="lg"
-        eager
-      />
-      <div class="hero-meta">
-        <div class="badge-row">
-          <span class="category-chip">{{ recipeCategoryLabels[props.recipe.category] }}</span>
-          <QualityBadge :quality="props.recipe.quality" />
-          <VersionBadge :status="props.recipe.versionStatus" />
-        </div>
-        <h2 class="detail-title">{{ props.recipe.name }}</h2>
-        <p v-if="props.recipe.description" class="detail-desc">{{ props.recipe.description }}</p>
-        <div class="hero-actions">
-          <button
-            type="button"
-            class="collect-button"
-            :class="{ 'is-collected': collected }"
-            :aria-pressed="collected"
-            @click="checklist.toggle(props.recipe.id)"
-          >
-            {{ collected ? "已收集" : "标记已收集" }}
-          </button>
-          <NuxtLink
-            v-if="props.showFullPageLink"
-            :to="`/recipes/${props.recipe.slug}`"
-            class="link-button"
-          >
-            打开独立页面
-          </NuxtLink>
-        </div>
-      </div>
-    </div>
+  <EntityDetailShell
+    :entity-id="props.recipe.id"
+    :name="props.recipe.name"
+    :icon="props.recipe.icon"
+    :quality="props.recipe.quality"
+    :version-status="props.recipe.versionStatus"
+    :description="props.recipe.description"
+    :tags="props.recipe.tags"
+    :sources="props.recipe.sources"
+    :full-page-path="props.showFullPageLink ? `/recipes/${props.recipe.slug}` : null"
+  >
+    <template #badges>
+      <span class="category-chip">{{ recipeCategoryLabels[props.recipe.category] }}</span>
+      <QualityBadge :quality="props.recipe.quality" />
+    </template>
 
-    <dl class="facts-grid">
+    <template #facts>
       <div class="fact-item">
         <dt>厨具</dt>
         <dd>{{ props.recipe.cookware ?? "待确认" }}</dd>
@@ -107,8 +72,8 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
         <dt>秘方友邻</dt>
         <dd>
           <NuxtLink
-            v-if="entityLinkByName[props.recipe.neighborSource]"
-            :to="entityLinkByName[props.recipe.neighborSource]?.path ?? '/neighbors'"
+            v-if="entityPathByName[props.recipe.neighborSource]"
+            :to="entityPathByName[props.recipe.neighborSource] ?? '/neighbors'"
             class="inline-entity-link"
           >
             {{ props.recipe.neighborSource }}
@@ -120,7 +85,7 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
         <dt>对应词条</dt>
         <dd>{{ props.recipe.dishTypes.join(" / ") }}</dd>
       </div>
-    </dl>
+    </template>
 
     <section class="detail-section" aria-label="食材配方">
       <h3 class="section-title">食材槽位</h3>
@@ -134,8 +99,8 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
           <div class="slot-head">
             <span class="slot-index">槽位 {{ slot.slot }}</span>
             <NuxtLink
-              v-if="slot.kind === 'entity' && slot.ref && entityLinkById[slot.ref]"
-              :to="entityLinkById[slot.ref]?.path ?? '/flora'"
+              v-if="slot.kind === 'entity' && slot.ref && entityPathById[slot.ref]"
+              :to="entityPathById[slot.ref] ?? '/flora'"
               class="slot-label inline-entity-link"
             >
               {{ slot.label }}
@@ -159,7 +124,7 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
       <p v-else-if="props.recipe.category === 'miracle'" class="muted-note">
         奇迹盛宴为对应类型料理烹饪时概率产出，无固定食材槽位。
       </p>
-      <p v-else class="muted-note">当前资料暂未收录具体食材槽位，待公测补充核验。</p>
+      <p v-else class="muted-note">暂无食材槽位记录，欢迎在公测期间核验补充。</p>
     </section>
 
     <section class="detail-section" aria-label="特殊效果">
@@ -178,150 +143,10 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
       </div>
       <p v-else class="muted-note">无特殊效果或暂未收录。</p>
     </section>
-
-    <section v-if="props.recipe.tags.length > 0" class="detail-section" aria-label="标签">
-      <h3 class="section-title">标签</h3>
-      <div class="tag-list">
-        <span v-for="tag in props.recipe.tags" :key="tag" class="tag-pill">{{ tag }}</span>
-      </div>
-    </section>
-
-    <EntityRelationsSection :entity-id="props.recipe.id" />
-
-    <section class="detail-section source-section" aria-label="资料来源">
-      <h3 class="section-title">数据来源与核验</h3>
-      <ul class="source-list">
-        <li v-for="(src, idx) in props.recipe.sources" :key="`${src.site}-${src.page}-${idx}`">
-          <a :href="src.url" target="_blank" rel="noopener noreferrer">
-            {{ src.site }} · {{ src.page }}
-          </a>
-          <span v-if="src.updatedAt" class="source-meta">（更新：{{ src.updatedAt }}）</span>
-          <span v-if="src.note" class="source-note"> — {{ src.note }}</span>
-        </li>
-      </ul>
-    </section>
-  </div>
+  </EntityDetailShell>
 </template>
 
 <style scoped>
-.detail-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-.detail-hero {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
-.hero-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-.category-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--petit-color-surface-accent-soft);
-  color: var(--petit-color-foreground-accent);
-}
-.detail-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--petit-color-foreground-heading);
-}
-.detail-desc {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: var(--petit-color-foreground-muted);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-.collect-button {
-  min-height: 40px;
-  padding: 0.45rem 1rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border-strong);
-  background: var(--petit-color-surface);
-  color: var(--petit-color-foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-.collect-button:hover {
-  background: var(--petit-color-surface-hover);
-}
-.collect-button.is-collected {
-  background: var(--petit-color-primary);
-  border-color: var(--petit-color-border-selected);
-  color: var(--petit-color-on-primary);
-}
-.link-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--petit-radius-md);
-  border: 1px solid var(--petit-color-border);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--petit-color-link);
-}
-.link-button:hover {
-  background: var(--petit-color-surface-hover);
-}
-.facts-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 1rem;
-  border-radius: var(--petit-radius-md);
-  background: var(--petit-color-surface-band);
-}
-.fact-item dt {
-  font-size: 0.75rem;
-  color: var(--petit-color-foreground-muted);
-  margin-bottom: 0.2rem;
-}
-.fact-item dd {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--petit-color-foreground);
-}
-.detail-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-.section-title {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--petit-color-foreground-heading);
-}
 .slot-list {
   list-style: none;
   margin: 0;
@@ -411,40 +236,5 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
   margin: 0;
   font-size: 0.875rem;
   color: var(--petit-color-foreground-muted);
-}
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.tag-pill {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  background: var(--petit-color-surface-band);
-  color: var(--petit-color-foreground-muted);
-}
-.source-section {
-  padding-top: 1rem;
-  border-top: 1px solid var(--petit-color-border);
-}
-.source-list {
-  margin: 0;
-  padding-left: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.82rem;
-  color: var(--petit-color-foreground-muted);
-}
-.source-list a {
-  color: var(--petit-color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-@media (max-width: 600px) {
-  .detail-hero {
-    flex-direction: column;
-  }
 }
 </style>

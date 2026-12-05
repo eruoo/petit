@@ -1,22 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import { canonicalDomainFileSchema } from "../shared/catalog/schema.ts";
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, ".cache", "ingest", "petitplanetdb");
 const BASE_URL = "https://petitplanetdb.wiki";
-
-function parseArgs() {
-  const args = new Map<string, string>();
-  for (const arg of process.argv.slice(2)) {
-    if (arg.startsWith("--")) {
-      const [key, val] = arg.slice(2).split("=");
-      if (key) args.set(key, val ?? "true");
-    }
-  }
-  return args;
-}
 
 function fetchText(routePath: string, cacheName: string, fromCache: boolean): string | null {
   const cachePath = path.join(CACHE_DIR, cacheName);
@@ -47,8 +37,13 @@ function stripHtml(html: string): string {
 }
 
 function main() {
-  const args = parseArgs();
-  const fromCache = args.get("from-cache") === "true";
+  const { values } = parseArgs({
+    options: {
+      "from-cache": { type: "string", default: "false" },
+    },
+    strict: false,
+  });
+  const fromCache = values["from-cache"] === "true";
 
   console.log("=== Petit Secondary Source Cross-Check (petitplanetdb.wiki) ===");
 

@@ -107,6 +107,25 @@ describe("catalog schema & 3-way patch engine", () => {
     );
     expect(orphanRes.conflicts).toHaveLength(1);
     expect(orphanRes.conflicts[0]!.reason).toContain("孤儿");
+
+    // 5. Post-patch schema validation rejects invalid field types
+    const invalidOverrideRes = applyDomainPatches(
+      [sample],
+      [
+        {
+          id: "p-invalid-type",
+          entityId: sample.id,
+          op: "override",
+          path: "energy",
+          expectedBase: sample.energy,
+          value: "not-a-number",
+          reason: "无效类型测试",
+        },
+      ],
+    );
+    expect(invalidOverrideRes.conflicts).toHaveLength(1);
+    expect(invalidOverrideRes.conflicts[0]!.reason).toContain("结构校验失败");
+    expect(invalidOverrideRes.items[0]!.energy).toBe(sample.energy);
   });
 
   it("distinguishes direct ingredient references from taxonomy tag matches in bidirectional relations", () => {

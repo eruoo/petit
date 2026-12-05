@@ -16,8 +16,6 @@ export interface DomainRouteDefinition {
   seoTitle: string;
   seoDescription: string;
   hasStaticDetailPages: boolean;
-  status: "active" | "planned";
-  phase: 1 | 2 | 3;
 }
 
 export const catalogDomains: readonly DomainRouteDefinition[] = [
@@ -30,8 +28,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "料理菜谱 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》料理配方、厨具、食材槽位、恢复力气、特殊效果与友邻秘方。",
     hasStaticDetailPages: true,
-    status: "active",
-    phase: 1,
   },
   {
     domain: "creatures",
@@ -42,8 +38,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "生物图鉴 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》水生、陆地与海岸生物图鉴及季节、昼夜与天气捕获条件。",
     hasStaticDetailPages: true,
-    status: "active",
-    phase: 2,
   },
   {
     domain: "flora",
@@ -54,8 +48,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "种植与采集 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》作物多形态、花卉与基础材料获取途径及料理关联。",
     hasStaticDetailPages: true,
-    status: "active",
-    phase: 2,
   },
   {
     domain: "neighbors",
@@ -66,8 +58,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "友邻居民 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》友邻档案、星系、送礼偏好与专属料理秘方。",
     hasStaticDetailPages: true,
-    status: "active",
-    phase: 2,
   },
   {
     domain: "explore",
@@ -78,8 +68,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "星屿与探索 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》露卡果实、星系星屿特产、公测限时活动与兑换码。",
     hasStaticDetailPages: false,
-    status: "active",
-    phase: 2,
   },
   {
     domain: "furniture",
@@ -90,8 +78,6 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "家具与蓝图 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》家具分类、材质颜色、套组与蓝图合成材料。",
     hasStaticDetailPages: false,
-    status: "active",
-    phase: 3,
   },
   {
     domain: "outfits",
@@ -102,12 +88,8 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "服饰装扮 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》服饰分类、风格、材质颜色、所属套装与获取方式。",
     hasStaticDetailPages: false,
-    status: "active",
-    phase: 3,
   },
 ] as const;
-
-export const activeCatalogDomains = catalogDomains.filter((item) => item.status === "active");
 
 export function getDomainRoute(domain: CatalogDomain): DomainRouteDefinition {
   const found = catalogDomains.find((item) => item.domain === domain);
@@ -127,7 +109,7 @@ export function getEntityCanonicalPath(domain: CatalogDomain, slug: string): str
 
 export const staticHubPaths: readonly string[] = [
   "/",
-  ...activeCatalogDomains.map((item) => item.path),
+  ...catalogDomains.map((item) => item.path),
   "/checklist",
   "/about",
 ];
