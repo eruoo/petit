@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": 1,
+  "domain": "flora",
+  "entries": [
+    {
+      "id": "flora:xiao-mai",
+      "slug": "xiao-mai",
+      "sourceKey": "小麦",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:fan-qie",
+      "slug": "fan-qie",
+      "sourceKey": "番茄",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-xiang-guo",
+      "slug": "bai-xiang-guo",
+      "sourceKey": "百香果",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:tian-gua",
+      "slug": "tian-gua",
+      "sourceKey": "甜瓜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:shui-dao",
+      "slug": "shui-dao",
+      "sourceKey": "水稻",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:tu-dou",
+      "slug": "tu-dou",
+      "sourceKey": "土豆",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bo-luo",
+      "slug": "bo-luo",
+      "sourceKey": "菠萝",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:juan-xin-cai",
+      "slug": "juan-xin-cai",
+      "sourceKey": "卷心菜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:la-jiao",
+      "slug": "la-jiao",
+      "sourceKey": "辣椒",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yu-mi",
+      "slug": "yu-mi",
+      "sourceKey": "玉米",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:cao-mei",
+      "slug": "cao-mei",
+      "sourceKey": "草莓",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-gua",
+      "slug": "huang-gua",
+      "sourceKey": "黄瓜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hu-luo-bo",
+      "slug": "hu-luo-bo",
+      "sourceKey": "胡萝卜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qie-zi",
+      "slug": "qie-zi",
+      "sourceKey": "茄子",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:da-suan",
+      "slug": "da-suan",
+      "sourceKey": "大蒜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huo-long-guo",
+      "slug": "huo-long-guo",
+      "sourceKey": "火龙果",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:lan-mei",
+      "slug": "lan-mei",
+      "sourceKey": "蓝莓",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:za-cao",
+      "slug": "za-cao",
+      "sourceKey": "杂草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xiang-gu",
+      "slug": "xiang-gu",
+      "sourceKey": "香菇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:jin-zhen-gu",
+      "slug": "jin-zhen-gu",
+      "sourceKey": "金针菇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:ping-gu",
+      "slug": "ping-gu",
+      "sourceKey": "平菇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yin-xing-shu",
+      "slug": "yin-xing-shu",
+      "sourceKey": "银杏树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:shan-shu",
+      "slug": "shan-shu",
+      "sourceKey": "杉树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:ping-guo-shu",
+      "slug": "ping-guo-shu",
+      "sourceKey": "苹果树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-bai-he",
+      "slug": "bai-bai-he",
+      "sourceKey": "白百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-bai-he",
+      "slug": "huang-bai-he",
+      "sourceKey": "黄百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-chu-ju",
+      "slug": "bai-chu-ju",
+      "sourceKey": "白雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:fen-yue-ji",
+      "slug": "fen-yue-ji",
+      "sourceKey": "粉月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-chu-ju",
+      "slug": "huang-chu-ju",
+      "sourceKey": "黄雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:lan-yue-ji",
+      "slug": "lan-yue-ji",
+      "sourceKey": "蓝月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-xiao-li-hua",
+      "slug": "huang-xiao-li-hua",
+      "sourceKey": "黄小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:cheng-xiao-li-hua",
+      "slug": "cheng-xiao-li-hua",
+      "sourceKey": "橙小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-luo-lan",
+      "slug": "zi-luo-lan",
+      "sourceKey": "紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:fen-zi-luo-lan",
+      "slug": "fen-zi-luo-lan",
+      "sourceKey": "粉紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-feng-ling-cao",
+      "slug": "bai-feng-ling-cao",
+      "sourceKey": "白风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-feng-ling-cao",
+      "slug": "qing-feng-ling-cao",
+      "sourceKey": "青风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:guan-mu-cong",
+      "slug": "guan-mu-cong",
+      "sourceKey": "灌木丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zhi-zi-hua-cong",
+      "slug": "zhi-zi-hua-cong",
+      "sourceKey": "栀子花丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zhu-zi",
+      "slug": "zhu-zi",
+      "sourceKey": "竹子",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:du-juan-hua-cong",
+      "slug": "du-juan-hua-cong",
+      "sourceKey": "杜鹃花丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:li-shu",
+      "slug": "li-shu",
+      "sourceKey": "李树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-bai-he",
+      "slug": "qing-bai-he",
+      "sourceKey": "青百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-chu-ju",
+      "slug": "qing-chu-ju",
+      "sourceKey": "青雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-yue-ji",
+      "slug": "qing-yue-ji",
+      "sourceKey": "青月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:he-xia-hua-shu",
+      "slug": "he-xia-hua-shu",
+      "sourceKey": "禾夏花树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:ta-fa-hua-shu",
+      "slug": "ta-fa-hua-shu",
+      "sourceKey": "塔法花树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hou-mian-bao-shu",
+      "slug": "hou-mian-bao-shu",
+      "sourceKey": "猴面包树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:long-xue-shu",
+      "slug": "long-xue-shu",
+      "sourceKey": "龙血树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:mang-guo-shu",
+      "slug": "mang-guo-shu",
+      "sourceKey": "芒果树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:niu-you-guo-shu",
+      "slug": "niu-you-guo-shu",
+      "sourceKey": "牛油果树",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xian-ren-zhang",
+      "slug": "xian-ren-zhang",
+      "sourceKey": "仙人掌",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:ying-ke-song",
+      "slug": "ying-ke-song",
+      "sourceKey": "迎客松",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:long-she-lan-cong",
+      "slug": "long-she-lan-cong",
+      "sourceKey": "龙舌兰丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:sha-mo-mei-gui-cong",
+      "slug": "sha-mo-mei-gui-cong",
+      "sourceKey": "沙漠玫瑰丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:he-wang-lan-cong",
+      "slug": "he-wang-lan-cong",
+      "sourceKey": "鹤望兰丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nan-tian-zhu-cong",
+      "slug": "nan-tian-zhu-cong",
+      "sourceKey": "南天竹丛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-xiang-ri-kui",
+      "slug": "hong-xiang-ri-kui",
+      "sourceKey": "红向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-xiang-ri-kui",
+      "slug": "huang-xiang-ri-kui",
+      "sourceKey": "黄向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:l-xiang-ri-kui",
+      "slug": "l-xiang-ri-kui",
+      "sourceKey": "绿向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-di-wang-hua",
+      "slug": "zi-di-wang-hua",
+      "sourceKey": "紫帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-di-wang-hua",
+      "slug": "bai-di-wang-hua",
+      "sourceKey": "白帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-di-wang-hua",
+      "slug": "hong-di-wang-hua",
+      "sourceKey": "红帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:ju-zhu-ding-hong",
+      "slug": "ju-zhu-ding-hong",
+      "sourceKey": "橘朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-zhu-ding-hong",
+      "slug": "hong-zhu-ding-hong",
+      "sourceKey": "红朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-zhu-ding-hong",
+      "slug": "bai-zhu-ding-hong",
+      "sourceKey": "白朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:cheng-mei-ren-jiao",
+      "slug": "cheng-mei-ren-jiao",
+      "sourceKey": "橙美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-mei-ren-jiao",
+      "slug": "huang-mei-ren-jiao",
+      "sourceKey": "黄美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-mei-ren-jiao",
+      "slug": "hong-mei-ren-jiao",
+      "sourceKey": "红美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-da-hua-ma-chi-xian",
+      "slug": "bai-da-hua-ma-chi-xian",
+      "sourceKey": "白大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-da-hua-ma-chi-xian",
+      "slug": "zi-da-hua-ma-chi-xian",
+      "sourceKey": "紫大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-da-hua-ma-chi-xian",
+      "slug": "huang-da-hua-ma-chi-xian",
+      "sourceKey": "黄大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:lan-bai-zi-lian",
+      "slug": "lan-bai-zi-lian",
+      "sourceKey": "蓝百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-bai-zi-lian",
+      "slug": "zi-bai-zi-lian",
+      "sourceKey": "紫百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-bai-zi-lian",
+      "slug": "bai-bai-zi-lian",
+      "sourceKey": "白百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-xiao-li-hua",
+      "slug": "qing-xiao-li-hua",
+      "sourceKey": "青小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-zi-luo-lan",
+      "slug": "qing-zi-luo-lan",
+      "sourceKey": "青紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:huang-feng-ling-cao",
+      "slug": "huang-feng-ling-cao",
+      "sourceKey": "黄风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:cheng-bing-ling-hua",
+      "slug": "cheng-bing-ling-hua",
+      "sourceKey": "橙冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-bing-ling-hua",
+      "slug": "hong-bing-ling-hua",
+      "sourceKey": "红冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-bing-ling-hua",
+      "slug": "bai-bing-ling-hua",
+      "sourceKey": "白冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:bai-ai-qian-niu",
+      "slug": "bai-ai-qian-niu",
+      "sourceKey": "白矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hong-ai-qian-niu",
+      "slug": "hong-ai-qian-niu",
+      "sourceKey": "红矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-ai-qian-niu",
+      "slug": "zi-ai-qian-niu",
+      "sourceKey": "紫矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:can-huang-bai-he",
+      "slug": "can-huang-bai-he",
+      "sourceKey": "灿黄百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-xia-bai-he",
+      "slug": "zi-xia-bai-he",
+      "sourceKey": "紫霞百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hei-rong-bai-he",
+      "slug": "hei-rong-bai-he",
+      "sourceKey": "黑绒百合",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xiang-bin-chu-ju",
+      "slug": "xiang-bin-chu-ju",
+      "sourceKey": "香槟雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-xia-chu-ju",
+      "slug": "qing-xia-chu-ju",
+      "sourceKey": "青夏雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:jin-zi-chu-ju",
+      "slug": "jin-zi-chu-ju",
+      "sourceKey": "堇紫雏菊",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zi-xia-yue-ji",
+      "slug": "zi-xia-yue-ji",
+      "sourceKey": "紫霞月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-huang-yue-ji",
+      "slug": "nai-huang-yue-ji",
+      "sourceKey": "奶黄月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hei-rong-yue-ji",
+      "slug": "hei-rong-yue-ji",
+      "sourceKey": "黑绒月季",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:dan-fen-xiao-li-hua",
+      "slug": "dan-fen-xiao-li-hua",
+      "sourceKey": "淡粉小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-huang-xiao-li-hua",
+      "slug": "nai-huang-xiao-li-hua",
+      "sourceKey": "奶黄小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yan-zi-xiao-li-hua",
+      "slug": "yan-zi-xiao-li-hua",
+      "sourceKey": "嫣紫小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-xiao-li-hua",
+      "slug": "nai-tao-xiao-li-hua",
+      "sourceKey": "奶桃小丽花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qian-fen-feng-ling-cao",
+      "slug": "qian-fen-feng-ling-cao",
+      "sourceKey": "浅粉风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:dan-lan-feng-ling-cao",
+      "slug": "dan-lan-feng-ling-cao",
+      "sourceKey": "淡蓝风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:fei-fen-feng-ling-cao",
+      "slug": "fei-fen-feng-ling-cao",
+      "sourceKey": "绯粉风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xing-man-feng-ling-cao",
+      "slug": "xing-man-feng-ling-cao",
+      "sourceKey": "星漫风铃草",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yan-hong-zi-luo-lan",
+      "slug": "yan-hong-zi-luo-lan",
+      "sourceKey": "嫣红紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:e-huang-zi-luo-lan",
+      "slug": "e-huang-zi-luo-lan",
+      "sourceKey": "鹅黄紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yan-ye-zi-luo-lan",
+      "slug": "yan-ye-zi-luo-lan",
+      "sourceKey": "嫣夜紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hei-rong-zi-luo-lan",
+      "slug": "hei-rong-zi-luo-lan",
+      "sourceKey": "黑绒紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xing-shen-zi-luo-lan",
+      "slug": "xing-shen-zi-luo-lan",
+      "sourceKey": "星什紫罗兰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chi-cheng-xiang-ri-kui",
+      "slug": "chi-cheng-xiang-ri-kui",
+      "sourceKey": "炽橙向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-huang-xiang-ri-kui",
+      "slug": "nai-huang-xiang-ri-kui",
+      "sourceKey": "奶黄向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:dan-fen-xiang-ri-kui",
+      "slug": "dan-fen-xiang-ri-kui",
+      "sourceKey": "淡粉向日葵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-di-wang-hua",
+      "slug": "nai-tao-di-wang-hua",
+      "sourceKey": "奶桃帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:gui-cha-di-wang-hua",
+      "slug": "gui-cha-di-wang-hua",
+      "sourceKey": "瑰茶帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chi-xia-di-wang-hua",
+      "slug": "chi-xia-di-wang-hua",
+      "sourceKey": "炽霞帝王花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:que-huang-zhu-ding-hong",
+      "slug": "que-huang-zhu-ding-hong",
+      "sourceKey": "雀黄朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-zhu-ding-hong",
+      "slug": "nai-tao-zhu-ding-hong",
+      "sourceKey": "奶桃朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qing-xia-zhu-ding-hong",
+      "slug": "qing-xia-zhu-ding-hong",
+      "sourceKey": "青夏朱顶红",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:lan-bai-bai-zi-lian",
+      "slug": "lan-bai-bai-zi-lian",
+      "sourceKey": "蓝白百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-bai-zi-lian",
+      "slug": "nai-tao-bai-zi-lian",
+      "sourceKey": "奶桃百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yao-lan-bai-zi-lian",
+      "slug": "yao-lan-bai-zi-lian",
+      "sourceKey": "摇蓝百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hei-rong-bai-zi-lian",
+      "slug": "hei-rong-bai-zi-lian",
+      "sourceKey": "黑绒百子莲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chi-jin-mei-ren-jiao",
+      "slug": "chi-jin-mei-ren-jiao",
+      "sourceKey": "炽金美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-mei-ren-jiao",
+      "slug": "nai-tao-mei-ren-jiao",
+      "sourceKey": "奶桃美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yu-jin-mei-ren-jiao",
+      "slug": "yu-jin-mei-ren-jiao",
+      "sourceKey": "玉金美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xiang-bin-mei-ren-jiao",
+      "slug": "xiang-bin-mei-ren-jiao",
+      "sourceKey": "香槟美人蕉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yan-hong-da-hua-ma-chi-xian",
+      "slug": "yan-hong-da-hua-ma-chi-xian",
+      "sourceKey": "嫣红大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chi-cheng-da-hua-ma-chi-xian",
+      "slug": "chi-cheng-da-hua-ma-chi-xian",
+      "sourceKey": "炽橙大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-da-hua-ma-chi-xian",
+      "slug": "nai-tao-da-hua-ma-chi-xian",
+      "sourceKey": "奶桃大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xia-fen-da-hua-ma-chi-xian",
+      "slug": "xia-fen-da-hua-ma-chi-xian",
+      "sourceKey": "霞粉大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chi-xia-da-hua-ma-chi-xian",
+      "slug": "chi-xia-da-hua-ma-chi-xian",
+      "sourceKey": "炽霞大花马齿苋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-huang-bing-ling-hua",
+      "slug": "nai-huang-bing-ling-hua",
+      "sourceKey": "奶黄冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:nai-tao-bing-ling-hua",
+      "slug": "nai-tao-bing-ling-hua",
+      "sourceKey": "奶桃冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qian-lan-bing-ling-hua",
+      "slug": "qian-lan-bing-ling-hua",
+      "sourceKey": "浅蓝冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:han-shuang-bing-ling-hua",
+      "slug": "han-shuang-bing-ling-hua",
+      "sourceKey": "寒霜冰凌花",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qian-zi-ai-qian-niu",
+      "slug": "qian-zi-ai-qian-niu",
+      "sourceKey": "浅紫矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chao-yan-ai-qian-niu",
+      "slug": "chao-yan-ai-qian-niu",
+      "sourceKey": "朝颜矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:qian-lan-ai-qian-niu",
+      "slug": "qian-lan-ai-qian-niu",
+      "sourceKey": "浅蓝矮牵牛",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:sui-bei-ke",
+      "slug": "sui-bei-ke",
+      "sourceKey": "碎贝壳",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:shan-hu-zhi",
+      "slug": "shan-hu-zhi",
+      "sourceKey": "珊瑚枝",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:sui-mu",
+      "slug": "sui-mu",
+      "sourceKey": "碎木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yin-xing-mu",
+      "slug": "yin-xing-mu",
+      "sourceKey": "银杏木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:sha-mu",
+      "slug": "sha-mu",
+      "sourceKey": "杉木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yuan-mu",
+      "slug": "yuan-mu",
+      "sourceKey": "原木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:zhu-zi-material",
+      "slug": "zhu-zi-material",
+      "sourceKey": "material:竹子",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:re-mu",
+      "slug": "re-mu",
+      "sourceKey": "热木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:hou-mian-bao-mu",
+      "slug": "hou-mian-bao-mu",
+      "sourceKey": "猴面包木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:long-xue-shu-mu",
+      "slug": "long-xue-shu-mu",
+      "sourceKey": "龙血树木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xian-ren-zhang-xian-wei",
+      "slug": "xian-ren-zhang-xian-wei",
+      "sourceKey": "仙人掌纤维",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:sui-shi",
+      "slug": "sui-shi",
+      "sourceKey": "碎石",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:shi-ying",
+      "slug": "shi-ying",
+      "sourceKey": "石英",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:tie-kuang-shi",
+      "slug": "tie-kuang-shi",
+      "sourceKey": "铁矿石",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:liu-jin-shi",
+      "slug": "liu-jin-shi",
+      "sourceKey": "流金石",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:shu-jiao",
+      "slug": "shu-jiao",
+      "sourceKey": "树胶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:han-song-mu",
+      "slug": "han-song-mu",
+      "sourceKey": "寒松木",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:yun-xing-kuang-shi",
+      "slug": "yun-xing-kuang-shi",
+      "sourceKey": "陨星矿石",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:xue-jing",
+      "slug": "xue-jing",
+      "sourceKey": "雪晶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "flora:chun-jing-xue-hua",
+      "slug": "chun-jing-xue-hua",
+      "sourceKey": "纯净雪花",
+      "legacyIds": [],
+      "aliases": []
+    }
+  ]
+}

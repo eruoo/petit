@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "domain": "neighbors",
+  "entries": [
+    {
+      "id": "neighbor:man-man",
+      "slug": "man-man",
+      "sourceKey": "蛮蛮",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:mian-duo-li",
+      "slug": "mian-duo-li",
+      "sourceKey": "绵朵莉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:huan-xue",
+      "slug": "huan-xue",
+      "sourceKey": "幻雪",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:re-bei-er",
+      "slug": "re-bei-er",
+      "sourceKey": "热贝尔",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:yi-zuo-qi",
+      "slug": "yi-zuo-qi",
+      "sourceKey": "伊佐奇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:yun-guo",
+      "slug": "yun-guo",
+      "sourceKey": "云果",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:duo-jie-lang",
+      "slug": "duo-jie-lang",
+      "sourceKey": "多杰朗",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:sa-fei-li",
+      "slug": "sa-fei-li",
+      "sourceKey": "萨飞里",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:na-lei-na",
+      "slug": "na-lei-na",
+      "sourceKey": "纳蕾娜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:ha-pei-nuo",
+      "slug": "ha-pei-nuo",
+      "sourceKey": "哈佩诺",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:ti-ka",
+      "slug": "ti-ka",
+      "sourceKey": "缇卡",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "neighbor:he-yu",
+      "slug": "he-yu",
+      "sourceKey": "鹤玉",
+      "legacyIds": [],
+      "aliases": []
+    }
+  ]
+}

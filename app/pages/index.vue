@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { catalogCounts, ssrRecipes } from "~/generated/catalog-manifest";
+import {
+  catalogCounts,
+  ssrCreatures,
+  ssrExplore,
+  ssrFlora,
+  ssrNeighbors,
+  ssrRecipes,
+} from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import GlobalSearchDialog from "~/components/site/GlobalSearchDialog.vue";
@@ -14,8 +21,14 @@ const router = useRouter();
 const checklist = useChecklist();
 const searchOpen = ref(false);
 
-const recipeIds = computed(() => ssrRecipes.map((r) => r.id));
-const collectedRecipes = computed(() => checklist.countIn(recipeIds.value));
+const collectibleIds = computed(() => [
+  ...ssrRecipes.map((r) => r.id),
+  ...ssrCreatures.map((c) => c.id),
+  ...ssrFlora.map((f) => f.id),
+  ...ssrNeighbors.map((n) => n.id),
+  ...ssrExplore.filter((e) => e.exploreCategory === "luca-fruit").map((e) => e.id),
+]);
+const collectedTotal = computed(() => checklist.countIn(collectibleIds.value));
 
 // 兼容旧版首页菜谱链接（如 /?q=苹果&category=simple&ingredient=小麦）
 onMounted(() => {
@@ -65,10 +78,13 @@ onMounted(() => {
           <span class="progress-badge">仅存本机</span>
         </div>
         <div class="progress-metric">
-          <strong>{{ collectedRecipes }}</strong>
-          <span>/ {{ ssrRecipes.length }} 道料理</span>
+          <strong>{{ collectedTotal }}</strong>
+          <span>/ {{ collectibleIds.length }} 项图鉴</span>
         </div>
-        <p class="progress-note">在图鉴卡片或详情页勾选后自动保存在当前浏览器，零账号登录。</p>
+        <p class="progress-note">
+          覆盖料理、生物、种植采集、友邻与露卡果实，勾选后仅保存在当前浏览器。
+          <NuxtLink to="/checklist" class="card-cta">管理进度与备份 →</NuxtLink>
+        </p>
       </aside>
     </section>
 

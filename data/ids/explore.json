@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "domain": "explore",
+  "entries": [
+    {
+      "id": "explore:code-mwdx1204",
+      "slug": "code-mwdx1204",
+      "sourceKey": "code:MWDX1204",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgd1204",
+      "slug": "code-xbgd1204",
+      "sourceKey": "code:XBGD1204",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgd1204cc",
+      "slug": "code-xbgd1204cc",
+      "sourceKey": "code:XBGD1204CC",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgd666",
+      "slug": "code-xbgd666",
+      "sourceKey": "code:XBGD666",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdyyds",
+      "slug": "code-xbgdyyds",
+      "sourceKey": "code:XBGDYYDS",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdhykbfx",
+      "slug": "code-xbgdhykbfx",
+      "sourceKey": "code:XBGDhykbFX",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdtaphp",
+      "slug": "code-xbgdtaphp",
+      "sourceKey": "code:XBGDtapHP",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdbzyy",
+      "slug": "code-xbgdbzyy",
+      "sourceKey": "code:XBGDbzYY",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdmysgz",
+      "slug": "code-xbgdmysgz",
+      "sourceKey": "code:XBGDmysGZ",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgd4399icon",
+      "slug": "code-xbgd4399icon",
+      "sourceKey": "code:XBGD4399ICON",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:code-xbgdwbtt",
+      "slug": "code-xbgdwbtt",
+      "sourceKey": "code:XBGDwbTT",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-yun-yao-qing-kong-tao-zhuang-chi",
+      "slug": "event-yun-yao-qing-kong-tao-zhuang-chi",
+      "sourceKey": "event:云摇晴空'套装池",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-wu-you-yu-tao-zhuang-chi",
+      "slug": "event-wu-you-yu-tao-zhuang-chi",
+      "sourceKey": "event:乌有雨'套装池",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-lu-ya-xing-jia-ju-chi",
+      "slug": "event-lu-ya-xing-jia-ju-chi",
+      "sourceKey": "event:露芽星'家具池",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-xun-meng-xing-he-xun-meng-xing-chen-tao-zhuang-chi",
+      "slug": "event-xun-meng-xing-he-xun-meng-xing-chen-tao-zhuang-chi",
+      "sourceKey": "event:寻梦星河/寻梦星辰'套装池",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-hua-ye-qi-ju-jia-ju-chi",
+      "slug": "event-hua-ye-qi-ju-jia-ju-chi",
+      "sourceKey": "event:花野栖居'家具池",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:event-san-ce",
+      "slug": "event-san-ce",
+      "sourceKey": "event:三测",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-xing-wen-cao-di",
+      "slug": "luca-xing-wen-cao-di",
+      "sourceKey": "luca:星纹草地",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-yi-ye-zhu-xi",
+      "slug": "luca-yi-ye-zhu-xi",
+      "sourceKey": "luca:一叶竹溪",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-yun-xia-zhi-ya",
+      "slug": "luca-yun-xia-zhi-ya",
+      "sourceKey": "luca:云霞织崖",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-ying-yan-sha-tan",
+      "slug": "luca-ying-yan-sha-tan",
+      "sourceKey": "luca:樱盐沙滩",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-zhua-ji-xing-yin",
+      "slug": "luca-zhua-ji-xing-yin",
+      "sourceKey": "luca:爪迹星印",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-ying-shi-sha-tan",
+      "slug": "luca-ying-shi-sha-tan",
+      "sourceKey": "luca:荧石沙滩",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-ying-guang-hai-lang",
+      "slug": "luca-ying-guang-hai-lang",
+      "sourceKey": "luca:荧光海浪",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-chen-ji-long-jiao",
+      "slug": "luca-chen-ji-long-jiao",
+      "sourceKey": "luca:沉积龙礁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-song-ta-xing-zuo",
+      "slug": "luca-song-ta-xing-zuo",
+      "sourceKey": "luca:松塔星座",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-mian-jiao-luo-yun",
+      "slug": "luca-mian-jiao-luo-yun",
+      "sourceKey": "luca:眠角落云",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-xing-lei-cao-di",
+      "slug": "luca-xing-lei-cao-di",
+      "sourceKey": "luca:星蕾草地",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-wen-sheng-xing-yin",
+      "slug": "luca-wen-sheng-xing-yin",
+      "sourceKey": "luca:闻声星印",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-chao-yan-cao-di",
+      "slug": "luca-chao-yan-cao-di",
+      "sourceKey": "luca:朝颜草地",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-ying-ze-shi-ya",
+      "slug": "luca-ying-ze-shi-ya",
+      "sourceKey": "luca:萤泽石崖",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-hui-yu-lian-xing",
+      "slug": "luca-hui-yu-lian-xing",
+      "sourceKey": "luca:绘羽连星",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-he-xia-cao-di",
+      "slug": "luca-he-xia-cao-di",
+      "sourceKey": "luca:禾夏草地",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-ta-fa-cao-di",
+      "slug": "luca-ta-fa-cao-di",
+      "sourceKey": "luca:塔法草地",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-chang-zhou-lu-ka",
+      "slug": "luca-chang-zhou-lu-ka",
+      "sourceKey": "luca:长昼露卡",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-xue-quan-wen-quan-shui",
+      "slug": "luca-xue-quan-wen-quan-shui",
+      "sourceKey": "luca:雪泉温泉水",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-xing-qi-yun-xia",
+      "slug": "luca-xing-qi-yun-xia",
+      "sourceKey": "luca:星栖云霞",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-xian-he-ling-yun",
+      "slug": "luca-xian-he-ling-yun",
+      "sourceKey": "luca:仙鹤凌云",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-yong-chun-liu-shui",
+      "slug": "luca-yong-chun-liu-shui",
+      "sourceKey": "luca:咏春流水",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:luca-rong-rong-l-jiao",
+      "slug": "luca-rong-rong-l-jiao",
+      "sourceKey": "luca:茸茸绿礁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:hexia",
+      "slug": "hexia",
+      "sourceKey": "galaxy:hexia",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:taffeh",
+      "slug": "taffeh",
+      "sourceKey": "galaxy:taffeh",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "explore:snowfall-islands",
+      "slug": "snowfall-islands",
+      "sourceKey": "galaxy:snowfall-islands",
+      "legacyIds": [],
+      "aliases": []
+    }
+  ]
+}

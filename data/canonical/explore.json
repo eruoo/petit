@@ -1,0 +1,1727 @@
+{
+  "schemaVersion": 1,
+  "domain": "explore",
+  "generatedAt": "2026-12-05T09:08:29.912Z",
+  "sourceSummary": [
+    {
+      "site": "xbgdwiki.com",
+      "page": "兑换码",
+      "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+      "revision": "5",
+      "updatedAt": "2026-12-04 16:45:34",
+      "retrievedAt": "2026-12-05T09:08:29.912Z"
+    },
+    {
+      "site": "xbgdwiki.com",
+      "page": "活动日历",
+      "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+      "revision": "5",
+      "updatedAt": "2026-12-04 11:12:59",
+      "retrievedAt": "2026-12-05T09:08:29.912Z"
+    },
+    {
+      "site": "xbgdwiki.com",
+      "page": "数据：露卡果实",
+      "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+      "revision": "1",
+      "updatedAt": "2026-10-10 14:02:33",
+      "retrievedAt": "2026-12-05T09:08:29.912Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "explore:code-mwdx1204",
+      "slug": "code-mwdx1204",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "MWDX1204",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "「小海哨」*1,「露芽」*60",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "MWDX1204"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "MWDX1204",
+      "rewards": "「小海哨」*1,「露芽」*60",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgd1204",
+      "slug": "code-xbgd1204",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGD1204",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "前瞻兑换码,「奇物海哨」*10",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGD1204"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGD1204",
+      "rewards": "前瞻兑换码,「奇物海哨」*10",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgd1204cc",
+      "slug": "code-xbgd1204cc",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGD1204CC",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "动态兑换码,碎钱*100,石英*1,碎石*10",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGD1204CC"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGD1204CC",
+      "rewards": "动态兑换码,碎钱*100,石英*1,碎石*10",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgd666",
+      "slug": "code-xbgd666",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGD666",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "碎钱*50,碎木*1",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGD666"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGD666",
+      "rewards": "碎钱*50,碎木*1",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdyyds",
+      "slug": "code-xbgdyyds",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDYYDS",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "碎钱*50,碎石*3",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDYYDS"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDYYDS",
+      "rewards": "碎钱*50,碎石*3",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdhykbfx",
+      "slug": "code-xbgdhykbfx",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDhykbFX",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "好游快爆专属头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDhykbFX"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDhykbFX",
+      "rewards": "好游快爆专属头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdtaphp",
+      "slug": "code-xbgdtaphp",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDtapHP",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "taptap专属头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDtapHP"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDtapHP",
+      "rewards": "taptap专属头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdbzyy",
+      "slug": "code-xbgdbzyy",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDbzYY",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "B站专属头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDbzYY"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDbzYY",
+      "rewards": "B站专属头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdmysgz",
+      "slug": "code-xbgdmysgz",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDmysGZ",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "米游社头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDmysGZ"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDmysGZ",
+      "rewards": "米游社头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgd4399icon",
+      "slug": "code-xbgd4399icon",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGD4399ICON",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "4399游戏盒专属头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGD4399ICON"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGD4399ICON",
+      "rewards": "4399游戏盒专属头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:code-xbgdwbtt",
+      "slug": "code-xbgdwbtt",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "XBGDwbTT",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": "微博头像",
+      "acquisition": "游戏内设置 → 兑换码",
+      "tags": ["公测兑换码"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["code", "rewards"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "兑换码",
+          "url": "https://xbgdwiki.com/p/%E5%85%91%E6%8D%A2%E7%A0%81",
+          "revision": "5",
+          "updatedAt": "2026-12-04 16:45:34",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "兑换码",
+          "key": "XBGDwbTT"
+        }
+      },
+      "exploreCategory": "redeem-code",
+      "subType": "永不过期",
+      "startDate": null,
+      "endDate": "永不过期",
+      "code": "XBGDwbTT",
+      "rewards": "微博头像",
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-yun-yao-qing-kong-tao-zhuang-chi",
+      "slug": "event-yun-yao-qing-kong-tao-zhuang-chi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "云摇晴空'套装池",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["startDate", "endDate"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "云摇晴空'套装池"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-12-4",
+      "endDate": "2027-1-4",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-wu-you-yu-tao-zhuang-chi",
+      "slug": "event-wu-you-yu-tao-zhuang-chi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "乌有雨'套装池",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["startDate", "endDate"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "乌有雨'套装池"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-12-4",
+      "endDate": "2027-1-4",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-lu-ya-xing-jia-ju-chi",
+      "slug": "event-lu-ya-xing-jia-ju-chi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "露芽星'家具池",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["startDate", "endDate"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "露芽星'家具池"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-12-4",
+      "endDate": "2027-1-4",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-xun-meng-xing-he-xun-meng-xing-chen-tao-zhuang-chi",
+      "slug": "event-xun-meng-xing-he-xun-meng-xing-chen-tao-zhuang-chi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "寻梦星河/寻梦星辰'套装池",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["startDate", "endDate"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "寻梦星河/寻梦星辰'套装池"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-12-4",
+      "endDate": "2027-1-12",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-hua-ye-qi-ju-jia-ju-chi",
+      "slug": "event-hua-ye-qi-ju-jia-ju-chi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "花野栖居'家具池",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["startDate", "endDate"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "花野栖居'家具池"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-12-4",
+      "endDate": "2027-2-23",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:event-san-ce",
+      "slug": "event-san-ce",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "三测",
+      "enName": null,
+      "aliases": [],
+      "quality": "gold",
+      "icon": null,
+      "description": null,
+      "acquisition": null,
+      "tags": ["限时"],
+      "versionStatus": "cbt-only",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "活动日历",
+          "url": "https://xbgdwiki.com/p/%E6%B4%BB%E5%8A%A8%E6%97%A5%E5%8E%86",
+          "revision": "5",
+          "updatedAt": "2026-12-04 11:12:59",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "活动日历",
+          "key": "三测"
+        }
+      },
+      "exploreCategory": "event",
+      "subType": "限时",
+      "startDate": "2026-9-20",
+      "endDate": "2026-10-19",
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:luca-xing-wen-cao-di",
+      "slug": "luca-xing-wen-cao-di",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "星纹草地",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的草地，点缀上特殊的花纹。",
+      "acquisition": "露卡树成长至 4 或 20 级时获得，随成长分支不同。",
+      "tags": ["草地"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "星纹草地"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "草地",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树成长至 4 或 20 级时获得，随成长分支不同。"
+    },
+    {
+      "id": "explore:luca-yi-ye-zhu-xi",
+      "slug": "luca-yi-ye-zhu-xi",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "一叶竹溪",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-45fe87cfcf0f",
+      "description": "能在星球的河流，落满翠色竹叶，染上竹溪的色泽。",
+      "acquisition": "云果的友邻印象：达到 8 级，消耗 3000 足迹兑换。 云果的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["河流"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "一叶竹溪"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "河流",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "云果的友邻印象：达到 8 级，消耗 3000 足迹兑换。 云果的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-yun-xia-zhi-ya",
+      "slug": "luca-yun-xia-zhi-ya",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "云霞织崖",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的山崖，装扮成黄昏云霞一般的色彩。",
+      "acquisition": "多杰朗的友邻印象：达到 8 级，消耗 3000 足迹兑换。 多杰朗的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["山崖"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "云霞织崖"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "山崖",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "多杰朗的友邻印象：达到 8 级，消耗 3000 足迹兑换。 多杰朗的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-ying-yan-sha-tan",
+      "slug": "luca-ying-yan-sha-tan",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "樱盐沙滩",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的沙滩，装扮成柔美的色彩，细沙如盐，洒落在岸。",
+      "acquisition": "露卡树成长至 15 级时获得。",
+      "tags": ["沙滩"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "樱盐沙滩"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "沙滩",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树成长至 15 级时获得。"
+    },
+    {
+      "id": "explore:luca-zhua-ji-xing-yin",
+      "slug": "luca-zhua-ji-xing-yin",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "爪迹星印",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-224effeb77c1",
+      "description": "能将星球的天空，点缀上可爱的爪型星星，仿佛漫步于天空，留下的细碎足迹。",
+      "acquisition": "伊佐奇的友邻印象：达到 8 级，消耗 3000 足迹兑换。 伊佐奇的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "爪迹星印"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "伊佐奇的友邻印象：达到 8 级，消耗 3000 足迹兑换。 伊佐奇的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-ying-shi-sha-tan",
+      "slug": "luca-ying-shi-sha-tan",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "荧石沙滩",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": null,
+      "acquisition": "巴彦的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["其他"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "荧石沙滩"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "其他",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "巴彦的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-ying-guang-hai-lang",
+      "slug": "luca-ying-guang-hai-lang",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "荧光海浪",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的海浪，点缀上荧光，这一刻，海浪的旋律都变得温柔。",
+      "acquisition": "在纳蕾娜的友邻印象中兑换。 幻雪的友邻成长赠礼：小星球成长至第 6 阶段时获得。 纳蕾娜的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["海浪"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "荧光海浪"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "海浪",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "在纳蕾娜的友邻印象中兑换。 幻雪的友邻成长赠礼：小星球成长至第 6 阶段时获得。 纳蕾娜的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-chen-ji-long-jiao",
+      "slug": "luca-chen-ji-long-jiao",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "沉积龙礁",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的礁石，装扮成梦幻的色彩，像是某种远古生灵留下的、经过岁月沉积而成的礁石。",
+      "acquisition": "露卡树养成 浇灌露卡树，使露卡树继续生长，获取露卡果实。 具体成长等级尚未查明。",
+      "tags": ["礁石"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "沉积龙礁"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "礁石",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树养成 浇灌露卡树，使露卡树继续生长，获取露卡果实。 具体成长等级尚未查明。"
+    },
+    {
+      "id": "explore:luca-song-ta-xing-zuo",
+      "slug": "luca-song-ta-xing-zuo",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "松塔星座",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的天空，点缀上松果状的星座，如同闪亮在空中的巨大店招牌。",
+      "acquisition": "露卡树养成 浇灌露卡树，使露卡树继续生长，获取露卡果实。 具体成长等级尚未查明。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "松塔星座"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树养成 浇灌露卡树，使露卡树继续生长，获取露卡果实。 具体成长等级尚未查明。"
+    },
+    {
+      "id": "explore:luca-mian-jiao-luo-yun",
+      "slug": "luca-mian-jiao-luo-yun",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "眠角落云",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的天空，装饰上软咩咩、蓬~松松的羊角玩偶形态的云朵。",
+      "acquisition": "沐雪季 · 绵朵莉的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。 绵朵莉的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "眠角落云"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "沐雪季 · 绵朵莉的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。 绵朵莉的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-xing-lei-cao-di",
+      "slug": "luca-xing-lei-cao-di",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "星蕾草地",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的草地，点缀上特殊的花纹。",
+      "acquisition": "露卡树成长至 4 或 20 级时获得，随成长分支不同。",
+      "tags": ["草地"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "星蕾草地"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "草地",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树成长至 4 或 20 级时获得，随成长分支不同。"
+    },
+    {
+      "id": "explore:luca-wen-sheng-xing-yin",
+      "slug": "luca-wen-sheng-xing-yin",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "闻声星印",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-5ac28d8cc699",
+      "description": "能将星球的天空，点缀上可爱的耳朵星星，以此纪念一同听到的有趣的声音。",
+      "acquisition": "萨飞里的友邻印象：达到 8 级，消耗 3000 足迹兑换。 萨飞里的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "闻声星印"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "萨飞里的友邻印象：达到 8 级，消耗 3000 足迹兑换。 萨飞里的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-chao-yan-cao-di",
+      "slug": "luca-chao-yan-cao-di",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "朝颜草地",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的草地，装点上牵牛花的花纹，当风拂大地时，如诗如画。",
+      "acquisition": "露卡树成长至 25 级时获得。",
+      "tags": ["草地"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "朝颜草地"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "草地",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树成长至 25 级时获得。"
+    },
+    {
+      "id": "explore:luca-ying-ze-shi-ya",
+      "slug": "luca-ying-ze-shi-ya",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "萤泽石崖",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-b935e418f04f",
+      "description": "能将星球的山崖，妆点出多彩萤石的色泽。",
+      "acquisition": "沐雪季 · 热贝尔的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。 热贝尔的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["山崖"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "萤泽石崖"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "山崖",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "沐雪季 · 热贝尔的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。 热贝尔的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-hui-yu-lian-xing",
+      "slug": "luca-hui-yu-lian-xing",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "绘羽连星",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-d9ed69eac3b1",
+      "description": "能将星球的天空，点缀上由繁星绘制成的羽毛图案，如同星海的灯塔，指明回家的方向。",
+      "acquisition": "哈佩诺的友邻印象：达到 8 级，消耗 3000 足迹兑换。 哈佩诺的友邻成长赠礼：小星球成长至第 6 阶段时获得。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "绘羽连星"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "哈佩诺的友邻印象：达到 8 级，消耗 3000 足迹兑换。 哈佩诺的友邻成长赠礼：小星球成长至第 6 阶段时获得。"
+    },
+    {
+      "id": "explore:luca-he-xia-cao-di",
+      "slug": "luca-he-xia-cao-di",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "禾夏草地",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的草地，装扮成禾夏的风景。",
+      "acquisition": "拜访其他星系，通过神秘赠礼获得。具体触发条件尚未查明。",
+      "tags": ["草地"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "禾夏草地"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "草地",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "拜访其他星系，通过神秘赠礼获得。具体触发条件尚未查明。"
+    },
+    {
+      "id": "explore:luca-ta-fa-cao-di",
+      "slug": "luca-ta-fa-cao-di",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "塔法草地",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的草地，装扮成塔法的风景。",
+      "acquisition": "拜访其他星系，通过神秘赠礼获得。具体触发条件尚未查明。",
+      "tags": ["草地"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "塔法草地"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "草地",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "拜访其他星系，通过神秘赠礼获得。具体触发条件尚未查明。"
+    },
+    {
+      "id": "explore:luca-chang-zhou-lu-ka",
+      "slug": "luca-chang-zhou-lu-ka",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "长昼露卡",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "有人拨动了星球？ 长昼露卡将使星球的极点偏移，白昼的时间暂时增长。",
+      "acquisition": "露卡树养成 具体成长等级尚未查明。",
+      "tags": ["昼夜"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "长昼露卡"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "昼夜",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树养成 具体成长等级尚未查明。"
+    },
+    {
+      "id": "explore:luca-xue-quan-wen-quan-shui",
+      "slug": "luca-xue-quan-wen-quan-shui",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "雪泉温泉水",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "能将星球的河流，装扮成雪泉星球的温泉水，是粉调的养生。",
+      "acquisition": "沐雪季限定奇遇印象：消耗 1 奇迹星铃兑换，需完成 3 章季遇故事。",
+      "tags": ["河流"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "雪泉温泉水"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "河流",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "沐雪季限定奇遇印象：消耗 1 奇迹星铃兑换，需完成 3 章季遇故事。"
+    },
+    {
+      "id": "explore:luca-xing-qi-yun-xia",
+      "slug": "luca-xing-qi-yun-xia",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "星栖云霞",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": null,
+      "acquisition": "露卡树养成 具体成长等级尚未查明。",
+      "tags": ["其他"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "星栖云霞"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "其他",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "露卡树养成 具体成长等级尚未查明。"
+    },
+    {
+      "id": "explore:luca-xian-he-ling-yun",
+      "slug": "luca-xian-he-ling-yun",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "仙鹤凌云",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-3c57d650327f",
+      "description": "能在星球的天空，留下仙鹤飞过的云影，无远不至。",
+      "acquisition": "沐雪季 · 鹤玉的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。",
+      "tags": ["天空"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "仙鹤凌云"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "天空",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "沐雪季 · 鹤玉的季遇友邻印象：达到 8 级，消耗 440 奇迹足迹兑换。"
+    },
+    {
+      "id": "explore:luca-yong-chun-liu-shui",
+      "slug": "luca-yong-chun-liu-shui",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "咏春流水",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-7b1051f04bf3",
+      "description": "能在星球的河流，撒下片片绛色碎花，颇有武林的意境。",
+      "acquisition": "蛮蛮的友邻印象：达到 8 级，消耗 3000 足迹兑换。",
+      "tags": ["河流"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "咏春流水"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "河流",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "蛮蛮的友邻印象：达到 8 级，消耗 3000 足迹兑换。"
+    },
+    {
+      "id": "explore:luca-rong-rong-l-jiao",
+      "slug": "luca-rong-rong-l-jiao",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "茸茸绿礁",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-4c7b0891c3d5",
+      "description": "能将星球的礁石，装扮成毛茸茸的绿色，海边的礁石也能长小草。",
+      "acquisition": "缇卡的友邻印象：达到 8 级，消耗 3000 足迹兑换。",
+      "tags": ["礁石"],
+      "versionStatus": "ob-unverified",
+      "verifiedFields": [],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "茸茸绿礁"
+        }
+      },
+      "exploreCategory": "luca-fruit",
+      "subType": "礁石",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": "缇卡的友邻印象：达到 8 级，消耗 3000 足迹兑换。"
+    },
+    {
+      "id": "explore:hexia",
+      "slug": "hexia",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "禾夏星系（含 H83 区星屿）",
+      "enName": null,
+      "aliases": [],
+      "quality": "blue",
+      "icon": null,
+      "description": "清爽绿野田园风格，初始农作物为水稻，盛产百合、桃花与竹林资源；初始陪伴友邻为云果与伊佐奇。",
+      "acquisition": "开局选择或星海航行探索",
+      "tags": ["禾夏", "初始星系", "水稻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "description"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "petit": {
+          "title": "禾夏星系（含 H83 区星屿）"
+        }
+      },
+      "exploreCategory": "galaxy",
+      "subType": "初始星系",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:taffeh",
+      "slug": "taffeh",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "塔法星系（含 T31 区星屿）",
+      "enName": null,
+      "aliases": [],
+      "quality": "blue",
+      "icon": null,
+      "description": "暖金旷野草原风格，初始农作物为小麦，盛产龙舌兰、向日葵与热带果木；初始陪伴友邻为云果与萨飞里。",
+      "acquisition": "开局选择或星海航行探索",
+      "tags": ["塔法", "初始星系", "小麦"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "description"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "petit": {
+          "title": "塔法星系（含 T31 区星屿）"
+        }
+      },
+      "exploreCategory": "galaxy",
+      "subType": "初始星系",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    },
+    {
+      "id": "explore:snowfall-islands",
+      "slug": "snowfall-islands",
+      "legacyIds": [],
+      "domain": "explore",
+      "facets": ["collectible"],
+      "name": "沐雪季星屿",
+      "enName": null,
+      "aliases": [],
+      "quality": "blue",
+      "icon": null,
+      "description": "公测首季「沐雪季」开放的冰雪生态星屿，刷新沐雪季限定鱼类、昆虫、海岸生物与雪晶/纯净雪花材料。",
+      "acquisition": "开局选择或星海航行探索",
+      "tags": ["沐雪", "公测限定", "冬季"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "description"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：露卡果实",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%9C%B2%E5%8D%A1%E6%9E%9C%E5%AE%9E",
+          "revision": "1",
+          "updatedAt": "2026-10-10 14:02:33",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "petit": {
+          "title": "沐雪季星屿"
+        }
+      },
+      "exploreCategory": "galaxy",
+      "subType": "公测限定星屿",
+      "startDate": null,
+      "endDate": null,
+      "code": null,
+      "rewards": null,
+      "unlockCondition": null
+    }
+  ]
+}

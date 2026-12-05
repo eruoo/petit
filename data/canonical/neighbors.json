@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "domain": "neighbors",
+  "generatedAt": "2026-12-05T09:08:29.912Z",
+  "sourceSummary": [
+    {
+      "site": "xbgdwiki.com",
+      "page": "数据：星湾",
+      "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+      "revision": "2",
+      "updatedAt": "2026-10-10 14:03:20",
+      "retrievedAt": "2026-12-05T09:08:29.912Z"
+    },
+    {
+      "site": "xbgdwiki.com",
+      "page": "友邻速查表",
+      "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+      "revision": "2",
+      "updatedAt": "2026-12-04 12:51:35",
+      "retrievedAt": "2026-12-05T09:08:29.912Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "neighbor:man-man",
+      "slug": "man-man",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "蛮蛮",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-f07f8ce937c7",
+      "description": "幸会幸会，我是蛮蛮。有空一起切磋切磋……咳咳，我指的是切磋一下抓龙虾技巧！",
+      "acquisition": "星海相遇 · 蛮蛮的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "蛮蛮"
+        }
+      },
+      "nickname": "阿蛮",
+      "role": "演员",
+      "birthday": "2月22日",
+      "home": "桃林侠舍小屋",
+      "galaxy": "禾夏星系",
+      "planet": "蛮蛮的星球",
+      "debutSeason": null,
+      "hobbies": ["武侠电影", "咏春拳", "甜点"],
+      "talents": ["敲矿高手", "伐木高手", "赶海爱好者"],
+      "favoriteItems": ["桃林侠风木人桩", "桃林侠风梅花桩", "专业放映机"],
+      "likedTags": ["含水果", "拖鞋", "白色", "黑色"],
+      "dislikedTags": ["辣椒"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:mian-duo-li",
+      "slug": "mian-duo-li",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "绵朵莉",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-a251aaa1e082",
+      "description": "你好，我是绵朵莉，喜欢设计各种奇奇怪怪的玩偶，所以正在四处找灵感。",
+      "acquisition": "星海相遇 · 樱盐小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "绵朵莉"
+        }
+      },
+      "nickname": "卷卷儿",
+      "role": "玩偶设计师",
+      "birthday": "7月5日",
+      "home": "毛绒小息小屋",
+      "galaxy": "诺森星系",
+      "planet": "樱盐小星球",
+      "debutSeason": "沐雪季",
+      "hobbies": ["做手工", "蓬松松的小玩意儿", "玩偶设计"],
+      "talents": ["伐木爱好者", "捕虫爱好者", "收获高手"],
+      "favoriteItems": ["杂草", "眠月睡袍", "云朵小饼干", "毛绒天空玩偶"],
+      "likedTags": ["含番茄", "玩偶", "白色", "花", "蓝色", "连衣裙"],
+      "dislikedTags": ["含海鲜", "赶海生物", "金属"],
+      "giftHint": "喜欢用礼物换走多余的创想卡"
+    },
+    {
+      "id": "neighbor:huan-xue",
+      "slug": "huan-xue",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "幻雪",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "没有人知道我是谁，从哪里来，于是她们照顾了我……给我起名，幻雪。",
+      "acquisition": "星海相遇 · 微光小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "幻雪"
+        }
+      },
+      "nickname": null,
+      "role": "研习神秘学",
+      "birthday": "9月9日",
+      "home": "微光小屋",
+      "galaxy": "诺森星系",
+      "planet": "微光小星球",
+      "debutSeason": null,
+      "hobbies": ["神秘现象", "紫水晶和蓝宝石", "星空"],
+      "talents": ["伐木爱好者", "钓鱼爱好者", "捕虫高手"],
+      "favoriteItems": ["星野之境礼服裙", "琉璃水果派", "羽笔星空书", "小雪棉花娃娃"],
+      "likedTags": ["书架", "书桌", "紫色", "蝴蝶", "连衣裙"],
+      "dislikedTags": ["菠萝", "赶海生物"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:re-bei-er",
+      "slug": "re-bei-er",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "热贝尔",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-75d32c5dabd7",
+      "description": "我，热贝尔！来自宝石街的一个矿石小匠。",
+      "acquisition": "星海相遇 · 莹石小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "热贝尔"
+        }
+      },
+      "nickname": "叛逆小石头",
+      "role": "叛逆",
+      "birthday": "2月9日",
+      "home": "萤石小屋",
+      "galaxy": "诺森星系",
+      "planet": "莹石小星球",
+      "debutSeason": "沐雪季",
+      "hobbies": ["矿石", "萤石", "敲矿开石"],
+      "talents": ["敲矿高手", "钓鱼爱好者", "赶海爱好者"],
+      "favoriteItems": ["流金石", "轰炸大菇肉"],
+      "likedTags": ["冰箱", "石制", "绿色", "荤菜", "青色"],
+      "dislikedTags": ["古典", "塑料", "素菜"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:yi-zuo-qi",
+      "slug": "yi-zuo-qi",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "伊佐奇",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "初次见面，我是伊佐奇，请多指教——",
+      "acquisition": "星海相遇 · 山野小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "伊佐奇"
+        }
+      },
+      "nickname": "小虎郎",
+      "role": "斗虫训练家",
+      "birthday": "7月22日",
+      "home": "虫鸣自然小屋",
+      "galaxy": "禾夏星系",
+      "planet": "山野小星球",
+      "debutSeason": null,
+      "hobbies": ["昆虫", "斗虫", "英雄剧"],
+      "talents": ["敲矿爱好者", "伐木爱好者", "捕虫高手"],
+      "favoriteItems": ["独角仙", "野趣犬屋", "黄金大兜丸雕像", "独角仙米面包"],
+      "likedTags": ["木制", "甲虫", "街道装饰", "运动", "黄色"],
+      "dislikedTags": ["古典", "鱼"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:yun-guo",
+      "slug": "yun-guo",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "云果",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-e9cbd7d5244e",
+      "description": "你、你好~！我叫云果，很开心认识你。希望以后能跟你学习种植！",
+      "acquisition": "星海相遇 · 一叶小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "云果"
+        }
+      },
+      "nickname": "闷果儿",
+      "role": "种植小匠",
+      "birthday": "9月19日",
+      "home": "竹果丰年小屋",
+      "galaxy": "禾夏星系",
+      "planet": "一叶小星球",
+      "debutSeason": null,
+      "hobbies": ["种植", "照顾作物"],
+      "talents": ["捕虫爱好者", "收获高手"],
+      "favoriteItems": ["外婆菜饭", "竹香苹果冰", "苹果", "竹子"],
+      "likedTags": ["农牧装饰", "竹制", "红色", "绿色", "肥料袋"],
+      "dislikedTags": ["塑料", "黑色"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:duo-jie-lang",
+      "slug": "duo-jie-lang",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "多杰朗",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "这是多杰朗学制帽的第五年。他在窗口，严肃地观察手上两朵帽花。",
+      "acquisition": "星海相遇 · 云霞小星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "多杰朗"
+        }
+      },
+      "nickname": "阿朗",
+      "role": "制帽师",
+      "birthday": "5月2日",
+      "home": "高原雅舟小屋",
+      "galaxy": "禾夏星系",
+      "planet": "云霞小星球",
+      "debutSeason": null,
+      "hobbies": ["帽子", "制帽"],
+      "talents": ["伐木高手", "钓鱼爱好者", "赶海高手"],
+      "favoriteItems": ["冬虫夏草煲", "牧流云制帽箱"],
+      "likedTags": ["含海鲜", "头戴物", "橙色", "浪漫", "烧烤", "红色", "藤草"],
+      "dislikedTags": ["甲虫", "金属"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:sa-fei-li",
+      "slug": "sa-fei-li",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "萨飞里",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-a5894104b6bb",
+      "description": "我是萨飞里，擅长探索未知的星球。",
+      "acquisition": "星海相遇 · 萨飞里的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "萨飞里"
+        }
+      },
+      "nickname": "飞耳多",
+      "role": "勘探向导",
+      "birthday": "8月8日",
+      "home": "原野落日小屋",
+      "galaxy": "塔法星系",
+      "planet": "萨飞里的星球",
+      "debutSeason": null,
+      "hobbies": ["探险", "羽毛"],
+      "talents": ["敲矿爱好者", "伐木高手", "钓鱼高手", "捕虫爱好者"],
+      "favoriteItems": [
+        "拾穗麦草垛",
+        "黄花仙人球盆栽",
+        "手作虎斑猫玩偶",
+        "骄阳橙运动鞋",
+        "落日原风滚草"
+      ],
+      "likedTags": ["棕色", "烧烤", "藤草"],
+      "dislikedTags": ["浴缸", "饮品"],
+      "giftHint": "探险物资整备时放入他喜爱的食物，会带回更多收获"
+    },
+    {
+      "id": "neighbor:na-lei-na",
+      "slug": "na-lei-na",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "纳蕾娜",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": null,
+      "description": "啵！初次见面，要自我介绍。你好，我叫纳蕾娜。",
+      "acquisition": "星海相遇 · 纳蕾娜的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "纳蕾娜"
+        }
+      },
+      "nickname": "小啵啵",
+      "role": "谱曲师",
+      "birthday": "6月8日",
+      "home": "澜音小屋",
+      "galaxy": "帕沙星系",
+      "planet": "纳蕾娜的星球",
+      "debutSeason": null,
+      "hobbies": ["大海", "音乐", "里拉琴", "风的声音"],
+      "talents": ["钓鱼爱好者", "捕虫爱好者", "收获爱好者"],
+      "favoriteItems": ["乐谣拾音演出服", "星空街风铃", "潮间曲乐谱架", "潮汐优格"],
+      "likedTags": ["浴缸", "艺术", "花洒", "蓝色", "饮品"],
+      "dislikedTags": ["含辣椒", "时钟", "辣椒"],
+      "giftHint": "能带她回到大海的物件"
+    },
+    {
+      "id": "neighbor:ha-pei-nuo",
+      "slug": "ha-pei-nuo",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "哈佩诺",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-763a462a2068",
+      "description": "星海航路巡查员哈佩诺，向你致意。今日你星球的大气能见度不错，是个适合……嗯，适合任何事的日子。只要遵守规则。",
+      "acquisition": "星海相遇 · 哈佩诺的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "哈佩诺"
+        }
+      },
+      "nickname": "哈尔",
+      "role": "航路巡查员",
+      "birthday": "12月7日",
+      "home": "星泊港湾小屋",
+      "galaxy": "塔法星系",
+      "planet": "哈佩诺的星球",
+      "debutSeason": null,
+      "hobbies": ["“暴君”这个称呼", "航路巡查"],
+      "talents": ["捕虫高手", "赶海爱好者", "收获爱好者"],
+      "favoriteItems": ["泊光启航氛围灯", "卡拉红汁炖肉", "泊光充能书柜", "有电充电桩"],
+      "likedTags": ["彩色", "木制", "炖菜", "眼镜"],
+      "dislikedTags": ["玻璃"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:ti-ka",
+      "slug": "ti-ka",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "缇卡",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-bf6ba6d48f5b",
+      "description": "我是缇卡，未来的缇卡八达达培育者，成熟果农，和水果有关的事，都可以交给我嗯嗯。",
+      "acquisition": "星海相遇 · 缇卡的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "缇卡"
+        }
+      },
+      "nickname": "毛坨坨",
+      "role": "农学生",
+      "birthday": "8月16日",
+      "home": "果园新芽小屋",
+      "galaxy": "塔法星系",
+      "planet": "缇卡的星球",
+      "debutSeason": null,
+      "hobbies": ["果园", "八达达（牛油果）", "嫁接"],
+      "talents": ["钓鱼爱好者", "捕虫爱好者", "赶海高手", "收获高手"],
+      "favoriteItems": ["牛油果", "时尚黑猫眼墨镜", "百果甜甜圈", "果果乐实验箱"],
+      "likedTags": ["农牧装饰", "含水果", "木制", "毛线", "水果", "绿色"],
+      "dislikedTags": ["学术用品"],
+      "giftHint": null
+    },
+    {
+      "id": "neighbor:he-yu",
+      "slug": "he-yu",
+      "legacyIds": [],
+      "domain": "neighbors",
+      "facets": ["collectible"],
+      "name": "鹤玉",
+      "enName": null,
+      "aliases": [],
+      "quality": null,
+      "icon": "media-9e6e28da2471",
+      "description": "“在下有名温泉馆，鹤玉。特为小友备下安神养心的温泉水。恭请光临。浮生半日，得闲且闲。”",
+      "acquisition": "星海相遇 · 鹤玉的星球",
+      "tags": ["沐雪季", "友邻"],
+      "versionStatus": "ob-verified",
+      "verifiedFields": ["name", "galaxy", "role", "birthday"],
+      "sources": [
+        {
+          "site": "xbgdwiki.com",
+          "page": "数据：星湾",
+          "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
+          "revision": "2",
+          "updatedAt": "2026-10-10 14:03:20",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        },
+        {
+          "site": "xbgdwiki.com",
+          "page": "友邻速查表",
+          "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
+          "revision": "2",
+          "updatedAt": "2026-12-04 12:51:35",
+          "retrievedAt": "2026-12-05T09:08:29.912Z"
+        }
+      ],
+      "externalRefs": {
+        "xbgdwiki": {
+          "title": "鹤玉"
+        }
+      },
+      "nickname": "鹤",
+      "role": "鹤老板",
+      "birthday": "2月15日",
+      "home": "松间四时小屋",
+      "galaxy": "禾夏星系",
+      "planet": "鹤玉的星球",
+      "debutSeason": "沐雪季",
+      "hobbies": ["养生", "美食", "修道"],
+      "talents": ["敲矿爱好者", "伐木爱好者", "收获高手"],
+      "favoriteItems": ["鹤长生书法组", "地三鲜", "得闲茶炉"],
+      "likedTags": ["水景", "浴缸", "甜点", "白色", "黑色"],
+      "dislikedTags": ["含海鲜", "含鱼"],
+      "giftHint": "忌荤腥，含血肉之物的菜肴不吃"
+    }
+  ]
+}
