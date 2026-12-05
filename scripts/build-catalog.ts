@@ -14,7 +14,9 @@ import {
   type CreatureEntity,
   type ExploreEntity,
   type FloraEntity,
+  type FurnitureEntity,
   type NeighborEntity,
+  type OutfitEntity,
   type RecipeEntity,
   type SearchIndexEntry,
 } from "../shared/catalog/schema.ts";
@@ -89,8 +91,22 @@ function buildSubtitle(entity: CatalogEntity): string {
           .join(" · ") || "探索资料"
       );
     }
-    default:
-      return entity.tags.slice(0, 3).join(" · ") || entity.domain;
+    case "furniture": {
+      const parts = [
+        entity.furnitureCategory,
+        entity.setName ? `${entity.setName}套组` : null,
+        entity.craftMaterials.length > 0 ? "可制作" : null,
+      ].filter(Boolean);
+      return parts.join(" · ") || "家具";
+    }
+    case "outfits": {
+      const parts = [
+        entity.outfitCategory,
+        entity.styles.slice(0, 2).join("/"),
+        entity.setName ? `${entity.setName}套装` : null,
+      ].filter(Boolean);
+      return parts.join(" · ") || "服饰";
+    }
   }
 }
 
@@ -135,16 +151,33 @@ function buildKeywords(entity: CatalogEntity): string[] {
     if (entity.code) words.add(entity.code);
     if (entity.rewards) words.add(entity.rewards);
     if (entity.subType) words.add(entity.subType);
+  } else if (entity.domain === "furniture") {
+    if (entity.furnitureCategory) words.add(entity.furnitureCategory);
+    if (entity.setName) words.add(entity.setName);
+    for (const m of entity.materials) words.add(m);
+    for (const c of entity.colors) words.add(c);
+    for (const cm of entity.craftMaterials) words.add(cm.name);
+  } else if (entity.domain === "outfits") {
+    if (entity.outfitCategory) words.add(entity.outfitCategory);
+    if (entity.setName) words.add(entity.setName);
+    for (const s of entity.styles) words.add(s);
+    for (const c of entity.colors) words.add(c);
+    for (const m of entity.materials) words.add(m);
   }
   return [...words];
 }
 
-function resolveRecipeEntityLinks(allEntities: CatalogEntity[]): void {
+function resolveEntityCrossLinks(allEntities: CatalogEntity[]): void {
   const ingredientTargetsByName = new Map<string, CatalogEntity>();
   for (const entity of allEntities) {
     if (entity.domain === "flora" || entity.domain === "creatures") {
       if (!ingredientTargetsByName.has(entity.name)) {
         ingredientTargetsByName.set(entity.name, entity);
+      }
+      for (const alias of entity.aliases) {
+        if (!ingredientTargetsByName.has(alias)) {
+          ingredientTargetsByName.set(alias, entity);
+        }
       }
       if (entity.domain === "flora") {
         for (const variant of entity.variants) {
@@ -157,17 +190,25 @@ function resolveRecipeEntityLinks(allEntities: CatalogEntity[]): void {
   }
 
   for (const entity of allEntities) {
-    if (entity.domain !== "recipes") continue;
-    for (const slot of entity.ingredients) {
-      if (slot.kind === "entity" && !slot.ref) {
-        const matched = ingredientTargetsByName.get(slot.label);
-        if (matched) slot.ref = matched.id;
-      } else if (slot.kind === "any-of" && slot.options) {
-        for (const opt of slot.options) {
-          if (opt.kind === "entity" && !opt.ref) {
-            const matched = ingredientTargetsByName.get(opt.label);
-            if (matched) opt.ref = matched.id;
+    if (entity.domain === "recipes") {
+      for (const slot of entity.ingredients) {
+        if (slot.kind === "entity" && !slot.ref) {
+          const matched = ingredientTargetsByName.get(slot.label);
+          if (matched) slot.ref = matched.id;
+        } else if (slot.kind === "any-of" && slot.options) {
+          for (const opt of slot.options) {
+            if (opt.kind === "entity" && !opt.ref) {
+              const matched = ingredientTargetsByName.get(opt.label);
+              if (matched) opt.ref = matched.id;
+            }
           }
+        }
+      }
+    } else if (entity.domain === "furniture") {
+      for (const mat of entity.craftMaterials) {
+        if (!mat.ref) {
+          const matched = ingredientTargetsByName.get(mat.name);
+          if (matched) mat.ref = matched.id;
         }
       }
     }
@@ -230,8 +271,8 @@ function main() {
     allEntities.push(...merged.items);
   }
 
-  // Link concrete recipe ingredient labels to flora/creature entity IDs before building relations
-  resolveRecipeEntityLinks(allEntities);
+  // Link concrete recipe ingredient labels and furniture craft materials to flora/creature IDs
+  resolveEntityCrossLinks(allEntities);
 
   rmSync(PUBLIC_DATA_DIR, { recursive: true, force: true });
   mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
@@ -239,12 +280,14 @@ function main() {
 
   const shardUrls: Partial<Record<CatalogDomain, string>> = {};
   const domainCounts: Partial<Record<CatalogDomain, number>> = {};
+  const catalogIdsByDomain: Partial<Record<CatalogDomain, string[]>> = {};
   const staticDetailPaths: string[] = [];
 
   for (const [domain, items] of byDomain.entries()) {
     const { url } = writeHashedJson(domain, items);
     shardUrls[domain] = url;
     domainCounts[domain] = items.length;
+    catalogIdsByDomain[domain] = items.map((item) => item.id);
 
     const routeDef = catalogDomains.find((d) => d.domain === domain);
     if (routeDef?.status === "active" && routeDef.hasStaticDetailPages) {
@@ -284,6 +327,13 @@ function main() {
     mediaUrlMap[id] = `/media/${asset.filename}`;
   }
 
+  const smallDomains = new Set<CatalogDomain>([
+    "recipes",
+    "creatures",
+    "flora",
+    "neighbors",
+    "explore",
+  ]);
   const pinyinMap: Record<string, { pinyin: string; initials: string }> = {};
   const entityLinkById: Record<string, { name: string; path: string; domain: CatalogDomain }> = {};
   const entityLinkByName: Record<
@@ -292,8 +342,10 @@ function main() {
   > = {};
 
   for (const entry of searchIndex) {
-    pinyinMap[entry.id] = { pinyin: entry.pinyin, initials: entry.initials };
-    entityLinkById[entry.id] = { name: entry.name, path: entry.path, domain: entry.domain };
+    if (smallDomains.has(entry.domain)) {
+      pinyinMap[entry.id] = { pinyin: entry.pinyin, initials: entry.initials };
+      entityLinkById[entry.id] = { name: entry.name, path: entry.path, domain: entry.domain };
+    }
     if (!entityLinkByName[entry.name]) {
       entityLinkByName[entry.name] = {
         id: entry.id,
@@ -321,16 +373,45 @@ function main() {
   const flora = (byDomain.get("flora") ?? []) as FloraEntity[];
   const neighbors = (byDomain.get("neighbors") ?? []) as NeighborEntity[];
   const explore = (byDomain.get("explore") ?? []) as ExploreEntity[];
+  const furniture = (byDomain.get("furniture") ?? []) as FurnitureEntity[];
+  const outfits = (byDomain.get("outfits") ?? []) as OutfitEntity[];
+
+  const collectSortedFacets = (values: Iterable<string | null | undefined>): string[] => {
+    const counts = new Map<string, number>();
+    for (const v of values) {
+      if (!v) continue;
+      counts.set(v, (counts.get(v) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"))
+      .map(([v]) => v);
+  };
+
+  const furnitureFacets = {
+    categories: collectSortedFacets(furniture.map((f) => f.furnitureCategory)),
+    materials: collectSortedFacets(furniture.flatMap((f) => f.materials)),
+    colors: collectSortedFacets(furniture.flatMap((f) => f.colors)),
+    craftableCount: furniture.filter((f) => f.craftMaterials.length > 0).length,
+  };
+
+  const outfitFacets = {
+    categories: collectSortedFacets(outfits.map((o) => o.outfitCategory)),
+    styles: collectSortedFacets(outfits.flatMap((o) => o.styles)),
+    colors: collectSortedFacets(outfits.flatMap((o) => o.colors)),
+  };
+
+  const ssrSearchEntries = searchIndex.filter((entry) => smallDomains.has(entry.domain));
 
   const manifestTs = `// Generated by scripts/build-catalog.ts — do not edit manually.
 import type { CatalogDomain } from "../../shared/routes";
 import type {
   CreatureEntity,
-  EntityRelations,
   ExploreEntity,
   FloraEntity,
+  FurnitureEntity,
   IngredientTag,
   NeighborEntity,
+  OutfitEntity,
   RecipeEntity,
   SearchIndexEntry,
 } from "../../shared/catalog/schema";
@@ -355,17 +436,19 @@ export const catalogShards: {
 
 export const catalogCounts: Partial<Record<CatalogDomain, number>> = ${JSON.stringify(domainCounts, null, 2)};
 
-export const mediaUrlById: Readonly<Record<string, string>> = ${JSON.stringify(mediaUrlMap, null, 2)};
+export const catalogIdsByDomain: Partial<Record<CatalogDomain, readonly string[]>> = ${JSON.stringify(catalogIdsByDomain)};
+
+export const mediaUrlById: Readonly<Record<string, string>> = ${JSON.stringify(mediaUrlMap)};
 
 export const legacyIdMap: Readonly<Record<string, string>> = ${JSON.stringify(legacyIdMap, null, 2)};
 
-export const entityPinyinMap: Readonly<Record<string, { pinyin: string; initials: string }>> = ${JSON.stringify(pinyinMap, null, 2)};
+export const entityPinyinMap: Readonly<Record<string, { pinyin: string; initials: string }>> = ${JSON.stringify(pinyinMap)};
 
 export const recipePinyinMap = entityPinyinMap;
 
-export const entityLinkById: Readonly<Record<string, { name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkById, null, 2)};
+export const entityLinkById: Readonly<Record<string, { name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkById)};
 
-export const entityLinkByName: Readonly<Record<string, { id: string; name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkByName, null, 2)};
+export const entityLinkByName: Readonly<Record<string, { id: string; name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkByName)};
 
 export const ssrRecipes: readonly RecipeEntity[] = ${JSON.stringify(recipes)};
 export const ssrCreatures: readonly CreatureEntity[] = ${JSON.stringify(creatures)};
@@ -373,14 +456,34 @@ export const ssrFlora: readonly FloraEntity[] = ${JSON.stringify(flora)};
 export const ssrNeighbors: readonly NeighborEntity[] = ${JSON.stringify(neighbors)};
 export const ssrExplore: readonly ExploreEntity[] = ${JSON.stringify(explore)};
 
+export const ssrFurniturePreview: readonly FurnitureEntity[] = ${JSON.stringify(furniture.slice(0, 24))};
+export const ssrOutfitsPreview: readonly OutfitEntity[] = ${JSON.stringify(outfits.slice(0, 24))};
+
+export const furnitureFacets: {
+  readonly categories: readonly string[];
+  readonly materials: readonly string[];
+  readonly colors: readonly string[];
+  readonly craftableCount: number;
+} = ${JSON.stringify(furnitureFacets, null, 2)};
+export const outfitFacets: {
+  readonly categories: readonly string[];
+  readonly styles: readonly string[];
+  readonly colors: readonly string[];
+} = ${JSON.stringify(outfitFacets, null, 2)};
+
 export const ssrIngredientTags: readonly IngredientTag[] = ${JSON.stringify(taxonomy.tags)};
 
-export const ssrRelations: Readonly<Record<string, EntityRelations>> = ${JSON.stringify(relations)};
-
-export const ssrSearchIndex: readonly SearchIndexEntry[] = ${JSON.stringify(searchIndex)};
+export const ssrSearchIndex: readonly SearchIndexEntry[] = ${JSON.stringify(ssrSearchEntries)};
 `;
 
   writeFileSync(path.join(GENERATED_DIR, "catalog-manifest.ts"), manifestTs);
+
+  const relationsTs = `// Generated by scripts/build-catalog.ts — do not edit manually.
+import type { EntityRelations } from "../../shared/catalog/schema";
+
+export const ssrRelations: Readonly<Record<string, EntityRelations>> = ${JSON.stringify(relations)};
+`;
+  writeFileSync(path.join(GENERATED_DIR, "catalog-relations.ts"), relationsTs);
 
   const generatedRoutesTs = `// Generated by scripts/build-catalog.ts — do not edit manually.
 export const generatedDetailPaths: readonly string[] = ${JSON.stringify(staticDetailPaths, null, 2)};

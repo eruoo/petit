@@ -7,6 +7,8 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim() ?? siteMetadata.origin;
 const siteOrigin = siteUrl ? new URL(siteUrl).origin : undefined;
 const imageUrl = siteOrigin ? `${siteOrigin}/og-image.png` : undefined;
 const recipesRoute = getDomainRoute("recipes");
+const furnitureRoute = getDomainRoute("furniture");
+const outfitsRoute = getDomainRoute("outfits");
 
 async function expectOptionalAttribute(
   locator: Locator,
@@ -30,6 +32,16 @@ for (const { path, title, description } of [
     path: "/recipes",
     title: recipesRoute.seoTitle,
     description: recipesRoute.seoDescription,
+  },
+  {
+    path: "/furniture",
+    title: furnitureRoute.seoTitle,
+    description: furnitureRoute.seoDescription,
+  },
+  {
+    path: "/outfits",
+    title: outfitsRoute.seoTitle,
+    description: outfitsRoute.seoDescription,
   },
   {
     path: "/about",
@@ -130,6 +142,8 @@ test("分享图、robots 与 sitemap 收录规范入口与静态详情页", asyn
   expect(urls).toContain(`${siteOrigin}/flora`);
   expect(urls).toContain(`${siteOrigin}/neighbors`);
   expect(urls).toContain(`${siteOrigin}/explore`);
+  expect(urls).toContain(`${siteOrigin}/furniture`);
+  expect(urls).toContain(`${siteOrigin}/outfits`);
   expect(urls).toContain(`${siteOrigin}/checklist`);
   expect(urls).toContain(`${siteOrigin}/about`);
   expect(urls).toContain(`${siteOrigin}/recipes/he-xu-hua-guo-cha`);

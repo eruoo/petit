@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import {
   catalogCounts,
+  catalogIdsByDomain,
   ssrCreatures,
   ssrExplore,
   ssrFlora,
@@ -27,6 +28,8 @@ const collectibleIds = computed(() => [
   ...ssrFlora.map((f) => f.id),
   ...ssrNeighbors.map((n) => n.id),
   ...ssrExplore.filter((e) => e.exploreCategory === "luca-fruit").map((e) => e.id),
+  ...(catalogIdsByDomain.furniture ?? []),
+  ...(catalogIdsByDomain.outfits ?? []),
 ]);
 const collectedTotal = computed(() => checklist.countIn(collectibleIds.value));
 
@@ -65,7 +68,7 @@ onMounted(() => {
         </p>
         <div class="hero-controls">
           <button type="button" class="hero-search-btn" @click="searchOpen = true">
-            <span>搜索料理、食材、厨具或增益…</span>
+            <span>搜索料理、生物、作物、家具、服饰或拼音…</span>
             <kbd>⌘K</kbd>
           </button>
           <NuxtLink to="/recipes" class="primary-button">浏览料理菜谱</NuxtLink>
@@ -82,7 +85,7 @@ onMounted(() => {
           <span>/ {{ collectibleIds.length }} 项图鉴</span>
         </div>
         <p class="progress-note">
-          覆盖料理、生物、种植采集、友邻与露卡果实，勾选后仅保存在当前浏览器。
+          覆盖全部 7 个公测图鉴栏目与露卡果实，勾选后仅保存在当前浏览器。
           <NuxtLink to="/checklist" class="card-cta">管理进度与备份 →</NuxtLink>
         </p>
       </aside>
@@ -91,7 +94,7 @@ onMounted(() => {
     <section class="domains-section" aria-label="图鉴栏目">
       <div class="section-head">
         <h2>图鉴栏目</h2>
-        <p>按公测阶段持续扩充全部 7 个核心数据模块</p>
+        <p>已接入全部 7 个公测核心数据模块，共 {{ collectibleIds.length }} 项可收集图鉴</p>
       </div>
 
       <div class="domains-grid">

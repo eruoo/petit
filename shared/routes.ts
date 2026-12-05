@@ -90,7 +90,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "家具与蓝图 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》家具分类、材质颜色、套组与蓝图合成材料。",
     hasStaticDetailPages: false,
-    status: "planned",
+    status: "active",
     phase: 3,
   },
   {
@@ -102,7 +102,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "服饰装扮 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》服饰分类、风格、材质颜色、所属套装与获取方式。",
     hasStaticDetailPages: false,
-    status: "planned",
+    status: "active",
     phase: 3,
   },
 ] as const;

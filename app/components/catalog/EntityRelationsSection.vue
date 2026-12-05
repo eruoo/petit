@@ -1,12 +1,48 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { ssrRelations } from "~/generated/catalog-manifest";
+import { computed, onMounted, watch } from "vue";
+import { useCatalogShards } from "~/composables/useCatalogShards";
+import type { EntityRelations } from "#shared/catalog/schema";
 
 const props = defineProps<{
   entityId: string;
 }>();
 
-const rel = computed(() => ssrRelations[props.entityId]);
+const { relationsMap, loadRelationsShard } = useCatalogShards();
+
+const { data: ssrSingleRel } = await useAsyncData<EntityRelations | null>(
+  () => `entity-rel:${props.entityId}`,
+  async () => {
+    if (import.meta.server) {
+      const mod = await import("~/generated/catalog-relations");
+      return mod.ssrRelations[props.entityId] ?? null;
+    }
+    if (relationsMap.value) {
+      return relationsMap.value[props.entityId] ?? null;
+    }
+    const map = await loadRelationsShard();
+    return map[props.entityId] ?? null;
+  },
+  { watch: [() => props.entityId] },
+);
+
+onMounted(() => {
+  if (!ssrSingleRel.value && !relationsMap.value) {
+    void loadRelationsShard();
+  }
+});
+
+watch(
+  () => props.entityId,
+  () => {
+    if (import.meta.client && !relationsMap.value) {
+      void loadRelationsShard();
+    }
+  },
+);
+
+const rel = computed<EntityRelations | null>(
+  () => relationsMap.value?.[props.entityId] ?? ssrSingleRel.value ?? null,
+);
 
 const hasAny = computed(() => {
   const r = rel.value;
@@ -90,7 +126,7 @@ const hasAny = computed(() => {
       <h4>用于家具合成（{{ rel.usedInFurnitureCraft.length }}）</h4>
       <div class="pill-wrap">
         <NuxtLink
-          v-for="item in rel.usedInFurnitureCraft"
+          v-for="item in rel.usedInFurnitureCraft.slice(0, 24)"
           :key="item.id"
           :to="item.path"
           class="rel-pill"
@@ -98,6 +134,26 @@ const hasAny = computed(() => {
           {{ item.name }}<span v-if="item.quantity" class="via-tag">×{{ item.quantity }}</span>
         </NuxtLink>
       </div>
+      <p v-if="rel.usedInFurnitureCraft.length > 24" class="more-note">
+        另有 {{ rel.usedInFurnitureCraft.length - 24 }} 件家具使用此材料合成。
+      </p>
+    </div>
+
+    <div v-if="rel.sameSetItems.length > 0" class="rel-group">
+      <h4>同套组 / 同套装（{{ rel.sameSetItems.length }}）</h4>
+      <div class="pill-wrap">
+        <NuxtLink
+          v-for="item in rel.sameSetItems.slice(0, 24)"
+          :key="item.id"
+          :to="item.path"
+          class="rel-pill is-soft"
+        >
+          {{ item.name }}
+        </NuxtLink>
+      </div>
+      <p v-if="rel.sameSetItems.length > 24" class="more-note">
+        另有 {{ rel.sameSetItems.length - 24 }} 件同套组物品。
+      </p>
     </div>
   </section>
 </template>
