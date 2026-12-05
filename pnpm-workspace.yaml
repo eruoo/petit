@@ -1,6 +1,8 @@
 allowBuilds:
   # 校验构建工具的本地二进制。
   esbuild: true
+  # 离线采集脚本用于确定性 WebP 图标转码。
+  sharp: true
   # Git hooks 由项目的 prepare 安装。
   simple-git-hooks: false
   # 为 Reka UI 的依赖选择 Vue 3 适配代码。

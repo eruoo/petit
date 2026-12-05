@@ -6,6 +6,10 @@ node_modules/
 coverage/
 .wrangler/
 .cloudflare/
+.cache/
+public/data/
+app/generated/
+shared/catalog/generated-routes.ts
 playwright-report/
 test-results/
 .env

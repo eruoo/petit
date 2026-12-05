@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "media-9712163351ad": {
+      "id": "media-9712163351ad",
+      "filename": "9712163351ad.webp",
+      "sha256": "9712163351addc8b8674bb83bc81953d55f0a72330ae2450c75c36ee68867612",
+      "width": 256,
+      "height": 256,
+      "bytes": 10012,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Blissful_Floral_%26_Fruit_Tea_Icon.png"
+    },
+    "media-df3b70f10544": {
+      "id": "media-df3b70f10544",
+      "filename": "df3b70f10544.webp",
+      "sha256": "df3b70f10544b4030de0938074f0a408d9599a38c2fb1f319af827eeff61ef2d",
+      "width": 256,
+      "height": 256,
+      "bytes": 10278,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Floral_Melon_Tea_Icon.png"
+    },
+    "media-8ce920e515f0": {
+      "id": "media-8ce920e515f0",
+      "filename": "8ce920e515f0.webp",
+      "sha256": "8ce920e515f05f8079765c6dd3031acfc8bad6fbfa9fb2855eb78cb5b5de5aea",
+      "width": 256,
+      "height": 256,
+      "bytes": 10544,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Aromatic_Fruit_Tea_Icon.png"
+    },
+    "media-bb46c4c11d55": {
+      "id": "media-bb46c4c11d55",
+      "filename": "bb46c4c11d55.webp",
+      "sha256": "bb46c4c11d5548364dcc3c3bc186e0b29746f3b0e8370e338c25d8d87a77c524",
+      "width": 256,
+      "height": 256,
+      "bytes": 10512,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Catch_of_the_Day_Soup_Icon.png"
+    },
+    "media-6df88786735b": {
+      "id": "media-6df88786735b",
+      "filename": "6df88786735b.webp",
+      "sha256": "6df88786735befc71d2339a908eedf6e5f2cace30b4837e528b367d0d0297f67",
+      "width": 256,
+      "height": 256,
+      "bytes": 11692,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Steamed_Seafood_Icon.png"
+    },
+    "media-6a02b3d3c5a7": {
+      "id": "media-6a02b3d3c5a7",
+      "filename": "6a02b3d3c5a7.webp",
+      "sha256": "6a02b3d3c5a7a2ed11e348d4d2d3ac13a00fea1ad25bbbf174ce8aef20fa8710",
+      "width": 256,
+      "height": 256,
+      "bytes": 10954,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Veggie_Stir-Fry_Icon.png"
+    },
+    "media-70f101a1505f": {
+      "id": "media-70f101a1505f",
+      "filename": "70f101a1505f.webp",
+      "sha256": "70f101a1505f1f01b59c2c02937b4b8949d76565b4518ecbee1c16e882f5f56b",
+      "width": 256,
+      "height": 256,
+      "bytes": 10468,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grain_Porridge_Icon.png"
+    },
+    "media-ce1bb1532489": {
+      "id": "media-ce1bb1532489",
+      "filename": "ce1bb1532489.webp",
+      "sha256": "ce1bb15324891f269a7ee5920cd9c04585ad25ace9b4b72d426cdcc6f023c5b9",
+      "width": 256,
+      "height": 256,
+      "bytes": 11274,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tomato_Lobster_Bisque_Icon.png"
+    },
+    "media-103991314d00": {
+      "id": "media-103991314d00",
+      "filename": "103991314d00.webp",
+      "sha256": "103991314d002bda123c8368473387a3ac5382e45900e8fb7ad4af94d4e5fa15",
+      "width": 256,
+      "height": 256,
+      "bytes": 12718,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Field_%26_Orchard_Salad_Icon.png"
+    },
+    "media-330a14f7e8e8": {
+      "id": "media-330a14f7e8e8",
+      "filename": "330a14f7e8e8.webp",
+      "sha256": "330a14f7e8e8661a6c272c6a97102968a7632c8f107e155ab9dcd7fce426ee9d",
+      "width": 256,
+      "height": 256,
+      "bytes": 10938,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Country-Style_Congee_Icon.png"
+    },
+    "media-a2ac83d96aa5": {
+      "id": "media-a2ac83d96aa5",
+      "filename": "a2ac83d96aa5.webp",
+      "sha256": "a2ac83d96aa53deece966fbd4ab24946fdc9bc6390ae9168dee8c43b2bb25f4e",
+      "width": 256,
+      "height": 256,
+      "bytes": 10392,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Salmon_Temaki_Icon.png"
+    },
+    "media-b56702ff47ae": {
+      "id": "media-b56702ff47ae",
+      "filename": "b56702ff47ae.webp",
+      "sha256": "b56702ff47ae17252e11843d327efb40207b85b5fc061721213d164ff43e693e",
+      "width": 256,
+      "height": 256,
+      "bytes": 9864,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Crab_%26_Clam_Stir-Fry_Icon.png"
+    },
+    "media-0111f676a84f": {
+      "id": "media-0111f676a84f",
+      "filename": "0111f676a84f.webp",
+      "sha256": "0111f676a84f58d25a43a7c0d59d45d13c8199a63c594ef6d90f7a3fa25a4cf5",
+      "width": 256,
+      "height": 256,
+      "bytes": 11672,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Full_Sail_Shrimp_%26_Fish_Soup_Icon.png"
+    },
+    "media-3f78aad270d2": {
+      "id": "media-3f78aad270d2",
+      "filename": "3f78aad270d2.webp",
+      "sha256": "3f78aad270d2bcbb87c0f252f001504152e338986168376dca2eaf14abdec2fd",
+      "width": 256,
+      "height": 256,
+      "bytes": 11544,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Veggie_Fish_%26_Shrimp_Platter_Icon.png"
+    },
+    "media-78a9640b02fd": {
+      "id": "media-78a9640b02fd",
+      "filename": "78a9640b02fd.webp",
+      "sha256": "78a9640b02fdedb698f99420807e6cd15cdacaed03b3ea3d6034d32283795d3f",
+      "width": 256,
+      "height": 256,
+      "bytes": 11072,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Shellfish_Congee_Icon.png"
+    },
+    "media-9a2cadf8463c": {
+      "id": "media-9a2cadf8463c",
+      "filename": "9a2cadf8463c.webp",
+      "sha256": "9a2cadf8463cadd99ab3b8062f2f04a4dc9c99b0da6dcfb953e14169866f346c",
+      "width": 256,
+      "height": 256,
+      "bytes": 9902,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruity_Crab_%26_Sea_Urchin_Platter_Icon.png"
+    },
+    "media-3093bd2b0142": {
+      "id": "media-3093bd2b0142",
+      "filename": "3093bd2b0142.webp",
+      "sha256": "3093bd2b0142334577552a25457aa306e2c8ca54ad0d5277a62088cf95a1f05e",
+      "width": 256,
+      "height": 256,
+      "bytes": 10580,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Mushroom_%26_Fish_Broth_Icon.png"
+    },
+    "media-95ed8c852a3d": {
+      "id": "media-95ed8c852a3d",
+      "filename": "95ed8c852a3d.webp",
+      "sha256": "95ed8c852a3da49a21b66814bd75d860759bc2ee0568c61c564393c5284306b0",
+      "width": 256,
+      "height": 256,
+      "bytes": 11734,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Seafood_Congee_Icon.png"
+    },
+    "media-1b97898f5c98": {
+      "id": "media-1b97898f5c98",
+      "filename": "1b97898f5c98.webp",
+      "sha256": "1b97898f5c985ab9bc9c19f0c0f6588110da0bb08e549f53a4dc8c29acc8cc23",
+      "width": 256,
+      "height": 256,
+      "bytes": 11462,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Corn,_Mushroom_%26_Vegetable_Stir-Fry_Icon.png"
+    },
+    "media-4cc75706454a": {
+      "id": "media-4cc75706454a",
+      "filename": "4cc75706454a.webp",
+      "sha256": "4cc75706454a830e8f069d3b318fa9417dff7b1dd0703778e4b40f7122881a08",
+      "width": 256,
+      "height": 256,
+      "bytes": 10034,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruit_Rice_Bowl_Icon.png"
+    },
+    "media-b3be8edc4223": {
+      "id": "media-b3be8edc4223",
+      "filename": "b3be8edc4223.webp",
+      "sha256": "b3be8edc42238a09fa2838c307a38e24801ecb2813436405fbe710d7b6177532",
+      "width": 256,
+      "height": 256,
+      "bytes": 10174,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Crystal-Glazed_Fish_with_Rice_Icon.png"
+    },
+    "media-5b3f7b5c16a2": {
+      "id": "media-5b3f7b5c16a2",
+      "filename": "5b3f7b5c16a2.webp",
+      "sha256": "5b3f7b5c16a27d3758de0b82786a4fd75ac42ec0a0d465631d0d5a187e72fefa",
+      "width": 256,
+      "height": 256,
+      "bytes": 10962,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tomato_Braised_Fish_Icon.png"
+    },
+    "media-300eb7a81fbe": {
+      "id": "media-300eb7a81fbe",
+      "filename": "300eb7a81fbe.webp",
+      "sha256": "300eb7a81fbe513ec461bb7b72bff8fcc1d5168bba97a789148bac3d7b31c57f",
+      "width": 256,
+      "height": 256,
+      "bytes": 11896,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Greens_%26_Shoots_Medley_Icon.png"
+    },
+    "media-cba2471fdcd2": {
+      "id": "media-cba2471fdcd2",
+      "filename": "cba2471fdcd2.webp",
+      "sha256": "cba2471fdcd2830a3e574676911e03983c1af0f38d98444f298b88f3ddef00f6",
+      "width": 256,
+      "height": 256,
+      "bytes": 11382,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Melon_Blossom_Pie_Icon.png"
+    },
+    "media-43cf0c5aadc7": {
+      "id": "media-43cf0c5aadc7",
+      "filename": "43cf0c5aadc7.webp",
+      "sha256": "43cf0c5aadc7ee805a849523796b006a4a6362b69891a5f5e59ff1cdc3b24abc",
+      "width": 256,
+      "height": 256,
+      "bytes": 8968,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruit-Infused_Fish_Stew_Icon.png"
+    },
+    "media-75a65c704fb2": {
+      "id": "media-75a65c704fb2",
+      "filename": "75a65c704fb2.webp",
+      "sha256": "75a65c704fb2dcf3043f1ef99ea6e626a2fe8a2336bfd545155d36495624f331",
+      "width": 256,
+      "height": 256,
+      "bytes": 12424,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:The_Captain%27s_Golden_Scallop_Seafood_Boil_Icon.png"
+    },
+    "media-d6dcb851c3c5": {
+      "id": "media-d6dcb851c3c5",
+      "filename": "d6dcb851c3c5.webp",
+      "sha256": "d6dcb851c3c50c7df172908722e877bb298f2236f7ed0bd5ad6965e152c03714",
+      "width": 256,
+      "height": 256,
+      "bytes": 10222,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Prancing_Rainbow_Shrimp_%26_Fish_Tempura_Icon.png"
+    },
+    "media-48e2c830adb7": {
+      "id": "media-48e2c830adb7",
+      "filename": "48e2c830adb7.webp",
+      "sha256": "48e2c830adb76fd85ec4fbe1a0ce6734d0289aadc17b14c054b1fb5e470cc5de",
+      "width": 256,
+      "height": 256,
+      "bytes": 10632,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Golden_Crab_%26_Bamboo_Shoot_Soup_Icon.png"
+    },
+    "media-32ac3f4a150a": {
+      "id": "media-32ac3f4a150a",
+      "filename": "32ac3f4a150a.webp",
+      "sha256": "32ac3f4a150a22950ded001fcb2845a139423e75e675a9c42f095101a8b242da",
+      "width": 256,
+      "height": 256,
+      "bytes": 11034,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Golden_Fish_%26_Mushroom_Fry_Icon.png"
+    },
+    "media-bf6406ab7aed": {
+      "id": "media-bf6406ab7aed",
+      "filename": "bf6406ab7aed.webp",
+      "sha256": "bf6406ab7aeda00a41b1e26f9dea9a0be4260e595be5a88214963a95a9a32c46",
+      "width": 256,
+      "height": 256,
+      "bytes": 10744,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Bamboo_Apple_Slushie_Icon.png"
+    },
+    "media-eff243fb23ff": {
+      "id": "media-eff243fb23ff",
+      "filename": "eff243fb23ff.webp",
+      "sha256": "eff243fb23ffb9a4919c93d3df3c941f9f5b27d60847e41fc399d6f0c6967376",
+      "width": 256,
+      "height": 256,
+      "bytes": 11142,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Kabuto_Rice_Bun_Icon.png"
+    },
+    "media-5f94d22e9301": {
+      "id": "media-5f94d22e9301",
+      "filename": "5f94d22e9301.webp",
+      "sha256": "5f94d22e930115af1afd42a36645daa9596c9f102b93e5cfd2907b481559da5e",
+      "width": 256,
+      "height": 256,
+      "bytes": 10332,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:BBQ_Meatshrooms_Icon.png"
+    },
+    "media-158b265abb5a": {
+      "id": "media-158b265abb5a",
+      "filename": "158b265abb5a.webp",
+      "sha256": "158b265abb5a5d77b6b5a5b019c4fc72f6040c99efe5e72c2a14ab139041f72f",
+      "width": 256,
+      "height": 256,
+      "bytes": 9596,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Caterpillar_Fungus_Herbal_Remedy_Icon.png"
+    },
+    "media-e97f9af5bc03": {
+      "id": "media-e97f9af5bc03",
+      "filename": "e97f9af5bc03.webp",
+      "sha256": "e97f9af5bc03d80b26bc63f9469bc9349cbe7acdfc76a09a7e3d6d6a7df6fd22",
+      "width": 256,
+      "height": 256,
+      "bytes": 10288,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tomato_%26_Bamboo_Shoot_Stew_Icon.png"
+    },
+    "media-10f98c388fcd": {
+      "id": "media-10f98c388fcd",
+      "filename": "10f98c388fcd.webp",
+      "sha256": "10f98c388fcd1e5ab61209049c846489e773d0b29f20da7d64edc9d14ebc1bc1",
+      "width": 256,
+      "height": 256,
+      "bytes": 9894,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Granny%27s_Veggie_Fried_Rice_Icon.png"
+    },
+    "media-075189072b6c": {
+      "id": "media-075189072b6c",
+      "filename": "075189072b6c.webp",
+      "sha256": "075189072b6c9a6a6b585d95ade9776932d75da954cbc4aca1da7b51ea6eb221",
+      "width": 256,
+      "height": 256,
+      "bytes": 12290,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Moritake_Sushi_Platter_Icon.png"
+    },
+    "media-41b433c18735": {
+      "id": "media-41b433c18735",
+      "filename": "41b433c18735.webp",
+      "sha256": "41b433c187352c5f99867b1716ae26a7b58c57308c6a2182847d493ce946846b",
+      "width": 256,
+      "height": 256,
+      "bytes": 10486,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Assorted_Claypot_Stew_Icon.png"
+    },
+    "media-7f90bcd4eb90": {
+      "id": "media-7f90bcd4eb90",
+      "filename": "7f90bcd4eb90.webp",
+      "sha256": "7f90bcd4eb90b7247c405f78ab820144d9a8a34e1179ea5ef997a43b4e71d2c0",
+      "width": 256,
+      "height": 256,
+      "bytes": 11996,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Mushroom_Soup_Icon.png"
+    },
+    "media-17125ec5506e": {
+      "id": "media-17125ec5506e",
+      "filename": "17125ec5506e.webp",
+      "sha256": "17125ec5506e5b56735c90fb38a8c74a5b6fd946df19bb64858788e5aca0b869",
+      "width": 256,
+      "height": 256,
+      "bytes": 10208,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Carapulcra_Stew_Icon.png"
+    },
+    "media-c715d6e909d1": {
+      "id": "media-c715d6e909d1",
+      "filename": "c715d6e909d1.webp",
+      "sha256": "c715d6e909d12e950f6bd72a9775ebc8f6427205deed20949af7d80893ca4768",
+      "width": 256,
+      "height": 256,
+      "bytes": 11338,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Waffle_Fruit_Tea_Icon.png"
+    },
+    "media-5864e31bcffe": {
+      "id": "media-5864e31bcffe",
+      "filename": "5864e31bcffe.webp",
+      "sha256": "5864e31bcffe87cb06f771606020eee2c958fd56a1ed636e8308cc3657b3f8dc",
+      "width": 256,
+      "height": 256,
+      "bytes": 13264,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Di_San_Xian_Icon.png"
+    },
+    "media-0f6aa4053d58": {
+      "id": "media-0f6aa4053d58",
+      "filename": "0f6aa4053d58.webp",
+      "sha256": "0f6aa4053d58a3d5fc6f59ba2cfb0f9c7e8777e0ae4c9e6c16c3ffe8f4ff7613",
+      "width": 256,
+      "height": 256,
+      "bytes": 13346,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Sea_Urchin_Lobster_Bisque_Icon.png"
+    },
+    "media-0ae6cb9cf383": {
+      "id": "media-0ae6cb9cf383",
+      "filename": "0ae6cb9cf383.webp",
+      "sha256": "0ae6cb9cf383a44f71233fe1ae780040e79fef11a2f8fa2e7db3ef3b63d10870",
+      "width": 256,
+      "height": 256,
+      "bytes": 11876,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Carrot_%26_Meat_Stew_Icon.png"
+    },
+    "media-73599a223ee1": {
+      "id": "media-73599a223ee1",
+      "filename": "73599a223ee1.webp",
+      "sha256": "73599a223ee1f23bd1d281cee479e87ef164b59d9de5a0e4b1b403e999b40124",
+      "width": 256,
+      "height": 256,
+      "bytes": 10090,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Spicy_Smash-atouille_Rice_Icon.png"
+    },
+    "media-faacf84e1d90": {
+      "id": "media-faacf84e1d90",
+      "filename": "faacf84e1d90.webp",
+      "sha256": "faacf84e1d903d896d3633fb68f52c3b4d0e192c3839021affb95f77b5f35282",
+      "width": 256,
+      "height": 256,
+      "bytes": 13152,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Dreamy_Golden_Fried_Rice_Icon.png"
+    },
+    "media-5f489dfee402": {
+      "id": "media-5f489dfee402",
+      "filename": "5f489dfee402.webp",
+      "sha256": "5f489dfee402b30c7173aca66bc79e7b9fee1747012526186b4198ce619b0040",
+      "width": 256,
+      "height": 256,
+      "bytes": 10918,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Citrus_Peach_Bun_Icon.png"
+    },
+    "media-e2f52dcd6d09": {
+      "id": "media-e2f52dcd6d09",
+      "filename": "e2f52dcd6d09.webp",
+      "sha256": "e2f52dcd6d09a292dff84a162b229c0c58f22f88feafd8406a56c384d0d3e2d3",
+      "width": 256,
+      "height": 256,
+      "bytes": 11186,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Pandan_Peach_Bun_Icon.png"
+    },
+    "media-8ff279e330b9": {
+      "id": "media-8ff279e330b9",
+      "filename": "8ff279e330b9.webp",
+      "sha256": "8ff279e330b9e44b9ab2c5ea49c1efcc263357b2791efd96a661b701cdfb2737",
+      "width": 256,
+      "height": 256,
+      "bytes": 11150,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Blueberry_Peach_Bun_Icon.png"
+    },
+    "media-7656b09d63ac": {
+      "id": "media-7656b09d63ac",
+      "filename": "7656b09d63ac.webp",
+      "sha256": "7656b09d63ac82ec99ad8e94187ecb6608fe5fa489e2bd1928f29a56785221b5",
+      "width": 256,
+      "height": 256,
+      "bytes": 12038,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Dazzling_Juice_Icon.png"
+    },
+    "media-1c6d6cb137bf": {
+      "id": "media-1c6d6cb137bf",
+      "filename": "1c6d6cb137bf.webp",
+      "sha256": "1c6d6cb137bfc33ed87ca7992f2739e3c0a16f875bc2ba59fc9f7ece6caad8a6",
+      "width": 256,
+      "height": 256,
+      "bytes": 9250,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruity_Wheat_Milk_Icon.png"
+    },
+    "media-5180b168d4a6": {
+      "id": "media-5180b168d4a6",
+      "filename": "5180b168d4a6.webp",
+      "sha256": "5180b168d4a6f5e4651df11850616d77dfe948606203f18f3ba439e56c3bd6a3",
+      "width": 256,
+      "height": 256,
+      "bytes": 10332,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Berry_Rice_Delight_Icon.png"
+    },
+    "media-b3413d182d49": {
+      "id": "media-b3413d182d49",
+      "filename": "b3413d182d49.webp",
+      "sha256": "b3413d182d49d4185b71c67feff203a026b5f0de98f0d3f5620838f906a2c36d",
+      "width": 256,
+      "height": 256,
+      "bytes": 11518,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Blend_Icon.png"
+    },
+    "media-72e9b760458a": {
+      "id": "media-72e9b760458a",
+      "filename": "72e9b760458a.webp",
+      "sha256": "72e9b760458aaff01a9a1a0846780bca6bf51e86dca01bea38ce5df3c282d17e",
+      "width": 256,
+      "height": 256,
+      "bytes": 9634,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Cloud-Froth_Wheat_Milk_Icon.png"
+    },
+    "media-42a3afaabe4f": {
+      "id": "media-42a3afaabe4f",
+      "filename": "42a3afaabe4f.webp",
+      "sha256": "42a3afaabe4f7cfc2859b0528a77339c9a5eecc30532237070af944536c91856",
+      "width": 256,
+      "height": 256,
+      "bytes": 12224,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Hexian_Rice_%26_Wheat_Milk_Icon.png"
+    },
+    "media-3cadcd96a0ca": {
+      "id": "media-3cadcd96a0ca",
+      "filename": "3cadcd96a0ca.webp",
+      "sha256": "3cadcd96a0ca2b2f459cd8183d19564a278c3b7db23ae04ae35fa4447231d840",
+      "width": 256,
+      "height": 256,
+      "bytes": 11786,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grain_%26_Veggie_Refresher_Icon.png"
+    },
+    "media-27de6eeb9ac2": {
+      "id": "media-27de6eeb9ac2",
+      "filename": "27de6eeb9ac2.webp",
+      "sha256": "27de6eeb9ac266f9bc8f16c2ed15e6e7ba7ae4c83bd740ffb807be88a4995a52",
+      "width": 256,
+      "height": 256,
+      "bytes": 12218,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Hexian_Jiuniang_Icon.png"
+    },
+    "media-01b693970921": {
+      "id": "media-01b693970921",
+      "filename": "01b693970921.webp",
+      "sha256": "01b69397092174fac11780f97acf03155b7ae285ddfeb0e2636956d2fb153391",
+      "width": 256,
+      "height": 256,
+      "bytes": 10486,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Veggie_Rice_Yogurt_Icon.png"
+    },
+    "media-a5b156dc0662": {
+      "id": "media-a5b156dc0662",
+      "filename": "a5b156dc0662.webp",
+      "sha256": "a5b156dc0662d13f83f2e1da373351880836bfd3763c92833df6c4d4474bbcf4",
+      "width": 256,
+      "height": 256,
+      "bytes": 11662,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tomato_%26_Greens_Juice_Icon.png"
+    },
+    "media-7633675eba7e": {
+      "id": "media-7633675eba7e",
+      "filename": "7633675eba7e.webp",
+      "sha256": "7633675eba7e36405914b79349743e1f3c7b2a4fe15cb9f7513796d2cb92e100",
+      "width": 256,
+      "height": 256,
+      "bytes": 14028,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruit-Crusted_Baked_Fish_Icon.png"
+    },
+    "media-f9b4c6c7f7f5": {
+      "id": "media-f9b4c6c7f7f5",
+      "filename": "f9b4c6c7f7f5.webp",
+      "sha256": "f9b4c6c7f7f5ce1a72a28b32cde6194207de49d1d6a96c5584703feb7dfda878",
+      "width": 256,
+      "height": 256,
+      "bytes": 13216,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grilled_Sea_Fish_with_Shrimp_%26_Shellfish_Icon.png"
+    },
+    "media-aab0caa10f62": {
+      "id": "media-aab0caa10f62",
+      "filename": "aab0caa10f62.webp",
+      "sha256": "aab0caa10f62f67e9e8dc27dacf921dbd9cf0d106870c7cf2c340e76d0e92fd0",
+      "width": 256,
+      "height": 256,
+      "bytes": 12432,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fried_Fish_%26_Tomato_Pizza_Icon.png"
+    },
+    "media-c4e97f62c1d3": {
+      "id": "media-c4e97f62c1d3",
+      "filename": "c4e97f62c1d3.webp",
+      "sha256": "c4e97f62c1d3aa57f1bab0142b3ee7100e288ff3a27b75caefbf98bfecb9aa5f",
+      "width": 256,
+      "height": 256,
+      "bytes": 13318,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fish_Baked_Clay_Pot_Rice_Icon.png"
+    },
+    "media-72ce413206d4": {
+      "id": "media-72ce413206d4",
+      "filename": "72ce413206d4.webp",
+      "sha256": "72ce413206d4fbfa314245450f8ff954e4f4678be76da01c2bdda123f626db56",
+      "width": 256,
+      "height": 256,
+      "bytes": 13174,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grilled_Fish_%26_Veggies_Icon.png"
+    },
+    "media-1552985bd638": {
+      "id": "media-1552985bd638",
+      "filename": "1552985bd638.webp",
+      "sha256": "1552985bd638d04f22d74f221fdc2321c57d7c4a36675ead199099cf3c24b0a2",
+      "width": 256,
+      "height": 256,
+      "bytes": 12812,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grilled_Shrimp_%26_Lobster_Fruit_Platter_Icon.png"
+    },
+    "media-00fb480d6ea3": {
+      "id": "media-00fb480d6ea3",
+      "filename": "00fb480d6ea3.webp",
+      "sha256": "00fb480d6ea3ececd992b8616c0f12fed03f5b71a1d402218c089f10b4a122cb",
+      "width": 256,
+      "height": 256,
+      "bytes": 11900,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:All-in-One_Skewers_Icon.png"
+    },
+    "media-7c7d8f7dc0df": {
+      "id": "media-7c7d8f7dc0df",
+      "filename": "7c7d8f7dc0df.webp",
+      "sha256": "7c7d8f7dc0dfba6beb6c086e01644062b2ac41450014a95d575f0e0df85c63fa",
+      "width": 256,
+      "height": 256,
+      "bytes": 13676,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Pineapple_Seafood_Pizza_Icon.png"
+    },
+    "media-5d7084af8590": {
+      "id": "media-5d7084af8590",
+      "filename": "5d7084af8590.webp",
+      "sha256": "5d7084af8590f5714945d594c6f2d30337f0d47da0532f5d07d5f3d17d36c327",
+      "width": 256,
+      "height": 256,
+      "bytes": 11038,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Seafood_Clay_Pot_Rice_Icon.png"
+    },
+    "media-66f22739c2e9": {
+      "id": "media-66f22739c2e9",
+      "filename": "66f22739c2e9.webp",
+      "sha256": "66f22739c2e9af4ef20e981e064c9cedbf3e1a96d13573bc4d3baeab4a8b04d6",
+      "width": 256,
+      "height": 256,
+      "bytes": 13832,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Grilled_Shrimp_%26_Shellfish_with_Colorful_Vegetables_Icon.png"
+    },
+    "media-b884eb9bbba0": {
+      "id": "media-b884eb9bbba0",
+      "filename": "b884eb9bbba0.webp",
+      "sha256": "b884eb9bbba032cfc10e941f936672c0786ec0ac4c7e8a9072fa42092a1a29ca",
+      "width": 256,
+      "height": 256,
+      "bytes": 14652,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Sizzling_Mixed_Fruit_Skewers_Icon.png"
+    },
+    "media-6bf7a4b7bb4e": {
+      "id": "media-6bf7a4b7bb4e",
+      "filename": "6bf7a4b7bb4e.webp",
+      "sha256": "6bf7a4b7bb4e500ebce47b04073c8bc706279b1fc07a153157ee7c683cccc168",
+      "width": 256,
+      "height": 256,
+      "bytes": 12310,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Berry_Medley_Cake_Icon.png"
+    },
+    "media-297f1ddd0e8b": {
+      "id": "media-297f1ddd0e8b",
+      "filename": "297f1ddd0e8b.webp",
+      "sha256": "297f1ddd0e8b50dd0b4577112373d0153ff3312535018b9b535acdf264e144c6",
+      "width": 256,
+      "height": 256,
+      "bytes": 13138,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tricolor_Fruit_%26_Veggie_Cake_Icon.png"
+    },
+    "media-7d1c064b29f3": {
+      "id": "media-7d1c064b29f3",
+      "filename": "7d1c064b29f3.webp",
+      "sha256": "7d1c064b29f31b1e271c42bb02c021c923b3cfd356eaedd247f67e4c1b8e013f",
+      "width": 256,
+      "height": 256,
+      "bytes": 14266,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Assorted_Skewers_Icon.png"
+    },
+    "media-fbd735a7c144": {
+      "id": "media-fbd735a7c144",
+      "filename": "fbd735a7c144.webp",
+      "sha256": "fbd735a7c14493d29d15dc05228b24cbd082733bf21113f6f7604170fe642741",
+      "width": 256,
+      "height": 256,
+      "bytes": 11640,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Wheat_Cake_Icon.png"
+    },
+    "media-3261e84c791e": {
+      "id": "media-3261e84c791e",
+      "filename": "3261e84c791e.webp",
+      "sha256": "3261e84c791eaa40a9aefe53a747d87b79a5e678e51e041329a111448443f0da",
+      "width": 256,
+      "height": 256,
+      "bytes": 11464,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Wheat_%26_Rice_Steamed_Cake_Icon.png"
+    },
+    "media-a4b3a0fd02f6": {
+      "id": "media-a4b3a0fd02f6",
+      "filename": "a4b3a0fd02f6.webp",
+      "sha256": "a4b3a0fd02f64a59d2e111a3e403e25cbc0dbfa281b35645a89bed8a5795a196",
+      "width": 256,
+      "height": 256,
+      "bytes": 11664,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Baked_Rice_Pudding_Icon.png"
+    },
+    "media-889541c9a938": {
+      "id": "media-889541c9a938",
+      "filename": "889541c9a938.webp",
+      "sha256": "889541c9a9385db4ba775da5e3997f64e630f5f19ad91f63b0412a3ee1918764",
+      "width": 256,
+      "height": 256,
+      "bytes": 12406,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tricolor_Veggie_Rice_Bake_Icon.png"
+    },
+    "media-028b6bdce0a2": {
+      "id": "media-028b6bdce0a2",
+      "filename": "028b6bdce0a2.webp",
+      "sha256": "028b6bdce0a2e1b5e4f2ab68ad3e79e00f3478bc8b9b68acecd871fa89832d90",
+      "width": 256,
+      "height": 256,
+      "bytes": 11520,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Roasted_Seasonal_Veggies_Icon.png"
+    },
+    "media-1adec7cc34ed": {
+      "id": "media-1adec7cc34ed",
+      "filename": "1adec7cc34ed.webp",
+      "sha256": "1adec7cc34ed6ff5e95fd340210357bf97d36411d3f618f5f107a41152920b5e",
+      "width": 256,
+      "height": 256,
+      "bytes": 12330,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Campfire-Grilled_Fish_Icon.png"
+    },
+    "media-3b7d99cbe614": {
+      "id": "media-3b7d99cbe614",
+      "filename": "3b7d99cbe614.webp",
+      "sha256": "3b7d99cbe614383e088ba69464077b3c0ecf9e7828366fb6b0eb0a4a98eabd5a",
+      "width": 256,
+      "height": 256,
+      "bytes": 10544,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Cloudlet_Cookies_Icon.png"
+    },
+    "media-891ca95b99f4": {
+      "id": "media-891ca95b99f4",
+      "filename": "891ca95b99f4.webp",
+      "sha256": "891ca95b99f4848ba351df4a8b304f0007e06821964a4ed4e6ccbc16228a0541",
+      "width": 256,
+      "height": 256,
+      "bytes": 13554,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Fruit_Fiesta_Donut_Icon.png"
+    },
+    "media-8e2b5a59a1db": {
+      "id": "media-8e2b5a59a1db",
+      "filename": "8e2b5a59a1db.webp",
+      "sha256": "8e2b5a59a1db2f48fc57f985e06255fdb171632843de4c90e4c456b63861d262",
+      "width": 256,
+      "height": 256,
+      "bytes": 10828,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Crimson_Tassel_Peach_Bun_Icon.png"
+    },
+    "media-cb0f8c0f7ac8": {
+      "id": "media-cb0f8c0f7ac8",
+      "filename": "cb0f8c0f7ac8.webp",
+      "sha256": "cb0f8c0f7ac8c6ffa96617864daf51bd3e4e4b5f4527758913803b14a9e19f99",
+      "width": 256,
+      "height": 256,
+      "bytes": 12936,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Dreamy_Strawberry_Shortcake_Icon.png"
+    },
+    "media-2026c565d26b": {
+      "id": "media-2026c565d26b",
+      "filename": "2026c565d26b.webp",
+      "sha256": "2026c565d26bf5ae35cdeb91f56d1feb6507223b064a6f795ae66228b72c096e",
+      "width": 256,
+      "height": 256,
+      "bytes": 13996,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Dreamy_Stargazy_Blueberry_Pie_Icon.png"
+    },
+    "media-b0e2ff452b53": {
+      "id": "media-b0e2ff452b53",
+      "filename": "b0e2ff452b53.webp",
+      "sha256": "b0e2ff452b53aa7f39c13da8f49d0d783838722bd2ecc45fde75e9af81a86398",
+      "width": 256,
+      "height": 256,
+      "bytes": 14228,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Veggie_Fish_Fillet_Noodles_Icon.png"
+    },
+    "media-79d142a13baf": {
+      "id": "media-79d142a13baf",
+      "filename": "79d142a13baf.webp",
+      "sha256": "79d142a13baf74d5a834b9692ea6c8b4d7d14d7f5fe9af058ec956a7519d5249",
+      "width": 256,
+      "height": 256,
+      "bytes": 12500,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Seafood_Combo_Noodle_Soup_Icon.png"
+    },
+    "media-7431b11ebe03": {
+      "id": "media-7431b11ebe03",
+      "filename": "7431b11ebe03.webp",
+      "sha256": "7431b11ebe03fd7d44acbc5ef0ca7ad9694c916b200ec916dad6ce96badc3672",
+      "width": 256,
+      "height": 256,
+      "bytes": 12766,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Tom_Yum_Soup_Icon.png"
+    },
+    "media-89f70d49469c": {
+      "id": "media-89f70d49469c",
+      "filename": "89f70d49469c.webp",
+      "sha256": "89f70d49469c0c1a15002dc7b18345290019e13a037a57c69cfebc6069163a16",
+      "width": 256,
+      "height": 256,
+      "bytes": 15054,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Chilled_Fruit_Noodles_Icon.png"
+    },
+    "media-32a53663c835": {
+      "id": "media-32a53663c835",
+      "filename": "32a53663c835.webp",
+      "sha256": "32a53663c83533c993528f381d9982e2734bcbe7cda4adb7fbd0d0f53d0d1437",
+      "width": 256,
+      "height": 256,
+      "bytes": 13566,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Four_Seasons_Soup_Icon.png"
+    },
+    "media-882004d8423b": {
+      "id": "media-882004d8423b",
+      "filename": "882004d8423b.webp",
+      "sha256": "882004d8423b85da7b8d40d252caacde61a1ba0d3675b216556f2074494a9fb2",
+      "width": 256,
+      "height": 256,
+      "bytes": 14084,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Spring_Noodle_Soup_Icon.png"
+    },
+    "media-a9ff1bb664ca": {
+      "id": "media-a9ff1bb664ca",
+      "filename": "a9ff1bb664ca.webp",
+      "sha256": "a9ff1bb664ca520d62b1ca5ed19a7319e81536bbe63472077709013bca5e452c",
+      "width": 256,
+      "height": 256,
+      "bytes": 12178,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Rice_Cake_Noodles_with_Veggies_%26_Mushrooms_Icon.png"
+    },
+    "media-c359f7a1bbd0": {
+      "id": "media-c359f7a1bbd0",
+      "filename": "c359f7a1bbd0.webp",
+      "sha256": "c359f7a1bbd0b641c6870a5e382a817b7410bf755755fc5a219dace45469eae6",
+      "width": 256,
+      "height": 256,
+      "bytes": 12548,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Veggie_Soba_Icon.png"
+    },
+    "media-b368ab30dc72": {
+      "id": "media-b368ab30dc72",
+      "filename": "b368ab30dc72.webp",
+      "sha256": "b368ab30dc726b669491b10ecf910a375682a814c1cce0b6d0d566a857456b9a",
+      "width": 256,
+      "height": 256,
+      "bytes": 13680,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Dreamy_Tomato_Noodle_Soup_Icon.png"
+    },
+    "media-a42c8692818c": {
+      "id": "media-a42c8692818c",
+      "filename": "a42c8692818c.webp",
+      "sha256": "a42c8692818c0d3034310e51cb3be8fe3a8077aaf2583154bc1ff4a857bdd8d8",
+      "width": 256,
+      "height": 256,
+      "bytes": 15700,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Stew_Icon.png"
+    },
+    "media-f376edeada63": {
+      "id": "media-f376edeada63",
+      "filename": "f376edeada63.webp",
+      "sha256": "f376edeada63c59779264645187ea98185139c21817e1ee3a9ed5fe18c34012f",
+      "width": 256,
+      "height": 256,
+      "bytes": 10782,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Mega_Skewer_Icon.png"
+    },
+    "media-1724e5238788": {
+      "id": "media-1724e5238788",
+      "filename": "1724e5238788.webp",
+      "sha256": "1724e523878877798cba2f6bda6fa70d62be8354d9d97d818203a5ad0e47e891",
+      "width": 256,
+      "height": 256,
+      "bytes": 17448,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Bountiful_Rice_Icon.png"
+    },
+    "media-b60321bb93f3": {
+      "id": "media-b60321bb93f3",
+      "filename": "b60321bb93f3.webp",
+      "sha256": "b60321bb93f33ef4e8c7fa9c52066e7658d4ea9828a928b0cde028fa0aee87a4",
+      "width": 256,
+      "height": 256,
+      "bytes": 17162,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Blazing_Stir-Fry_Icon.png"
+    },
+    "media-7c4c91bd28d7": {
+      "id": "media-7c4c91bd28d7",
+      "filename": "7c4c91bd28d7.webp",
+      "sha256": "7c4c91bd28d75764ecbeae43fda7beb035cc714c532b6740cdeab6634e82d705",
+      "width": 256,
+      "height": 256,
+      "bytes": 10954,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Dessert_Tower_Icon.png"
+    },
+    "media-252ccf5eb104": {
+      "id": "media-252ccf5eb104",
+      "filename": "252ccf5eb104.webp",
+      "sha256": "252ccf5eb1043488a19d19e1b04675a4ea4105793fedeebe28adeaf19ca09eea",
+      "width": 256,
+      "height": 256,
+      "bytes": 13190,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Claypot_Soup_Icon.png"
+    },
+    "media-1e92f3f2107a": {
+      "id": "media-1e92f3f2107a",
+      "filename": "1e92f3f2107a.webp",
+      "sha256": "1e92f3f2107a325ef75c7a09b273cb13e1b1926e03444788f81c31a9ef36ed03",
+      "width": 256,
+      "height": 256,
+      "bytes": 10826,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Golden_Fry_Bowl_Icon.png"
+    },
+    "media-424c120de600": {
+      "id": "media-424c120de600",
+      "filename": "424c120de600.webp",
+      "sha256": "424c120de6006fb7f3f0cff8016783e9c0fb696ca6576576b5ad7d9b9cc1eed4",
+      "width": 256,
+      "height": 256,
+      "bytes": 14376,
+      "sourceSite": "petitplanet.wiki (archive/cbt3-recipes)",
+      "sourceUrl": "https://petitplanet.wiki/File:Miracle_Feast_Barrel_Punch_Icon.png"
+    }
+  }
+}

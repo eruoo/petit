@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "tags": [
+    {
+      "id": "tag:fruit",
+      "name": "水果",
+      "aliases": ["水果类", "任意水果"],
+      "description": "任意水果类作物或采摘果实。",
+      "matchEntityTags": ["水果"],
+      "matchSubCategories": [],
+      "exampleItems": ["苹果", "草莓", "甜瓜", "百香果", "菠萝", "蓝莓", "火龙果", "芒果"]
+    },
+    {
+      "id": "tag:purple-fruit",
+      "name": "紫色水果",
+      "aliases": ["紫品水果", "奇异/丰硕水果"],
+      "description": "紫色及以上品质的水果类食材（如奇异或丰硕形态果实）。",
+      "matchEntityTags": ["水果"],
+      "matchSubCategories": [],
+      "exampleItems": ["奇异草莓", "丰硕甜瓜", "奇异百香果", "丰硕菠萝"]
+    },
+    {
+      "id": "tag:vegetable",
+      "name": "蔬菜",
+      "aliases": ["蔬菜类", "任意蔬菜"],
+      "description": "任意蔬菜类农作物。",
+      "matchEntityTags": ["蔬菜"],
+      "matchSubCategories": [],
+      "exampleItems": ["番茄", "胡萝卜", "茄子", "土豆", "卷心菜", "南瓜", "玉米"]
+    },
+    {
+      "id": "tag:grain",
+      "name": "谷物",
+      "aliases": ["谷物类"],
+      "description": "水稻、小麦等主食谷物类作物。",
+      "matchEntityTags": ["谷物"],
+      "matchSubCategories": [],
+      "exampleItems": ["小麦", "水稻"]
+    },
+    {
+      "id": "tag:mushroom",
+      "name": "蘑菇",
+      "aliases": ["蘑菇类", "菌菇"],
+      "description": "野外采集或种植获得的各类菌菇。",
+      "matchEntityTags": ["蘑菇", "菌菇"],
+      "matchSubCategories": [],
+      "exampleItems": ["香菇", "松茸", "牛肝菌"]
+    },
+    {
+      "id": "tag:flower",
+      "name": "鲜花",
+      "aliases": ["花", "花卉"],
+      "description": "星球种植或采摘的各类鲜花。",
+      "matchEntityTags": ["花"],
+      "matchSubCategories": ["flower"],
+      "exampleItems": ["百合花", "向日葵", "郁金香", "风信子"]
+    },
+    {
+      "id": "tag:fish",
+      "name": "鱼类",
+      "aliases": ["鱼", "任意鱼类"],
+      "description": "河鱼或海鱼等水生垂钓鱼类。",
+      "matchEntityTags": ["水生生物"],
+      "matchSubCategories": ["aquatic", "河鱼", "海鱼"],
+      "exampleItems": ["河鱼", "海鱼"]
+    },
+    {
+      "id": "tag:river-fish",
+      "name": "河鱼",
+      "aliases": ["淡水鱼"],
+      "description": "河流与湖泊中钓取的淡水鱼类。",
+      "matchEntityTags": ["鱼跃河川"],
+      "matchSubCategories": ["河鱼"],
+      "exampleItems": ["鲫鱼", "鲤鱼", "银鱼"]
+    },
+    {
+      "id": "tag:sea-fish",
+      "name": "海鱼",
+      "aliases": ["海洋鱼"],
+      "description": "近海与海洋中钓取的海鱼。",
+      "matchEntityTags": ["海阔任鱼跃"],
+      "matchSubCategories": ["海鱼"],
+      "exampleItems": ["沙丁鱼", "金枪鱼"]
+    },
+    {
+      "id": "tag:seafood",
+      "name": "海鲜",
+      "aliases": ["海鲜类", "赶海生物"],
+      "description": "海岸潮间带赶海获得的虾、蟹、贝、螺、海胆等海鲜。",
+      "matchEntityTags": ["海岸生物"],
+      "matchSubCategories": ["coastal"],
+      "exampleItems": ["白对虾", "龙虾", "海胆", "蛤蜊", "螃蟹"]
+    },
+    {
+      "id": "tag:shrimp",
+      "name": "虾",
+      "aliases": ["虾类"],
+      "description": "各类海虾或龙虾/鳌虾。",
+      "matchEntityTags": ["海岸生物"],
+      "matchSubCategories": ["虾", "龙虾", "鳌虾"],
+      "exampleItems": ["白对虾", "皮皮虾", "蓝龙虾"]
+    },
+    {
+      "id": "tag:crab",
+      "name": "蟹",
+      "aliases": ["蟹类", "螃蟹"],
+      "description": "各类海岸螃蟹与寄居蟹。",
+      "matchEntityTags": ["海岸生物"],
+      "matchSubCategories": ["蟹", "螃蟹", "寄居蟹"],
+      "exampleItems": ["梭子蟹", "青蟹"]
+    },
+    {
+      "id": "tag:lobster",
+      "name": "龙虾",
+      "aliases": ["龙虾/鳌虾", "鳌虾"],
+      "description": "龙虾或鳌虾类高阶海鲜。",
+      "matchEntityTags": ["海岸生物"],
+      "matchSubCategories": ["龙虾", "鳌虾"],
+      "exampleItems": ["锦绣龙虾", "澳洲龙虾"]
+    },
+    {
+      "id": "tag:shellfish",
+      "name": "贝类",
+      "aliases": ["贝", "螺", "贝壳"],
+      "description": "贝类、海螺与软体海产。",
+      "matchEntityTags": ["海岸生物"],
+      "matchSubCategories": ["贝", "螺", "贝壳", "软体动物"],
+      "exampleItems": ["扇贝", "鲍鱼", "文蛤"]
+    },
+    {
+      "id": "tag:meat",
+      "name": "荤菜",
+      "aliases": ["肉类", "肉"],
+      "description": "肉类、鱼类或海鲜等荤食原料。",
+      "matchEntityTags": ["肉类", "水生生物", "海岸生物"],
+      "matchSubCategories": ["aquatic", "coastal"],
+      "exampleItems": ["鸡肉", "猪肉", "鱼类", "海鲜"]
+    },
+    {
+      "id": "tag:vegetarian",
+      "name": "素菜",
+      "aliases": ["素食"],
+      "description": "蔬果、谷物、菌菇等植物性原料。",
+      "matchEntityTags": ["作物", "蔬菜", "水果", "蘑菇"],
+      "matchSubCategories": ["crop"],
+      "exampleItems": ["番茄", "小麦", "香菇"]
+    },
+    {
+      "id": "tag:dairy",
+      "name": "奶",
+      "aliases": ["奶类", "牛奶"],
+      "description": "牛奶或乳制品原料。",
+      "matchEntityTags": ["奶"],
+      "matchSubCategories": [],
+      "exampleItems": ["牛奶"]
+    },
+    {
+      "id": "tag:egg",
+      "name": "蛋",
+      "aliases": ["蛋类", "鸡蛋"],
+      "description": "禽蛋类烹饪原料。",
+      "matchEntityTags": ["蛋"],
+      "matchSubCategories": [],
+      "exampleItems": ["鸡蛋"]
+    }
+  ]
+}

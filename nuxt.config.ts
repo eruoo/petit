@@ -1,4 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
+import { generatedDetailPaths } from "./shared/catalog/generated-routes";
+import { staticHubPaths } from "./shared/routes";
 import { siteMetadata } from "./shared/site";
 
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim() ?? siteMetadata.origin;
@@ -18,12 +20,14 @@ if (siteUrl) {
   }
 }
 
+const mediaBaseUrl = process.env.NUXT_PUBLIC_MEDIA_BASE_URL?.trim() ?? "";
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-09-25",
   modules: ["reka-ui/nuxt"],
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
-    public: { siteUrl },
+    public: { siteUrl, mediaBaseUrl },
   },
   app: {
     head: {
@@ -55,7 +59,12 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       failOnError: true,
-      routes: ["/robots.txt", ...(siteUrl ? ["/sitemap.xml"] : [])],
+      routes: [
+        ...staticHubPaths,
+        ...generatedDetailPaths,
+        "/robots.txt",
+        ...(siteUrl ? ["/sitemap.xml"] : []),
+      ],
     },
   },
 });

@@ -2,8 +2,9 @@ export const siteMetadata = {
   name: "Petit",
   origin: "https://petit.eruoo.dev",
   repositoryUrl: "https://github.com/eruoo/petit",
-  title: "Petit · 星布谷地资料手册",
-  description: "Petit 是一个非官方的《星布谷地》资料站，方便玩家查阅游戏信息。目前提供菜谱速查。",
+  title: "Petit · 星布谷地公测资料手册",
+  description:
+    "Petit 是非官方的《星布谷地》公测全量资料查询站，提供料理菜谱、生物、种植、友邻、探索、家具与服饰检索及本地收集进度追踪。",
   image: {
     path: "/og-image.png",
     width: 1200,
@@ -13,6 +14,7 @@ export const siteMetadata = {
 } as const;
 
 export const aboutPageMetadata = {
-  title: "关于 Petit · 星布谷地资料手册",
-  description: "了解 Petit 非官方星布谷地资料站，以及菜谱资料、菜品图片的来源与致谢。",
+  title: "关于 Petit · 星布谷地公测资料手册",
+  description:
+    "了解 Petit 非官方星布谷地公测资料站的数据来源、版本核验标识、本地收集存储与版权说明。",
 } as const;

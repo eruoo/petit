@@ -1,9 +1,12 @@
+import { generatedDetailPaths } from "#shared/catalog/generated-routes";
+import { staticHubPaths } from "#shared/routes";
+
 export default defineEventHandler((event) => {
   const siteUrl = useRuntimeConfig(event).public.siteUrl.trim();
   if (!siteUrl) {
     throw createError({ statusCode: 404, statusMessage: "Site URL is not configured" });
   }
-  const paths = ["/", "/about"];
+  const paths = [...staticHubPaths, ...generatedDetailPaths];
   const entries = paths.map((path) => {
     const url = new URL(path, siteUrl).href
       .replaceAll("&", "&amp;")
