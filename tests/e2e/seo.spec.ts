@@ -126,8 +126,16 @@ test("分享图、robots 与 sitemap 收录规范入口与静态详情页", asyn
   );
   expect(urls).toContain(`${siteOrigin}/`);
   expect(urls).toContain(`${siteOrigin}/recipes`);
+  expect(urls).toContain(`${siteOrigin}/creatures`);
+  expect(urls).toContain(`${siteOrigin}/flora`);
+  expect(urls).toContain(`${siteOrigin}/neighbors`);
+  expect(urls).toContain(`${siteOrigin}/explore`);
+  expect(urls).toContain(`${siteOrigin}/checklist`);
   expect(urls).toContain(`${siteOrigin}/about`);
   expect(urls).toContain(`${siteOrigin}/recipes/he-xu-hua-guo-cha`);
+  expect(urls).toContain(`${siteOrigin}/creatures/yin-yu`);
+  expect(urls).toContain(`${siteOrigin}/flora/xiao-mai`);
+  expect(urls).toContain(`${siteOrigin}/neighbors/yun-guo`);
 });
 
 test("未知路径返回 404", async ({ request }) => {

@@ -356,7 +356,7 @@ onUnmounted(() => {
 
     <EntityDetailDrawer
       v-model:open="drawerOpen"
-      :recipe="activeRecipe"
+      :entity="activeRecipe"
       @closed="handleDrawerClosed"
     />
   </main>

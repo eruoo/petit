@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { ssrIngredientTags } from "~/generated/catalog-manifest";
+import { entityLinkById, entityLinkByName, ssrIngredientTags } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import EntityIcon from "./EntityIcon.vue";
+import EntityRelationsSection from "./EntityRelationsSection.vue";
 import QualityBadge from "./QualityBadge.vue";
 import VersionBadge from "./VersionBadge.vue";
 import { recipeCategoryLabels } from "#shared/catalog/search";
@@ -103,7 +104,16 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
       </div>
       <div v-if="props.recipe.neighborSource" class="fact-item">
         <dt>秘方友邻</dt>
-        <dd>{{ props.recipe.neighborSource }}</dd>
+        <dd>
+          <NuxtLink
+            v-if="entityLinkByName[props.recipe.neighborSource]"
+            :to="entityLinkByName[props.recipe.neighborSource]?.path ?? '/neighbors'"
+            class="inline-entity-link"
+          >
+            {{ props.recipe.neighborSource }}
+          </NuxtLink>
+          <template v-else>{{ props.recipe.neighborSource }}</template>
+        </dd>
       </div>
       <div v-if="props.recipe.dishTypes.length > 0" class="fact-item">
         <dt>对应词条</dt>
@@ -122,7 +132,14 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
         >
           <div class="slot-head">
             <span class="slot-index">槽位 {{ slot.slot }}</span>
-            <strong class="slot-label">{{ slot.label }}</strong>
+            <NuxtLink
+              v-if="slot.kind === 'entity' && slot.ref && entityLinkById[slot.ref]"
+              :to="entityLinkById[slot.ref]?.path ?? '/flora'"
+              class="slot-label inline-entity-link"
+            >
+              {{ slot.label }}
+            </NuxtLink>
+            <strong v-else class="slot-label">{{ slot.label }}</strong>
             <span v-if="slot.quantity > 1" class="slot-qty">×{{ slot.quantity }}</span>
             <span v-if="slot.minQuality" class="slot-quality">
               {{ qualityText[slot.minQuality] }}
@@ -167,6 +184,8 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
         <span v-for="tag in props.recipe.tags" :key="tag" class="tag-pill">{{ tag }}</span>
       </div>
     </section>
+
+    <EntityRelationsSection :entity-id="props.recipe.id" />
 
     <section class="detail-section source-section" aria-label="资料来源">
       <h3 class="section-title">数据来源与核验</h3>
@@ -337,6 +356,12 @@ function getSlotTag(ref: string | undefined): IngredientTag | undefined {
 .slot-label {
   font-size: 0.95rem;
   color: var(--petit-color-foreground);
+}
+.inline-entity-link {
+  color: var(--petit-color-link);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .slot-qty {
   font-size: 0.85rem;

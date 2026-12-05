@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pinyin } from "pinyin-pro";
 import sharp from "sharp";
@@ -10,26 +10,29 @@ import {
   ingredientTaxonomyFileSchema,
   mediaManifestSchema,
   type Cookware,
+  type CreatureEntity,
   type EntityQuality,
+  type ExploreEntity,
+  type FloraEntity,
   type IdRegistryFile,
   type IngredientSlot,
   type IngredientTag,
   type MediaAsset,
   type MediaManifest,
+  type NeighborEntity,
   type RecipeBuff,
   type RecipeCategory,
   type RecipeEntity,
   type SourceRef,
 } from "../shared/catalog/schema.ts";
+import type { CatalogDomain } from "../shared/routes.ts";
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, ".cache", "ingest", "xbgdwiki");
+const MIRROR_ASSETS_DIR = path.join(ROOT, ".cache", "ingest", "xbgd-wiki-mirror", "docs", "assets");
 const MEDIA_DIR = path.join(ROOT, "public", "media");
 const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "ingredient-tags.json");
 const MEDIA_MANIFEST_PATH = path.join(ROOT, "data", "media-manifest.json");
-const RECIPE_IDS_PATH = path.join(ROOT, "data", "ids", "recipes.json");
-const RECIPE_CANONICAL_PATH = path.join(ROOT, "data", "canonical", "recipes.json");
-
 const XBG_BASE = "https://xbgdwiki.com";
 
 function parseArgs() {
@@ -47,7 +50,7 @@ function curlText(url: string): string {
   let lastError: unknown;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      return execFileSync("curl", ["-sSL", "-m", "8", url], {
+      return execFileSync("curl", ["-sSL", "-m", "10", url], {
         encoding: "utf8",
         maxBuffer: 25 * 1024 * 1024,
       });
@@ -119,9 +122,10 @@ function stripColorTemplate(raw: string): { text: string; color: string | null }
   return { color: null, text: trimmed };
 }
 
-function mapColorToQuality(color: string | null): EntityQuality | null {
+function mapColorToQuality(color: string | null, defaultWhite = false): EntityQuality | null {
   switch (color) {
     case "白":
+      return defaultWhite ? "white" : "blue";
     case "灰":
       return "blue";
     case "绿":
@@ -160,350 +164,97 @@ function parseItemTemplates(content: string): ParsedItemCard[] {
   let match: RegExpExecArray | null;
   while ((match = regex.exec(content)) !== null) {
     const parts = match[1]!.split("|");
-    const name = parts[1]?.trim() ?? "";
-    if (!name) continue;
+    const positional: string[] = [];
     const fields: Record<string, string> = {};
-    for (let i = 2; i < parts.length; i++) {
-      const part = parts[i]!;
+    for (const part of parts) {
       const eq = part.indexOf("=");
-      if (eq > 0) {
+      if (eq > 0 && !part.slice(0, eq).includes("{")) {
         fields[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
+      } else {
+        const trimmed = part.trim();
+        if (trimmed) positional.push(trimmed);
       }
     }
+    const name = positional[positional.length - 1] ?? "";
+    if (!name) continue;
     items.push({ name, fields });
   }
   return items;
 }
 
-interface CookingRow {
-  name: string;
-  quality: EntityQuality | null;
-  category: RecipeCategory;
-  difficulty: string | null;
-  neighborSource: string | null;
-  ingredientsRaw: string[];
-  energy: number | null;
-  buffRaw: string | null;
-  cookware: Cookware | null;
-  miracleType: string | null;
-}
+function buildMirrorFileIndex(dir: string): Map<string, string> {
+  const index = new Map<string, string>();
+  if (!existsSync(dir)) return index;
 
-function parseCookware(raw: string): Cookware | null {
-  const { text } = stripColorTemplate(raw);
-  if (text === "煮锅" || text === "烤箱" || text === "榨汁机") {
-    return text;
+  function walk(current: string) {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith(".png") || entry.name.endsWith(".jpg")) {
+        const stem = entry.name.replace(/\.(png|jpg)$/u, "");
+        index.set(stem, full);
+        const strippedPrefix = stem.replace(/^(头像_|图标_|\d+_)/u, "");
+        if (strippedPrefix && !index.has(strippedPrefix)) {
+          index.set(strippedPrefix, full);
+        }
+      }
+    }
   }
-  return null;
+
+  walk(dir);
+  return index;
 }
 
-function parseDifficultyCategory(raw: string): {
-  category: RecipeCategory;
-  difficulty: string | null;
+function loadOrCreateRegistry(domain: CatalogDomain): {
+  filePath: string;
+  registry: IdRegistryFile;
+  allocate: (
+    sourceKey: string,
+    prefix?: string,
+  ) => { id: string; slug: string; legacyIds: string[]; aliases: string[] };
 } {
-  const { text } = stripColorTemplate(raw);
-  if (!text) return { category: "other", difficulty: null };
-  if (text.includes("简单")) return { category: "simple", difficulty: text };
-  if (text.includes("招牌")) return { category: "signature", difficulty: text };
-  if (text.includes("宴客")) return { category: "guest", difficulty: text };
-  if (text.includes("秘制") || text.includes("友邻"))
-    return { category: "neighbor", difficulty: text };
-  if (text.includes("自由") || text.includes("什锦")) return { category: "free", difficulty: text };
-  if (text.includes("奇迹")) return { category: "miracle", difficulty: text };
-  return { category: "other", difficulty: text };
-}
+  const filePath = path.join(ROOT, "data", "ids", `${domain}.json`);
+  const registry: IdRegistryFile = existsSync(filePath)
+    ? idRegistryFileSchema.parse(JSON.parse(readFileSync(filePath, "utf8")))
+    : { schemaVersion: 1, domain, entries: [] };
 
-function parseBuff(raw: string | null): RecipeBuff | null {
-  if (!raw) return null;
-  const cleaned = raw.trim();
-  if (!cleaned || cleaned === "/" || cleaned === "-") return null;
+  const byKey = new Map(registry.entries.map((e) => [e.sourceKey, e]));
+  const usedSlugs = new Set(registry.entries.map((e) => e.slug));
+  const idPrefix =
+    domain === "recipes"
+      ? "recipe"
+      : domain === "creatures"
+        ? "creature"
+        : domain === "neighbors"
+          ? "neighbor"
+          : domain;
 
-  const tierMap: Record<string, 1 | 2 | 3> = {
-    一阶: 1,
-    二阶: 2,
-    三阶: 3,
-    "1阶": 1,
-    "2阶": 2,
-    "3阶": 3,
-  };
-  const tierMatch = cleaned.match(/(一阶|二阶|三阶|1阶|2阶|3阶)/u);
-  const tier = tierMatch ? (tierMap[tierMatch[1]!] ?? null) : null;
-  const secMatch = cleaned.match(/(\d+)\s*秒/u);
-  const usesMatch = cleaned.match(/(\d+)\s*次/u);
-
-  let name = cleaned
-    .replace(/[*×xX]\s*\d+\s*[秒次]/gu, "")
-    .replace(/(一阶|二阶|三阶|1阶|2阶|3阶)/gu, "")
-    .trim();
-  if (!name) name = cleaned;
-
-  return {
-    name,
-    tier,
-    durationSeconds: secMatch ? Number(secMatch[1]) : null,
-    uses: usesMatch ? Number(usesMatch[1]) : null,
-    raw: cleaned,
-  };
-}
-
-function parseCookingPage(content: string): Map<string, CookingRow> {
-  const rows = new Map<string, CookingRow>();
-  const sections = content.split(/^==\s*([^=]+?)\s*==$/gmu);
-
-  for (let i = 1; i < sections.length; i += 2) {
-    const heading = sections[i]!.trim();
-    const body = sections[i + 1] ?? "";
-    const tableBlocks = body.match(/\{\|[\s\S]*?\|\}/gu) ?? [];
-
-    for (const block of tableBlocks) {
-      const tableRows = block.split(/\n\|-/u).slice(1);
-      for (const rowText of tableRows) {
-        const dataLines = rowText
-          .split("\n")
-          .map((line) => line.trim())
-          .filter((line) => line.startsWith("|") && !line.startsWith("|}"))
-          .map((line) => line.slice(1).trim());
-        if (dataLines.length === 0) continue;
-
-        const cells = dataLines
-          .join(" || ")
-          .split("||")
-          .map((cell) => cell.trim());
-
-        if (heading.includes("奇迹盛宴") && cells.length >= 2) {
-          const { text: name, color } = stripColorTemplate(cells[0]!);
-          const miracleType = cells[1]?.trim() || null;
-          if (!name) continue;
-          rows.set(name, {
-            name,
-            quality: mapColorToQuality(color) ?? "gold",
-            category: "miracle",
-            difficulty: "奇迹盛宴",
-            neighborSource: null,
-            ingredientsRaw: [],
-            energy: 180,
-            buffRaw: null,
-            cookware: null,
-            miracleType,
-          });
-        } else if (heading.includes("友邻秘方") && cells.length >= 10) {
-          const neighborSource = cells[1]?.trim() || null;
-          const { text: name, color } = stripColorTemplate(cells[2]!);
-          if (!name) continue;
-          const ingredientsRaw = [cells[3], cells[4], cells[5], cells[6]]
-            .map((c) => (c ?? "").trim())
-            .filter(Boolean);
-          const energyNum = /^\d+$/u.test(cells[7] ?? "") ? Number(cells[7]) : null;
-          rows.set(name, {
-            name,
-            quality: mapColorToQuality(color) ?? "purple",
-            category: "neighbor",
-            difficulty: "友邻秘方",
-            neighborSource,
-            ingredientsRaw,
-            energy: energyNum,
-            buffRaw: cells[8]?.trim() || null,
-            cookware: parseCookware(cells[9] ?? ""),
-            miracleType: null,
-          });
-        } else if (heading.includes("所有菜谱") && cells.length >= 10) {
-          const { text: name, color } = stripColorTemplate(cells[1]!);
-          if (!name) continue;
-          const ingredientsRaw = [cells[2], cells[3], cells[4], cells[5]]
-            .map((c) => (c ?? "").trim())
-            .filter(Boolean);
-          const energyNum = /^\d+$/u.test(cells[6] ?? "") ? Number(cells[6]) : null;
-          const { category, difficulty } = parseDifficultyCategory(cells[9] ?? "");
-          rows.set(name, {
-            name,
-            quality: mapColorToQuality(color),
-            category,
-            difficulty,
-            neighborSource: null,
-            ingredientsRaw,
-            energy: energyNum,
-            buffRaw: cells[7]?.trim() || null,
-            cookware: parseCookware(cells[8] ?? ""),
-            miracleType: null,
-          });
-        }
+  function allocate(sourceKey: string, customSlugSeed?: string) {
+    let entry = byKey.get(sourceKey);
+    if (!entry) {
+      const baseSlug = toAsciiSlug(customSlugSeed ?? sourceKey);
+      let slug = baseSlug;
+      let counter = 2;
+      while (usedSlugs.has(slug)) {
+        slug = `${baseSlug}-${counter}`;
+        counter++;
       }
-    }
-  }
-
-  return rows;
-}
-
-function buildTagLookup(tags: readonly IngredientTag[]): Map<string, IngredientTag> {
-  const lookup = new Map<string, IngredientTag>();
-  for (const tag of tags) {
-    lookup.set(tag.name, tag);
-    for (const alias of tag.aliases) {
-      lookup.set(alias, tag);
-    }
-  }
-  return lookup;
-}
-
-function parseIngredientSlot(
-  raw: string,
-  slotNumber: number,
-  tagLookup: ReadonlyMap<string, IngredientTag>,
-): IngredientSlot {
-  const { text, color } = stripColorTemplate(raw);
-  let minQuality: "blue" | "purple" | "gold" | null = null;
-  if (color === "蓝") minQuality = "blue";
-  else if (color === "紫") minQuality = "purple";
-  else if (color === "黄" || color === "金") minQuality = "gold";
-
-  let label = text.trim();
-  if (!label || label === "?" || label === "？") {
-    return {
-      slot: slotNumber,
-      kind: "unknown",
-      label: "待确认",
-      minQuality,
-      quantity: 1,
-    };
-  }
-
-  if (label.startsWith("紫色")) minQuality = "purple";
-  else if (label.startsWith("金色")) minQuality = "gold";
-
-  if (label.includes("/")) {
-    const parts = label
-      .split("/")
-      .map((part) => part.trim())
-      .filter(Boolean);
-    if (parts.length >= 2) {
-      return {
-        slot: slotNumber,
-        kind: "any-of",
-        label,
-        options: parts.map((part) => {
-          const matchedTag = tagLookup.get(part);
-          if (matchedTag) {
-            return { kind: "tag" as const, label: part, ref: matchedTag.id };
-          }
-          return { kind: "entity" as const, label: part };
-        }),
-        minQuality,
-        quantity: 1,
+      usedSlugs.add(slug);
+      entry = {
+        id: `${idPrefix}:${slug}`,
+        slug,
+        sourceKey,
+        legacyIds: [],
+        aliases: [],
       };
+      registry.entries.push(entry);
+      byKey.set(sourceKey, entry);
     }
+    return entry;
   }
 
-  const matchedTag = tagLookup.get(label);
-  if (matchedTag) {
-    return {
-      slot: slotNumber,
-      kind: "tag",
-      label,
-      ref: matchedTag.id,
-      minQuality,
-      quantity: 1,
-    };
-  }
-
-  return {
-    slot: slotNumber,
-    kind: "entity",
-    label,
-    minQuality,
-    quantity: 1,
-  };
-}
-
-function loadLegacyArchiveDishImages(): Map<string, { gitRefPath: string; sourceUrl?: string }> {
-  const result = new Map<string, { gitRefPath: string; sourceUrl?: string }>();
-  try {
-    const idToName = new Map<string, string>();
-    for (const dataPath of [
-      "data/recipes/xiaoming-10-14.json",
-      "data/recipes/tomorrow-09-29.json",
-      "data/recipes/recipes.json",
-    ]) {
-      const raw = execFileSync("git", ["show", `archive/cbt3-recipes:${dataPath}`], {
-        encoding: "utf8",
-        maxBuffer: 10 * 1024 * 1024,
-      });
-      const parsed = JSON.parse(raw) as
-        | Array<{ id: string; previousRecipeId?: string; name: { raw?: string; value?: string } }>
-        | {
-            recipes?: Array<{
-              id: string;
-              previousRecipeId?: string;
-              name: { raw?: string; value?: string };
-            }>;
-          };
-      const list = Array.isArray(parsed) ? parsed : (parsed.recipes ?? []);
-      for (const r of list) {
-        const n = r.name?.value ?? r.name?.raw;
-        if (!n) continue;
-        if (!idToName.has(r.id)) idToName.set(r.id, n);
-        if (r.previousRecipeId && !idToName.has(r.previousRecipeId)) {
-          idToName.set(r.previousRecipeId, n);
-        }
-      }
-    }
-
-    const manifestPaths = [
-      "docs/references/recipes/wiki-dish-icons-2026-09-26.json",
-      "docs/references/recipes/wiki-dish-icons-2026-10-01.json",
-      "docs/references/recipes/wiki-dish-icons-2026-10-04.json",
-      "docs/references/recipes/wiki-dish-icons-2026-11-01.json",
-      "docs/references/recipes/wiki-dish-icons-2026-11-02.json",
-      "docs/references/recipes/wiki-dish-icons-2026-11-10.json",
-    ];
-
-    const filesById = new Map<string, { localPath: string; sourceUrl?: string }>();
-    for (const mp of manifestPaths) {
-      const raw = execFileSync("git", ["show", `archive/cbt3-recipes:${mp}`], {
-        encoding: "utf8",
-        maxBuffer: 10 * 1024 * 1024,
-      });
-      const parsed = JSON.parse(raw) as {
-        files?: Array<{
-          id: string;
-          localPath: string;
-          filePageUrl?: string;
-          originalUrl?: string;
-        }>;
-        recipes?: Array<{
-          recipeId: string;
-          recipeNameRaw?: string;
-          candidateFileId?: string | null;
-        }>;
-      };
-      for (const f of parsed.files ?? []) {
-        filesById.set(f.id, { localPath: f.localPath, sourceUrl: f.filePageUrl ?? f.originalUrl });
-      }
-      for (const c of parsed.recipes ?? []) {
-        if (!c.candidateFileId) continue;
-        const f = filesById.get(c.candidateFileId);
-        if (!f) continue;
-        const name = idToName.get(c.recipeId) ?? c.recipeNameRaw;
-        if (name) {
-          result.set(name, { gitRefPath: f.localPath, sourceUrl: f.sourceUrl });
-        }
-        if (c.recipeNameRaw && c.recipeNameRaw !== name) {
-          result.set(c.recipeNameRaw, { gitRefPath: f.localPath, sourceUrl: f.sourceUrl });
-        }
-      }
-    }
-  } catch (error) {
-    console.warn("[ingest-xbgdwiki] 读取归档菜品图失败:", String(error));
-  }
-  return result;
-}
-
-function parseXbgHtmlMediaMap(html: string): Map<string, string> {
-  const map = new Map<string, string>();
-  const regex = /data-name="([^"]+)"[^>]*>[\s\S]*?<img[^>]+src="(\/media\/[^"]+)"/gu;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(html)) !== null) {
-    map.set(match[1]!.trim(), `${XBG_BASE}${match[2]!.trim()}`);
-  }
-  return map;
+  return { filePath, registry, allocate };
 }
 
 async function encodeDeterministicWebp(
@@ -541,27 +292,333 @@ async function encodeDeterministicWebp(
   };
 }
 
-async function main() {
-  const args = parseArgs();
-  const cacheDir = args.get("cache-dir") ?? CACHE_DIR;
-  const useCacheOnly = args.get("from-cache") === "true";
-  const offlineMedia = args.get("offline-media") === "true";
-  const skipMediaDownload = args.get("skip-media") === "true";
-  const nowIso = new Date().toISOString();
+function makeSourceRef(pageRes: XbgPageResponse, nowIso: string, note?: string): SourceRef {
+  return {
+    site: "xbgdwiki.com",
+    page: pageRes.page.title,
+    url: `${XBG_BASE}/p/${encodeURIComponent(pageRes.page.title)}`,
+    revision: pageRes.page.revision != null ? String(pageRes.page.revision) : null,
+    updatedAt: pageRes.page.updatedAt ?? null,
+    retrievedAt: nowIso,
+    ...(note ? { note } : {}),
+  };
+}
 
-  const taxonomy = ingredientTaxonomyFileSchema.parse(
-    JSON.parse(readFileSync(TAXONOMY_PATH, "utf8")),
-  );
-  const tagLookup = buildTagLookup(taxonomy.tags);
+function splitList(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/[,，、/]/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
 
+// ---------- RECIPES ----------
+
+interface CookingRow {
+  name: string;
+  quality: EntityQuality | null;
+  category: RecipeCategory;
+  difficulty: string | null;
+  neighborSource: string | null;
+  ingredientsRaw: string[];
+  energy: number | null;
+  buffRaw: string | null;
+  cookware: Cookware | null;
+  miracleType: string | null;
+}
+
+function parseCookware(raw: string): Cookware | null {
+  const { text } = stripColorTemplate(raw);
+  if (text === "煮锅" || text === "烤箱" || text === "榨汁机") return text;
+  return null;
+}
+
+function parseDifficultyCategory(raw: string): {
+  category: RecipeCategory;
+  difficulty: string | null;
+} {
+  const { text } = stripColorTemplate(raw);
+  if (!text) return { category: "other", difficulty: null };
+  if (text.includes("简单")) return { category: "simple", difficulty: text };
+  if (text.includes("招牌")) return { category: "signature", difficulty: text };
+  if (text.includes("宴客")) return { category: "guest", difficulty: text };
+  if (text.includes("秘制") || text.includes("友邻"))
+    return { category: "neighbor", difficulty: text };
+  if (text.includes("自由") || text.includes("什锦")) return { category: "free", difficulty: text };
+  if (text.includes("奇迹")) return { category: "miracle", difficulty: text };
+  return { category: "other", difficulty: text };
+}
+
+function parseBuff(raw: string | null): RecipeBuff | null {
+  if (!raw) return null;
+  const cleaned = raw.trim();
+  if (!cleaned || cleaned === "/" || cleaned === "-") return null;
+  const tierMap: Record<string, 1 | 2 | 3> = {
+    一阶: 1,
+    二阶: 2,
+    三阶: 3,
+    "1阶": 1,
+    "2阶": 2,
+    "3阶": 3,
+  };
+  const tierMatch = cleaned.match(/(一阶|二阶|三阶|1阶|2阶|3阶)/u);
+  const tier = tierMatch ? (tierMap[tierMatch[1]!] ?? null) : null;
+  const secMatch = cleaned.match(/(\d+)\s*秒/u);
+  const usesMatch = cleaned.match(/(\d+)\s*次/u);
+  const name =
+    cleaned
+      .replace(/[*×xX]\s*\d+\s*[秒次]/gu, "")
+      .replace(/(一阶|二阶|三阶|1阶|2阶|3阶)/gu, "")
+      .trim() || cleaned;
+  return {
+    name,
+    tier,
+    durationSeconds: secMatch ? Number(secMatch[1]) : null,
+    uses: usesMatch ? Number(usesMatch[1]) : null,
+    raw: cleaned,
+  };
+}
+
+function parseCookingPage(content: string): Map<string, CookingRow> {
+  const rows = new Map<string, CookingRow>();
+  const sections = content.split(/^==\s*([^=]+?)\s*==$/gmu);
+  for (let i = 1; i < sections.length; i += 2) {
+    const heading = sections[i]!.trim();
+    const body = sections[i + 1] ?? "";
+    const tableBlocks = body.match(/\{\|[\s\S]*?\|\}/gu) ?? [];
+    for (const block of tableBlocks) {
+      const tableRows = block.split(/\n\|-/u).slice(1);
+      for (const rowText of tableRows) {
+        const dataLines = rowText
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.startsWith("|") && !line.startsWith("|}"))
+          .map((line) => line.slice(1).trim());
+        if (dataLines.length === 0) continue;
+        const cells = dataLines
+          .join(" || ")
+          .split("||")
+          .map((cell) => cell.trim());
+
+        if (heading.includes("奇迹盛宴") && cells.length >= 2) {
+          const { text: name, color } = stripColorTemplate(cells[0]!);
+          if (!name) continue;
+          rows.set(name, {
+            name,
+            quality: mapColorToQuality(color) ?? "gold",
+            category: "miracle",
+            difficulty: "奇迹盛宴",
+            neighborSource: null,
+            ingredientsRaw: [],
+            energy: 180,
+            buffRaw: null,
+            cookware: null,
+            miracleType: cells[1]?.trim() || null,
+          });
+        } else if (heading.includes("友邻秘方") && cells.length >= 10) {
+          const neighborSource = cells[1]?.trim() || null;
+          const { text: name, color } = stripColorTemplate(cells[2]!);
+          if (!name) continue;
+          rows.set(name, {
+            name,
+            quality: mapColorToQuality(color) ?? "purple",
+            category: "neighbor",
+            difficulty: "友邻秘方",
+            neighborSource,
+            ingredientsRaw: [cells[3], cells[4], cells[5], cells[6]]
+              .map((c) => (c ?? "").trim())
+              .filter(Boolean),
+            energy: /^\d+$/u.test(cells[7] ?? "") ? Number(cells[7]) : null,
+            buffRaw: cells[8]?.trim() || null,
+            cookware: parseCookware(cells[9] ?? ""),
+            miracleType: null,
+          });
+        } else if (heading.includes("所有菜谱") && cells.length >= 10) {
+          const { text: name, color } = stripColorTemplate(cells[1]!);
+          if (!name) continue;
+          const { category, difficulty } = parseDifficultyCategory(cells[9] ?? "");
+          rows.set(name, {
+            name,
+            quality: mapColorToQuality(color),
+            category,
+            difficulty,
+            neighborSource: null,
+            ingredientsRaw: [cells[2], cells[3], cells[4], cells[5]]
+              .map((c) => (c ?? "").trim())
+              .filter(Boolean),
+            energy: /^\d+$/u.test(cells[6] ?? "") ? Number(cells[6]) : null,
+            buffRaw: cells[7]?.trim() || null,
+            cookware: parseCookware(cells[8] ?? ""),
+            miracleType: null,
+          });
+        }
+      }
+    }
+  }
+  return rows;
+}
+
+function buildTagLookup(tags: readonly IngredientTag[]): Map<string, IngredientTag> {
+  const lookup = new Map<string, IngredientTag>();
+  for (const tag of tags) {
+    lookup.set(tag.name, tag);
+    for (const alias of tag.aliases) lookup.set(alias, tag);
+  }
+  return lookup;
+}
+
+function parseIngredientSlot(
+  raw: string,
+  slotNumber: number,
+  tagLookup: ReadonlyMap<string, IngredientTag>,
+): IngredientSlot {
+  const { text, color } = stripColorTemplate(raw);
+  let minQuality: "blue" | "purple" | "gold" | null = null;
+  if (color === "蓝") minQuality = "blue";
+  else if (color === "紫") minQuality = "purple";
+  else if (color === "黄" || color === "金") minQuality = "gold";
+
+  const label = text.trim();
+  if (!label || label === "?" || label === "？") {
+    return { slot: slotNumber, kind: "unknown", label: "待确认", minQuality, quantity: 1 };
+  }
+  if (label.startsWith("紫色")) minQuality = "purple";
+  else if (label.startsWith("金色")) minQuality = "gold";
+
+  if (label.includes("/")) {
+    const parts = label
+      .split("/")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length >= 2) {
+      return {
+        slot: slotNumber,
+        kind: "any-of",
+        label,
+        options: parts.map((part) => {
+          const matchedTag = tagLookup.get(part);
+          return matchedTag
+            ? { kind: "tag" as const, label: part, ref: matchedTag.id }
+            : { kind: "entity" as const, label: part };
+        }),
+        minQuality,
+        quantity: 1,
+      };
+    }
+  }
+
+  const matchedTag = tagLookup.get(label);
+  if (matchedTag) {
+    return { slot: slotNumber, kind: "tag", label, ref: matchedTag.id, minQuality, quantity: 1 };
+  }
+  return { slot: slotNumber, kind: "entity", label, minQuality, quantity: 1 };
+}
+
+function loadLegacyArchiveDishImages(): Map<string, { gitRefPath: string; sourceUrl?: string }> {
+  const result = new Map<string, { gitRefPath: string; sourceUrl?: string }>();
+  try {
+    const idToName = new Map<string, string>();
+    for (const dataPath of [
+      "data/recipes/xiaoming-10-14.json",
+      "data/recipes/tomorrow-09-29.json",
+      "data/recipes/recipes.json",
+    ]) {
+      const raw = execFileSync("git", ["show", `archive/cbt3-recipes:${dataPath}`], {
+        encoding: "utf8",
+        maxBuffer: 10 * 1024 * 1024,
+      });
+      const parsed = JSON.parse(raw) as
+        | Array<{ id: string; previousRecipeId?: string; name: { raw?: string; value?: string } }>
+        | {
+            recipes?: Array<{
+              id: string;
+              previousRecipeId?: string;
+              name: { raw?: string; value?: string };
+            }>;
+          };
+      const list = Array.isArray(parsed) ? parsed : (parsed.recipes ?? []);
+      for (const r of list) {
+        const n = r.name?.value ?? r.name?.raw;
+        if (!n) continue;
+        if (!idToName.has(r.id)) idToName.set(r.id, n);
+        if (r.previousRecipeId && !idToName.has(r.previousRecipeId))
+          idToName.set(r.previousRecipeId, n);
+      }
+    }
+
+    const manifestPaths = [
+      "docs/references/recipes/wiki-dish-icons-2026-09-26.json",
+      "docs/references/recipes/wiki-dish-icons-2026-10-01.json",
+      "docs/references/recipes/wiki-dish-icons-2026-10-04.json",
+      "docs/references/recipes/wiki-dish-icons-2026-11-01.json",
+      "docs/references/recipes/wiki-dish-icons-2026-11-02.json",
+      "docs/references/recipes/wiki-dish-icons-2026-11-10.json",
+    ];
+    const filesById = new Map<string, { localPath: string; sourceUrl?: string }>();
+    for (const mp of manifestPaths) {
+      const raw = execFileSync("git", ["show", `archive/cbt3-recipes:${mp}`], {
+        encoding: "utf8",
+        maxBuffer: 10 * 1024 * 1024,
+      });
+      const parsed = JSON.parse(raw) as {
+        files?: Array<{
+          id: string;
+          localPath: string;
+          filePageUrl?: string;
+          originalUrl?: string;
+        }>;
+        recipes?: Array<{
+          recipeId: string;
+          recipeNameRaw?: string;
+          candidateFileId?: string | null;
+        }>;
+      };
+      for (const f of parsed.files ?? []) {
+        filesById.set(f.id, { localPath: f.localPath, sourceUrl: f.filePageUrl ?? f.originalUrl });
+      }
+      for (const c of parsed.recipes ?? []) {
+        if (!c.candidateFileId) continue;
+        const f = filesById.get(c.candidateFileId);
+        if (!f) continue;
+        const name = idToName.get(c.recipeId) ?? c.recipeNameRaw;
+        if (name) result.set(name, { gitRefPath: f.localPath, sourceUrl: f.sourceUrl });
+        if (c.recipeNameRaw && c.recipeNameRaw !== name) {
+          result.set(c.recipeNameRaw, { gitRefPath: f.localPath, sourceUrl: f.sourceUrl });
+        }
+      }
+    }
+  } catch {
+    // Archive tag optional
+  }
+  return result;
+}
+
+function parseXbgHtmlMediaMap(html: string): Map<string, string> {
+  const map = new Map<string, string>();
+  const regex = /data-name="([^"]+)"[^>]*>[\s\S]*?<img[^>]+src="(\/media\/[^"]+)"/gu;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(html)) !== null) {
+    map.set(match[1]!.trim(), `${XBG_BASE}${match[2]!.trim()}`);
+  }
+  return map;
+}
+
+async function ingestRecipes(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  offlineMedia: boolean,
+  nowIso: string,
+  tagLookup: ReadonlyMap<string, IngredientTag>,
+  mediaManifest: MediaManifest,
+) {
   const dishesPage = loadPage("数据：菜肴", cacheDir, useCacheOnly);
   const cookingPage = loadPage("烹饪", cacheDir, useCacheOnly);
   let dishesHtml = "";
-  if (!skipMediaDownload && !offlineMedia) {
+  if (!offlineMedia) {
     try {
       dishesHtml = loadRenderedHtml("数据：菜肴", cacheDir, useCacheOnly);
     } catch {
-      console.warn("[ingest-xbgdwiki] 无法拉取 数据：菜肴 HTML，将仅使用本地归档高清图标");
+      // Fall back to archive icons
     }
   }
 
@@ -569,141 +626,67 @@ async function main() {
   const cookingRows = parseCookingPage(cookingPage.page.content);
   const xbgMediaMap = parseXbgHtmlMediaMap(dishesHtml);
   const archiveImages = loadLegacyArchiveDishImages();
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("recipes");
 
-  // Load or initialize append-only ID registry
-  let registry: IdRegistryFile = existsSync(RECIPE_IDS_PATH)
-    ? idRegistryFileSchema.parse(JSON.parse(readFileSync(RECIPE_IDS_PATH, "utf8")))
-    : { schemaVersion: 1, domain: "recipes", entries: [] };
+  const dishSource = makeSourceRef(dishesPage, nowIso);
+  const cookingSource = makeSourceRef(
+    cookingPage,
+    nowIso,
+    "烹饪配方表最后更新于公测前，暂标记为待公测核验",
+  );
 
-  const registryByKey = new Map(registry.entries.map((entry) => [entry.sourceKey, entry]));
-  const usedSlugs = new Set(registry.entries.map((entry) => entry.slug));
-
-  const mediaManifest: MediaManifest = existsSync(MEDIA_MANIFEST_PATH)
-    ? mediaManifestSchema.parse(JSON.parse(readFileSync(MEDIA_MANIFEST_PATH, "utf8")))
-    : { schemaVersion: 1, assets: {} };
-
-  const dishSource: SourceRef = {
-    site: "xbgdwiki.com",
-    page: "数据：菜肴",
-    url: `${XBG_BASE}/p/${encodeURIComponent("数据：菜肴")}`,
-    revision: dishesPage.page.revision != null ? String(dishesPage.page.revision) : null,
-    updatedAt: dishesPage.page.updatedAt ?? null,
-    retrievedAt: nowIso,
-  };
-  const cookingSource: SourceRef = {
-    site: "xbgdwiki.com",
-    page: "烹饪",
-    url: `${XBG_BASE}/p/${encodeURIComponent("烹饪")}`,
-    revision: cookingPage.page.revision != null ? String(cookingPage.page.revision) : null,
-    updatedAt: cookingPage.page.updatedAt ?? null,
-    retrievedAt: nowIso,
-    note: "烹饪配方表最后更新于公测前，暂标记为待公测核验",
-  };
-
-  // Merge union of 数据：菜肴 + 烹饪 (keep order of 数据：菜肴 first)
-  const cardByName = new Map(itemCards.map((card) => [card.name, card]));
-  const orderedNames: string[] = [];
-  for (const card of itemCards) {
-    if (!orderedNames.includes(card.name)) orderedNames.push(card.name);
-  }
-  for (const name of cookingRows.keys()) {
-    if (!orderedNames.includes(name)) orderedNames.push(name);
-  }
+  const cardByName = new Map(itemCards.map((c) => [c.name, c]));
+  const orderedNames = [...new Set([...itemCards.map((c) => c.name), ...cookingRows.keys()])];
 
   const recipes: RecipeEntity[] = [];
-  let reusedArchiveIcons = 0;
-  let fetchedXbgIcons = 0;
-  let missingIcons = 0;
+  let iconCount = 0;
 
   for (const name of orderedNames) {
     const card = cardByName.get(name);
     const cooking = cookingRows.get(name);
-
-    let regEntry = registryByKey.get(name);
-    if (!regEntry) {
-      const baseSlug = toAsciiSlug(name);
-      let slug = baseSlug;
-      let counter = 2;
-      while (usedSlugs.has(slug)) {
-        slug = `${baseSlug}-${counter}`;
-        counter++;
-      }
-      usedSlugs.add(slug);
-      regEntry = {
-        id: `recipe:${slug}`,
-        slug,
-        sourceKey: name,
-        legacyIds: [],
-        aliases: [],
-      };
-      registry.entries.push(regEntry);
-      registryByKey.set(name, regEntry);
-    }
+    const regEntry = allocate(name);
 
     let iconId: string | null = null;
-    if (!skipMediaDownload) {
-      const archiveRef = archiveImages.get(name);
-      if (archiveRef) {
+    const archiveRef = archiveImages.get(name);
+    if (archiveRef) {
+      try {
+        const rawBuf = execFileSync(
+          "git",
+          ["show", `archive/cbt3-recipes:${archiveRef.gitRefPath}`],
+          {
+            maxBuffer: 15 * 1024 * 1024,
+          },
+        );
+        const asset = await encodeDeterministicWebp(
+          rawBuf,
+          256,
+          "petitplanet.wiki (archive/cbt3-recipes)",
+          archiveRef.sourceUrl,
+        );
+        mediaManifest.assets[asset.id] = asset;
+        iconId = asset.id;
+      } catch {
+        // Fallback below
+      }
+    }
+    if (!iconId && !offlineMedia) {
+      const xbgUrl = xbgMediaMap.get(name);
+      if (xbgUrl) {
         try {
-          const rawBuf = execFileSync(
-            "git",
-            ["show", `archive/cbt3-recipes:${archiveRef.gitRefPath}`],
-            { maxBuffer: 15 * 1024 * 1024 },
-          );
-          const asset = await encodeDeterministicWebp(
-            rawBuf,
-            256,
-            "petitplanet.wiki (archive/cbt3-recipes)",
-            archiveRef.sourceUrl,
-          );
+          const rawBuf = curlBuffer(xbgUrl);
+          const asset = await encodeDeterministicWebp(rawBuf, 256, "xbgdwiki.com", xbgUrl);
           mediaManifest.assets[asset.id] = asset;
           iconId = asset.id;
-          reusedArchiveIcons++;
         } catch {
-          // Fall through to xbgdwiki icon
-        }
-      }
-      if (!iconId) {
-        const xbgUrl = xbgMediaMap.get(name);
-        if (xbgUrl) {
-          try {
-            const rawBuf = curlBuffer(xbgUrl);
-            const asset = await encodeDeterministicWebp(rawBuf, 256, "xbgdwiki.com", xbgUrl);
-            mediaManifest.assets[asset.id] = asset;
-            iconId = asset.id;
-            fetchedXbgIcons++;
-          } catch {
-            missingIcons++;
-          }
-        } else {
-          missingIcons++;
+          // Ignore network blip
         }
       }
     }
+    if (iconId) iconCount++;
 
-    const tags = (card?.fields.tags ?? "")
-      .split(",")
-      .map((t) => t.trim())
-      .filter(Boolean);
-    const regionTag = card?.fields["区域标签"]?.trim() || null;
-    const description = card?.fields["描述"]?.trim() || null;
-    const acquisition =
-      cooking?.neighborSource != null
-        ? `${cooking.neighborSource} 友邻灶台事件赠送`
-        : card?.fields["获取方式"]?.trim() || "烹饪";
-
-    const dishTypes = cooking?.miracleType ? [cooking.miracleType] : [];
     const category: RecipeCategory =
       cooking?.category ??
       (name.startsWith("奇迹盛宴") ? "miracle" : name.includes("什锦") ? "free" : "other");
-
-    const ingredients: IngredientSlot[] = (cooking?.ingredientsRaw ?? []).map((raw, idx) =>
-      parseIngredientSlot(raw, idx + 1, tagLookup),
-    );
-
-    const sources: SourceRef[] = [];
-    if (card) sources.push(dishSource);
-    if (cooking) sources.push(cookingSource);
 
     recipes.push({
       id: regEntry.id,
@@ -716,47 +699,765 @@ async function main() {
       aliases: regEntry.aliases,
       quality: cooking?.quality ?? (category === "miracle" ? "gold" : null),
       icon: iconId,
-      description,
-      acquisition,
-      tags,
+      description: card?.fields["描述"]?.trim() || null,
+      acquisition:
+        cooking?.neighborSource != null
+          ? `${cooking.neighborSource} 友邻灶台事件赠送`
+          : card?.fields["获取方式"]?.trim() || "烹饪",
+      tags: splitList(card?.fields.tags),
       versionStatus: "ob-unverified",
       verifiedFields: [],
-      sources,
-      externalRefs: {
-        xbgdwiki: { title: name },
-      },
+      sources: [...(card ? [dishSource] : []), ...(cooking ? [cookingSource] : [])],
+      externalRefs: { xbgdwiki: { title: name } },
       category,
       difficulty: cooking?.difficulty ?? null,
       cookware: cooking?.cookware ?? null,
       energy: cooking?.energy ?? null,
       buff: parseBuff(cooking?.buffRaw ?? null),
-      regionTag,
-      dishTypes,
+      regionTag: card?.fields["区域标签"]?.trim() || null,
+      dishTypes: cooking?.miracleType ? [cooking.miracleType] : [],
       neighborSource: cooking?.neighborSource ?? null,
-      ingredients,
+      ingredients: (cooking?.ingredientsRaw ?? []).map((raw, idx) =>
+        parseIngredientSlot(raw, idx + 1, tagLookup),
+      ),
     });
   }
 
-  mkdirSync(path.dirname(RECIPE_IDS_PATH), { recursive: true });
-  mkdirSync(path.dirname(RECIPE_CANONICAL_PATH), { recursive: true });
+  saveCanonicalAndIds("recipes", idsPath, registry, [dishSource, cookingSource], recipes, nowIso);
+  console.log(`[ingest] recipes=${recipes.length}, icons=${iconCount}/${recipes.length}`);
+}
 
-  const validatedRegistry = idRegistryFileSchema.parse(registry);
-  writeFileSync(RECIPE_IDS_PATH, `${JSON.stringify(validatedRegistry, null, 2)}\n`);
+// ---------- CREATURES ----------
 
+function parseTimeOfDay(raw: string | undefined): "all" | "day" | "night" | null {
+  if (!raw) return null;
+  if (raw.includes("全天")) return "all";
+  if (raw.includes("白天")) return "day";
+  if (raw.includes("夜")) return "night";
+  return null;
+}
+
+function parseWeather(raw: string | undefined): "any" | "rain" | "snow" | null {
+  if (!raw) return null;
+  if (raw.includes("任意")) return "any";
+  if (raw.includes("雨")) return "rain";
+  if (raw.includes("雪")) return "snow";
+  return null;
+}
+
+function parseSeasons(raw: string | undefined): string[] {
+  if (!raw) return [];
+  if (raw.includes("全年")) return ["全年"];
+  return raw
+    .split(/[·、,，/\s]+/u)
+    .map((s) => s.replace(/季$/u, "").trim())
+    .filter(Boolean);
+}
+
+async function ingestCreatures(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mirrorFiles: ReadonlyMap<string, string>,
+  mediaManifest: MediaManifest,
+) {
+  const specs: Array<{ title: string; subCategory: CreatureEntity["subCategory"] }> = [
+    { title: "数据：水生生物", subCategory: "aquatic" },
+    { title: "数据：陆地生物", subCategory: "terrestrial" },
+    { title: "数据：海岸生物", subCategory: "coastal" },
+  ];
+
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("creatures");
+  const creatures: CreatureEntity[] = [];
+  const creaturesByKey = new Map<string, CreatureEntity>();
+  const sourceSummary: SourceRef[] = [];
+  let iconCount = 0;
+
+  for (const spec of specs) {
+    const page = loadPage(spec.title, cacheDir, useCacheOnly);
+    const srcRef = makeSourceRef(page, nowIso);
+    sourceSummary.push(srcRef);
+    const cards = parseItemTemplates(page.page.content);
+
+    for (const card of cards) {
+      const dedupeKey = `${spec.subCategory}::${card.name}`;
+      const newSpawn = {
+        region: card.fields["地区"]?.trim() || null,
+        habitat: card.fields["出没地"]?.trim() || null,
+        seasons: parseSeasons(card.fields["活跃季节"]),
+        timeOfDay: parseTimeOfDay(card.fields["出没时间"]),
+        weather: parseWeather(card.fields["活跃天气"]),
+      };
+
+      const existing = creaturesByKey.get(dedupeKey);
+      if (existing) {
+        const spawnKey = JSON.stringify(newSpawn);
+        if (!existing.spawns.some((s) => JSON.stringify(s) === spawnKey)) {
+          existing.spawns.push(newSpawn);
+        }
+        if (!existing.catalogNumber && card.fields["图鉴编号"]?.trim()) {
+          existing.catalogNumber = card.fields["图鉴编号"].trim();
+        }
+        if (!existing.quality && card.fields["稀有度"]) {
+          existing.quality = mapColorToQuality(card.fields["稀有度"], true);
+        }
+        if (!existing.habit && card.fields["习性"]?.trim()) {
+          existing.habit = card.fields["习性"].trim();
+        }
+        continue;
+      }
+
+      const regEntry = allocate(dedupeKey, card.name);
+
+      let iconId: string | null = null;
+      const mirrorPath =
+        mirrorFiles.get(card.fields.icon || card.name) ?? mirrorFiles.get(card.name);
+      if (mirrorPath) {
+        const asset = await encodeDeterministicWebp(
+          readFileSync(mirrorPath),
+          256,
+          "xbgdwiki.com (GitHub mirror)",
+          `https://github.com/qingyanghuabendan/xbgd-wiki`,
+        );
+        mediaManifest.assets[asset.id] = asset;
+        iconId = asset.id;
+        iconCount++;
+      }
+
+      const sizeMin = card.fields["大小min"] ? Number(card.fields["大小min"]) : null;
+      const sizeMax = card.fields["大小max"] ? Number(card.fields["大小max"]) : null;
+      const isSnowfallOb =
+        (card.fields["地区"] ?? "").includes("沐雪") ||
+        (card.fields["系列"] ?? "").includes("沐雪");
+
+      const entity: CreatureEntity = {
+        id: regEntry.id,
+        slug: regEntry.slug,
+        legacyIds: regEntry.legacyIds,
+        domain: "creatures",
+        facets: ["collectible", "ingredient", "gift"],
+        name: card.name,
+        enName: null,
+        aliases: regEntry.aliases,
+        quality: mapColorToQuality(card.fields["稀有度"] || null, true),
+        icon: iconId,
+        description: card.fields["短评"]?.trim() || null,
+        acquisition: card.fields["获取方式"]?.trim() || null,
+        tags: splitList(card.fields.tags),
+        versionStatus: isSnowfallOb ? "ob-verified" : "ob-unverified",
+        verifiedFields: isSnowfallOb ? ["name", "spawns"] : [],
+        sources: [srcRef],
+        externalRefs: { xbgdwiki: { title: card.name, key: spec.subCategory } },
+        subCategory: spec.subCategory,
+        catalogNumber: card.fields["图鉴编号"]?.trim() || null,
+        series: card.fields["系列"]?.trim() || null,
+        speciesType: card.fields["类别"]?.trim() || null,
+        scientificName: card.fields["学名"]?.trim() || null,
+        sizeMin: sizeMin !== null && Number.isFinite(sizeMin) ? sizeMin : null,
+        sizeMax: sizeMax !== null && Number.isFinite(sizeMax) ? sizeMax : null,
+        spawns: [newSpawn],
+        habit: card.fields["习性"]?.trim() || null,
+      };
+      creatures.push(entity);
+      creaturesByKey.set(dedupeKey, entity);
+    }
+  }
+
+  saveCanonicalAndIds("creatures", idsPath, registry, sourceSummary, creatures, nowIso);
+  console.log(`[ingest] creatures=${creatures.length}, icons=${iconCount}/${creatures.length}`);
+}
+
+// ---------- FLORA (with Parent + variants[] aggregation for crops) ----------
+
+const CROP_VARIANT_PREFIXES: Array<{ prefix: string; key: string; quality: EntityQuality }> = [
+  { prefix: "瘦小", key: "small", quality: "white" },
+  { prefix: "奇异", key: "exotic", quality: "purple" },
+  { prefix: "丰硕", key: "bountiful", quality: "purple" },
+  { prefix: "梦幻果王", key: "dream-king", quality: "gold" },
+  { prefix: "湖青果王", key: "lake-king", quality: "gold" },
+  { prefix: "芝粉果王", key: "pink-king", quality: "gold" },
+  { prefix: "春翠果王", key: "spring-king", quality: "gold" },
+  { prefix: "青云果王", key: "cloud-king", quality: "gold" },
+];
+
+async function ingestFlora(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mirrorFiles: ReadonlyMap<string, string>,
+  mediaManifest: MediaManifest,
+) {
+  const plantsPage = loadPage("数据：植物", cacheDir, useCacheOnly);
+  const miscPage = loadPage("数据：杂物", cacheDir, useCacheOnly);
+  const plantsSrc = makeSourceRef(plantsPage, nowIso);
+  const miscSrc = makeSourceRef(miscPage, nowIso);
+
+  const plantCards = parseItemTemplates(plantsPage.page.content);
+  const miscCards = parseItemTemplates(miscPage.page.content);
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("flora");
+
+  // Group crops by base name into Parent + variants[]
+  const cropGroups = new Map<
+    string,
+    {
+      baseCard: ParsedItemCard | null;
+      variantCards: Array<{ key: string; quality: EntityQuality; card: ParsedItemCard }>;
+    }
+  >();
+  const nonCropCards: ParsedItemCard[] = [];
+
+  for (const card of plantCards) {
+    if (card.fields["子类"] === "作物") {
+      const matchedPrefix = CROP_VARIANT_PREFIXES.find((p) => card.name.startsWith(p.prefix));
+      const baseName = matchedPrefix ? card.name.slice(matchedPrefix.prefix.length) : card.name;
+      const group = cropGroups.get(baseName) ?? { baseCard: null, variantCards: [] };
+      if (matchedPrefix) {
+        group.variantCards.push({ key: matchedPrefix.key, quality: matchedPrefix.quality, card });
+      } else {
+        group.baseCard = card;
+      }
+      cropGroups.set(baseName, group);
+    } else {
+      nonCropCards.push(card);
+    }
+  }
+
+  const floraList: FloraEntity[] = [];
+  let iconCount = 0;
+
+  async function resolveMirrorIcon(name: string): Promise<string | null> {
+    const filePath = mirrorFiles.get(name);
+    if (!filePath) return null;
+    const asset = await encodeDeterministicWebp(
+      readFileSync(filePath),
+      256,
+      "xbgdwiki.com (GitHub mirror)",
+      "https://github.com/qingyanghuabendan/xbgd-wiki",
+    );
+    mediaManifest.assets[asset.id] = asset;
+    iconCount++;
+    return asset.id;
+  }
+
+  // 1. Crops (aggregated)
+  for (const [baseName, group] of cropGroups.entries()) {
+    const primary = group.baseCard ?? group.variantCards[0]!.card;
+    const regEntry = allocate(baseName);
+    const iconId = await resolveMirrorIcon(baseName);
+
+    const variants: FloraEntity["variants"] = [];
+    if (group.baseCard) {
+      variants.push({
+        key: "normal",
+        name: group.baseCard.name,
+        quality: "blue",
+        icon: iconId,
+        description: group.baseCard.fields["描述"]?.trim() || null,
+        tags: splitList(group.baseCard.fields.tags),
+      });
+    }
+    for (const v of group.variantCards) {
+      variants.push({
+        key: v.key,
+        name: v.card.name,
+        quality: v.quality,
+        icon: await resolveMirrorIcon(v.card.name),
+        description: v.card.fields["描述"]?.trim() || null,
+        tags: splitList(v.card.fields.tags),
+      });
+    }
+
+    floraList.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "flora",
+      facets: ["collectible", "ingredient", "gift"],
+      name: baseName,
+      enName: null,
+      aliases: regEntry.aliases,
+      quality: "blue",
+      icon: iconId,
+      description: primary.fields["描述"]?.trim() || null,
+      acquisition: primary.fields["获取方式"]?.trim() || "种植",
+      tags: [...new Set(["作物", ...splitList(primary.fields.tags)])],
+      versionStatus: "ob-unverified",
+      verifiedFields: [],
+      sources: [plantsSrc],
+      externalRefs: { xbgdwiki: { title: baseName } },
+      subCategory: "crop",
+      regionTag: primary.fields["区域标签"]?.trim() || null,
+      color: primary.fields["颜色"]?.trim() || null,
+      variants,
+    });
+  }
+
+  // 2. Non-crop plants (flowers, forage, environment)
+  const subMap: Record<string, FloraEntity["subCategory"]> = {
+    花: "flower",
+    采摘材料: "forage",
+    环境植物: "environment",
+  };
+  for (const card of nonCropCards) {
+    const regEntry = allocate(card.name);
+    const subCategory = subMap[card.fields["子类"] ?? ""] ?? "forage";
+    const iconId = await resolveMirrorIcon(card.fields.icon || card.name);
+
+    floraList.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "flora",
+      facets:
+        subCategory === "flower" || subCategory === "forage"
+          ? ["collectible", "ingredient", "gift", "craft-material"]
+          : ["collectible", "craft-material"],
+      name: card.name,
+      enName: null,
+      aliases: regEntry.aliases,
+      quality: null,
+      icon: iconId,
+      description: card.fields["描述"]?.trim() || null,
+      acquisition: card.fields["获取方式"]?.trim() || null,
+      tags: splitList(card.fields.tags),
+      versionStatus: "ob-unverified",
+      verifiedFields: [],
+      sources: [plantsSrc],
+      externalRefs: { xbgdwiki: { title: card.name } },
+      subCategory,
+      regionTag: card.fields["区域标签"]?.trim() || null,
+      color: card.fields["颜色"]?.trim() || null,
+      variants: [],
+    });
+  }
+
+  // 3. Misc / DIY materials
+  const existingFloraNames = new Set(floraList.map((f) => f.name));
+  for (const card of miscCards) {
+    const isDuplicate = existingFloraNames.has(card.name);
+    const sourceKey = isDuplicate ? `material:${card.name}` : card.name;
+    const slugSeed = isDuplicate ? `${card.name}-material` : card.name;
+    const regEntry = allocate(sourceKey, slugSeed);
+    const iconId = await resolveMirrorIcon(card.fields.icon || card.name);
+    floraList.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "flora",
+      facets: ["collectible", "craft-material", "gift"],
+      name: isDuplicate ? `${card.name}（材料）` : card.name,
+      enName: null,
+      aliases: isDuplicate ? [card.name, ...regEntry.aliases] : regEntry.aliases,
+      quality: null,
+      icon: iconId,
+      description: card.fields["描述"]?.trim() || null,
+      acquisition: card.fields["获取方式"]?.trim() || null,
+      tags: splitList(card.fields.tags),
+      versionStatus: "ob-unverified",
+      verifiedFields: [],
+      sources: [miscSrc],
+      externalRefs: { xbgdwiki: { title: card.name, key: "misc" } },
+      subCategory: "material",
+      regionTag: null,
+      color: null,
+      variants: [],
+    });
+  }
+
+  saveCanonicalAndIds("flora", idsPath, registry, [plantsSrc, miscSrc], floraList, nowIso);
+  console.log(`[ingest] flora=${floraList.length} (crops=${cropGroups.size}), icons=${iconCount}`);
+}
+
+// ---------- NEIGHBORS ----------
+
+function parseNeighborQuickCards(
+  content: string,
+): Map<string, { favoriteItems: string[]; likedTags: string[]; dislikedTags: string[] }> {
+  const map = new Map<
+    string,
+    { favoriteItems: string[]; likedTags: string[]; dislikedTags: string[] }
+  >();
+  const regex = /\{\{友邻卡\|([\s\S]*?)\}\}/gu;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(content)) !== null) {
+    const parts = match[1]!.split("|");
+    const name = parts[0]?.trim() ?? "";
+    if (!name) continue;
+    const fields: Record<string, string> = {};
+    for (let i = 1; i < parts.length; i++) {
+      const eq = parts[i]!.indexOf("=");
+      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
+    }
+    map.set(name, {
+      favoriteItems: splitList(fields["喜爱"]),
+      likedTags: splitList(fields["好感"]),
+      dislikedTags: splitList(fields["反感"]),
+    });
+  }
+  return map;
+}
+
+async function ingestNeighbors(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mirrorFiles: ReadonlyMap<string, string>,
+  mediaManifest: MediaManifest,
+) {
+  const starbayPage = loadPage("数据：星湾", cacheDir, useCacheOnly);
+  const quickPage = loadPage("友邻速查表", cacheDir, useCacheOnly);
+  const starbaySrc = makeSourceRef(starbayPage, nowIso);
+  const quickSrc = makeSourceRef(quickPage, nowIso);
+
+  const cards = parseItemTemplates(starbayPage.page.content);
+  const quickMap = parseNeighborQuickCards(quickPage.page.content);
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("neighbors");
+
+  const neighbors: NeighborEntity[] = [];
+  let iconCount = 0;
+
+  for (const card of cards) {
+    const regEntry = allocate(card.name);
+    const quick = quickMap.get(card.name);
+
+    let iconId: string | null = null;
+    const avatarPath = mirrorFiles.get(`头像_${card.name}`) ?? mirrorFiles.get(card.name);
+    if (avatarPath) {
+      const asset = await encodeDeterministicWebp(
+        readFileSync(avatarPath),
+        256,
+        "xbgdwiki.com (GitHub mirror)",
+        "https://github.com/qingyanghuabendan/xbgd-wiki",
+      );
+      mediaManifest.assets[asset.id] = asset;
+      iconId = asset.id;
+      iconCount++;
+    }
+
+    neighbors.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "neighbors",
+      facets: ["collectible"],
+      name: card.name,
+      enName: null,
+      aliases: regEntry.aliases,
+      quality: null,
+      icon: iconId,
+      description: card.fields["简介"]?.trim() || null,
+      acquisition: card.fields["星球"]?.trim() ? `星海相遇 · ${card.fields["星球"]}` : null,
+      tags: splitList(card.fields.tags),
+      versionStatus: "ob-verified",
+      verifiedFields: ["name", "galaxy", "role", "birthday"],
+      sources: quick ? [starbaySrc, quickSrc] : [starbaySrc],
+      externalRefs: { xbgdwiki: { title: card.name } },
+      nickname: card.fields["昵称"]?.trim() || null,
+      role: card.fields["身份"]?.trim() || null,
+      birthday: card.fields["生日"]?.trim() || null,
+      home: card.fields["住所"]?.trim() || null,
+      galaxy: card.fields["星系"]?.trim() || null,
+      planet: card.fields["星球"]?.trim() || null,
+      debutSeason: card.fields["登场季节"]?.trim() || null,
+      hobbies: splitList(card.fields["喜好"]),
+      talents: splitList(card.fields["擅长"]),
+      favoriteItems: quick?.favoriteItems ?? [],
+      likedTags: quick?.likedTags ?? splitList(card.fields["喜好标签"]),
+      dislikedTags: quick?.dislikedTags ?? splitList(card.fields["讨厌标签"]),
+      giftHint: card.fields["礼物提示"]?.trim() || null,
+    });
+  }
+
+  saveCanonicalAndIds("neighbors", idsPath, registry, [starbaySrc, quickSrc], neighbors, nowIso);
+  console.log(`[ingest] neighbors=${neighbors.length}, icons=${iconCount}/${neighbors.length}`);
+}
+
+// ---------- EXPLORE ----------
+
+async function ingestExplore(
+  cacheDir: string,
+  useCacheOnly: boolean,
+  nowIso: string,
+  mirrorFiles: ReadonlyMap<string, string>,
+  mediaManifest: MediaManifest,
+) {
+  const lucaPage = loadPage("数据：露卡果实", cacheDir, useCacheOnly);
+  const eventsPage = loadPage("活动日历", cacheDir, useCacheOnly);
+  const codesPage = loadPage("兑换码", cacheDir, useCacheOnly);
+
+  const lucaSrc = makeSourceRef(lucaPage, nowIso);
+  const eventsSrc = makeSourceRef(eventsPage, nowIso);
+  const codesSrc = makeSourceRef(codesPage, nowIso);
+
+  const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("explore");
+  const exploreItems: ExploreEntity[] = [];
+
+  // 1. 公测兑换码
+  const codeRegex = /\{\{兑换\|([\s\S]*?)\}\}/gu;
+  let cm: RegExpExecArray | null;
+  while ((cm = codeRegex.exec(codesPage.page.content)) !== null) {
+    const parts = cm[1]!.split("|");
+    const code = parts[0]?.trim() ?? "";
+    if (!code) continue;
+    const fields: Record<string, string> = {};
+    for (let i = 1; i < parts.length; i++) {
+      const eq = parts[i]!.indexOf("=");
+      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
+    }
+    const regEntry = allocate(`code:${code}`, `code-${code}`);
+    exploreItems.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "explore",
+      facets: ["collectible"],
+      name: code,
+      enName: null,
+      aliases: [],
+      quality: "gold",
+      icon: null,
+      description: fields["说明"]?.trim() || null,
+      acquisition: "游戏内设置 → 兑换码",
+      tags: ["公测兑换码"],
+      versionStatus: "ob-verified",
+      verifiedFields: ["code", "rewards"],
+      sources: [codesSrc],
+      externalRefs: { xbgdwiki: { title: "兑换码", key: code } },
+      exploreCategory: "redeem-code",
+      subType: fields["过期"]?.trim() || "公测有效",
+      startDate: null,
+      endDate: fields["过期"]?.trim() || null,
+      code,
+      rewards: fields["说明"]?.trim() || fields["奖励"]?.trim() || null,
+      unlockCondition: null,
+    });
+  }
+
+  // 2. 限时活动日历
+  const actRegex = /\{\{活动\|([\s\S]*?)\}\}/gu;
+  let am: RegExpExecArray | null;
+  while ((am = actRegex.exec(eventsPage.page.content)) !== null) {
+    const parts = am[1]!.split("|");
+    const title = parts[0]?.trim().replace(/^'|'$/gu, "") ?? "";
+    if (!title) continue;
+    const fields: Record<string, string> = {};
+    for (let i = 1; i < parts.length; i++) {
+      const eq = parts[i]!.indexOf("=");
+      if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
+    }
+    const isCbt = title.includes("三测");
+    const regEntry = allocate(`event:${title}`, `event-${title}`);
+    exploreItems.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "explore",
+      facets: ["collectible"],
+      name: title,
+      enName: null,
+      aliases: [],
+      quality: mapColorToQuality(fields["颜色"] || null),
+      icon: null,
+      description: fields["说明"]?.trim() || null,
+      acquisition: null,
+      tags: splitList(fields["标签"]),
+      versionStatus: isCbt ? "cbt-only" : "ob-verified",
+      verifiedFields: isCbt ? [] : ["startDate", "endDate"],
+      sources: [eventsSrc],
+      externalRefs: { xbgdwiki: { title: "活动日历", key: title } },
+      exploreCategory: "event",
+      subType: fields["标签"]?.trim() || "限时活动",
+      startDate: fields["开始"]?.trim() || null,
+      endDate: fields["结束"]?.trim() || null,
+      code: null,
+      rewards: null,
+      unlockCondition: null,
+    });
+  }
+
+  // 3. 露卡果实 (23)
+  const lucaCards = parseItemTemplates(lucaPage.page.content);
+  for (const card of lucaCards) {
+    const regEntry = allocate(`luca:${card.name}`, `luca-${card.name}`);
+    let iconId: string | null = null;
+    const mirrorPath = mirrorFiles.get(card.name);
+    if (mirrorPath) {
+      const asset = await encodeDeterministicWebp(
+        readFileSync(mirrorPath),
+        256,
+        "xbgdwiki.com (GitHub mirror)",
+        "https://github.com/qingyanghuabendan/xbgd-wiki",
+      );
+      mediaManifest.assets[asset.id] = asset;
+      iconId = asset.id;
+    }
+    exploreItems.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "explore",
+      facets: ["collectible"],
+      name: card.name,
+      enName: null,
+      aliases: [],
+      quality: null,
+      icon: iconId,
+      description: card.fields["描述"]?.trim() || null,
+      acquisition: card.fields["获取方式"]?.trim() || null,
+      tags: splitList(card.fields.tags),
+      versionStatus: "ob-unverified",
+      verifiedFields: [],
+      sources: [lucaSrc],
+      externalRefs: { xbgdwiki: { title: card.name } },
+      exploreCategory: "luca-fruit",
+      subType: card.fields["子类"]?.trim() || null,
+      startDate: null,
+      endDate: null,
+      code: null,
+      rewards: null,
+      unlockCondition: card.fields["获取方式"]?.trim() || null,
+    });
+  }
+
+  // 4. 公测星系与星屿生态区
+  const galaxies: Array<{
+    key: string;
+    name: string;
+    subType: string;
+    description: string;
+    tags: string[];
+  }> = [
+    {
+      key: "hexia",
+      name: "禾夏星系（含 H83 区星屿）",
+      subType: "初始星系",
+      description:
+        "清爽绿野田园风格，初始农作物为水稻，盛产百合、桃花与竹林资源；初始陪伴友邻为云果与伊佐奇。",
+      tags: ["禾夏", "初始星系", "水稻"],
+    },
+    {
+      key: "taffeh",
+      name: "塔法星系（含 T31 区星屿）",
+      subType: "初始星系",
+      description:
+        "暖金旷野草原风格，初始农作物为小麦，盛产龙舌兰、向日葵与热带果木；初始陪伴友邻为云果与萨飞里。",
+      tags: ["塔法", "初始星系", "小麦"],
+    },
+    {
+      key: "snowfall-islands",
+      name: "沐雪季星屿",
+      subType: "公测限定星屿",
+      description:
+        "公测首季「沐雪季」开放的冰雪生态星屿，刷新沐雪季限定鱼类、昆虫、海岸生物与雪晶/纯净雪花材料。",
+      tags: ["沐雪", "公测限定", "冬季"],
+    },
+  ];
+  for (const g of galaxies) {
+    const regEntry = allocate(`galaxy:${g.key}`, g.key);
+    exploreItems.push({
+      id: regEntry.id,
+      slug: regEntry.slug,
+      legacyIds: regEntry.legacyIds,
+      domain: "explore",
+      facets: ["collectible"],
+      name: g.name,
+      enName: null,
+      aliases: [],
+      quality: "blue",
+      icon: null,
+      description: g.description,
+      acquisition: "开局选择或星海航行探索",
+      tags: g.tags,
+      versionStatus: "ob-verified",
+      verifiedFields: ["name", "description"],
+      sources: [lucaSrc],
+      externalRefs: { petit: { title: g.name } },
+      exploreCategory: "galaxy",
+      subType: g.subType,
+      startDate: null,
+      endDate: null,
+      code: null,
+      rewards: null,
+      unlockCondition: null,
+    });
+  }
+
+  saveCanonicalAndIds(
+    "explore",
+    idsPath,
+    registry,
+    [codesSrc, eventsSrc, lucaSrc],
+    exploreItems,
+    nowIso,
+  );
+  console.log(`[ingest] explore=${exploreItems.length}`);
+}
+
+function saveCanonicalAndIds(
+  domain: CatalogDomain,
+  idsPath: string,
+  registry: IdRegistryFile,
+  sourceSummary: SourceRef[],
+  items: unknown[],
+  nowIso: string,
+) {
+  const canonicalPath = path.join(ROOT, "data", "canonical", `${domain}.json`);
+  mkdirSync(path.dirname(idsPath), { recursive: true });
+  mkdirSync(path.dirname(canonicalPath), { recursive: true });
+
+  writeFileSync(idsPath, `${JSON.stringify(idRegistryFileSchema.parse(registry), null, 2)}\n`);
   const canonicalFile = canonicalDomainFileSchema.parse({
     schemaVersion: 1,
-    domain: "recipes",
+    domain,
     generatedAt: nowIso,
-    sourceSummary: [dishSource, cookingSource],
-    items: recipes,
+    sourceSummary,
+    items,
   });
-  writeFileSync(RECIPE_CANONICAL_PATH, `${JSON.stringify(canonicalFile, null, 2)}\n`);
+  writeFileSync(canonicalPath, `${JSON.stringify(canonicalFile, null, 2)}\n`);
+}
 
-  const validatedManifest = mediaManifestSchema.parse(mediaManifest);
-  writeFileSync(MEDIA_MANIFEST_PATH, `${JSON.stringify(validatedManifest, null, 2)}\n`);
+async function main() {
+  const args = parseArgs();
+  const cacheDir = args.get("cache-dir") ?? CACHE_DIR;
+  const useCacheOnly = args.get("from-cache") === "true";
+  const offlineMedia = args.get("offline-media") === "true";
+  const domainArg = args.get("domain") ?? "all";
+  const nowIso = new Date().toISOString();
 
-  console.log(
-    `[ingest-xbgdwiki] recipes=${recipes.length} (from 数据：菜肴=${itemCards.length}, 烹饪=${cookingRows.size}) | icons: archive=${reusedArchiveIcons}, xbgdwiki=${fetchedXbgIcons}, missing=${missingIcons}`,
+  const taxonomy = ingredientTaxonomyFileSchema.parse(
+    JSON.parse(readFileSync(TAXONOMY_PATH, "utf8")),
+  );
+  const tagLookup = buildTagLookup(taxonomy.tags);
+  const mirrorFiles = buildMirrorFileIndex(MIRROR_ASSETS_DIR);
+
+  const mediaManifest: MediaManifest = existsSync(MEDIA_MANIFEST_PATH)
+    ? mediaManifestSchema.parse(JSON.parse(readFileSync(MEDIA_MANIFEST_PATH, "utf8")))
+    : { schemaVersion: 1, assets: {} };
+
+  const targets =
+    domainArg === "all"
+      ? ["recipes", "creatures", "flora", "neighbors", "explore"]
+      : domainArg.split(",").map((d) => d.trim());
+
+  if (targets.includes("recipes")) {
+    await ingestRecipes(cacheDir, useCacheOnly, offlineMedia, nowIso, tagLookup, mediaManifest);
+  }
+  if (targets.includes("creatures")) {
+    await ingestCreatures(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+  }
+  if (targets.includes("flora")) {
+    await ingestFlora(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+  }
+  if (targets.includes("neighbors")) {
+    await ingestNeighbors(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+  }
+  if (targets.includes("explore")) {
+    await ingestExplore(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+  }
+
+  writeFileSync(
+    MEDIA_MANIFEST_PATH,
+    `${JSON.stringify(mediaManifestSchema.parse(mediaManifest), null, 2)}\n`,
   );
 }
 

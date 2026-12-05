@@ -42,7 +42,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "生物图鉴 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》水生、陆地与海岸生物图鉴及季节、昼夜与天气捕获条件。",
     hasStaticDetailPages: true,
-    status: "planned",
+    status: "active",
     phase: 2,
   },
   {
@@ -54,7 +54,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "种植与采集 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》作物多形态、花卉与基础材料获取途径及料理关联。",
     hasStaticDetailPages: true,
-    status: "planned",
+    status: "active",
     phase: 2,
   },
   {
@@ -66,7 +66,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "友邻居民 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》友邻档案、星系、送礼偏好与专属料理秘方。",
     hasStaticDetailPages: true,
-    status: "planned",
+    status: "active",
     phase: 2,
   },
   {
@@ -78,7 +78,7 @@ export const catalogDomains: readonly DomainRouteDefinition[] = [
     seoTitle: "星屿与探索 · Petit 星布谷地资料手册",
     seoDescription: "查阅《星布谷地》露卡果实、星系星屿特产、公测限时活动与兑换码。",
     hasStaticDetailPages: false,
-    status: "planned",
+    status: "active",
     phase: 2,
   },
   {
@@ -128,5 +128,6 @@ export function getEntityCanonicalPath(domain: CatalogDomain, slug: string): str
 export const staticHubPaths: readonly string[] = [
   "/",
   ...activeCatalogDomains.map((item) => item.path),
+  "/checklist",
   "/about",
 ];

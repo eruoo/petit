@@ -8,12 +8,15 @@ import {
   DialogRoot,
   DialogTitle,
 } from "reka-ui";
+import CreatureDetailBody from "./CreatureDetailBody.vue";
+import FloraDetailBody from "./FloraDetailBody.vue";
+import NeighborDetailBody from "./NeighborDetailBody.vue";
 import RecipeDetailBody from "./RecipeDetailBody.vue";
-import type { RecipeEntity } from "#shared/catalog/schema";
+import type { CatalogEntity } from "#shared/catalog/schema";
 
 const props = defineProps<{
   open: boolean;
-  recipe: RecipeEntity | null;
+  entity: CatalogEntity | null;
 }>();
 
 const emit = defineEmits<{
@@ -36,17 +39,36 @@ function handleOpenChange(next: boolean) {
       <DialogContent class="drawer-content" aria-describedby="drawer-desc">
         <div class="drawer-header">
           <DialogTitle class="drawer-title">
-            {{ props.recipe?.name ?? "料理详情" }}
+            {{ props.entity?.name ?? "图鉴详情" }}
           </DialogTitle>
           <DialogDescription id="drawer-desc" class="sr-only">
-            查看当前料理的食材槽位、厨具、恢复力气、特殊效果与数据来源。
+            查看当前图鉴条目的详细属性、关联实体与数据来源。
           </DialogDescription>
           <DialogClose class="icon-button drawer-close" aria-label="关闭详情">
             <span aria-hidden="true">✕</span>
           </DialogClose>
         </div>
         <div class="drawer-scroll">
-          <RecipeDetailBody v-if="props.recipe" :recipe="props.recipe" show-full-page-link />
+          <RecipeDetailBody
+            v-if="props.entity?.domain === 'recipes'"
+            :recipe="props.entity"
+            show-full-page-link
+          />
+          <CreatureDetailBody
+            v-else-if="props.entity?.domain === 'creatures'"
+            :creature="props.entity"
+            show-full-page-link
+          />
+          <FloraDetailBody
+            v-else-if="props.entity?.domain === 'flora'"
+            :flora="props.entity"
+            show-full-page-link
+          />
+          <NeighborDetailBody
+            v-else-if="props.entity?.domain === 'neighbors'"
+            :neighbor="props.entity"
+            show-full-page-link
+          />
         </div>
       </DialogContent>
     </DialogPortal>
@@ -66,7 +88,7 @@ function handleOpenChange(next: boolean) {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(560px, 100vw);
+  width: min(580px, 100vw);
   display: flex;
   flex-direction: column;
   background: var(--petit-color-background);

@@ -35,6 +35,7 @@ const mobileMenuOpen = ref(false);
         >
           {{ item.shortLabel }}
         </NuxtLink>
+        <NuxtLink to="/checklist" exact-active-class="is-current">收集</NuxtLink>
         <NuxtLink to="/about" exact-active-class="is-current">关于</NuxtLink>
       </nav>
 
@@ -87,6 +88,13 @@ const mobileMenuOpen = ref(false);
               @click="mobileMenuOpen = false"
             >
               {{ item.label }}
+            </NuxtLink>
+            <NuxtLink
+              to="/checklist"
+              exact-active-class="is-current"
+              @click="mobileMenuOpen = false"
+            >
+              本地收集进度
             </NuxtLink>
             <NuxtLink to="/about" exact-active-class="is-current" @click="mobileMenuOpen = false">
               关于与数据来源

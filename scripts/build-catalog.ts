@@ -11,9 +11,18 @@ import {
   mediaManifestSchema,
   patchFileSchema,
   type CatalogEntity,
+  type CreatureEntity,
+  type ExploreEntity,
+  type FloraEntity,
+  type NeighborEntity,
   type RecipeEntity,
   type SearchIndexEntry,
 } from "../shared/catalog/schema.ts";
+import {
+  creatureSubCategoryLabels,
+  exploreCategoryLabels,
+  floraSubCategoryLabels,
+} from "../shared/catalog/search.ts";
 import { catalogDomains, getEntityCanonicalPath, type CatalogDomain } from "../shared/routes.ts";
 
 const ROOT = process.cwd();
@@ -45,14 +54,44 @@ function buildPinyinFields(text: string): { pinyin: string; initials: string } {
 }
 
 function buildSubtitle(entity: CatalogEntity): string {
-  if (entity.domain === "recipes") {
-    const parts: string[] = [];
-    if (entity.cookware) parts.push(entity.cookware);
-    if (entity.energy !== null) parts.push(`${entity.energy} 力气`);
-    if (entity.buff) parts.push(entity.buff.raw);
-    return parts.join(" · ") || entity.difficulty || "料理菜谱";
+  switch (entity.domain) {
+    case "recipes": {
+      const parts: string[] = [];
+      if (entity.cookware) parts.push(entity.cookware);
+      if (entity.energy !== null) parts.push(`${entity.energy} 力气`);
+      if (entity.buff) parts.push(entity.buff.raw);
+      return parts.join(" · ") || entity.difficulty || "料理菜谱";
+    }
+    case "creatures": {
+      const spawn = entity.spawns[0];
+      const parts = [
+        creatureSubCategoryLabels[entity.subCategory],
+        spawn?.region,
+        spawn?.habitat,
+      ].filter(Boolean);
+      return parts.join(" · ");
+    }
+    case "flora": {
+      const parts = [
+        floraSubCategoryLabels[entity.subCategory],
+        entity.variants.length > 0 ? `${entity.variants.length} 种形态` : null,
+        entity.regionTag,
+      ].filter(Boolean);
+      return parts.join(" · ");
+    }
+    case "neighbors": {
+      return [entity.galaxy, entity.role, entity.birthday].filter(Boolean).join(" · ") || "友邻";
+    }
+    case "explore": {
+      return (
+        [exploreCategoryLabels[entity.exploreCategory], entity.subType, entity.rewards]
+          .filter(Boolean)
+          .join(" · ") || "探索资料"
+      );
+    }
+    default:
+      return entity.tags.slice(0, 3).join(" · ") || entity.domain;
   }
-  return entity.tags.slice(0, 3).join(" · ") || entity.domain;
 }
 
 function buildKeywords(entity: CatalogEntity): string[] {
@@ -72,8 +111,67 @@ function buildKeywords(entity: CatalogEntity): string[] {
       words.add(slot.label);
       for (const opt of slot.options ?? []) words.add(opt.label);
     }
+  } else if (entity.domain === "creatures") {
+    if (entity.series) words.add(entity.series);
+    if (entity.speciesType) words.add(entity.speciesType);
+    if (entity.scientificName) words.add(entity.scientificName);
+    for (const sp of entity.spawns) {
+      if (sp.region) words.add(sp.region);
+      if (sp.habitat) words.add(sp.habitat);
+      for (const s of sp.seasons) words.add(s);
+    }
+  } else if (entity.domain === "flora") {
+    if (entity.regionTag) words.add(entity.regionTag);
+    if (entity.color) words.add(entity.color);
+    for (const v of entity.variants) words.add(v.name);
+  } else if (entity.domain === "neighbors") {
+    if (entity.nickname) words.add(entity.nickname);
+    if (entity.role) words.add(entity.role);
+    if (entity.galaxy) words.add(entity.galaxy);
+    for (const f of entity.favoriteItems) words.add(f);
+    for (const t of entity.likedTags) words.add(t);
+    for (const t of entity.dislikedTags) words.add(t);
+  } else if (entity.domain === "explore") {
+    if (entity.code) words.add(entity.code);
+    if (entity.rewards) words.add(entity.rewards);
+    if (entity.subType) words.add(entity.subType);
   }
   return [...words];
+}
+
+function resolveRecipeEntityLinks(allEntities: CatalogEntity[]): void {
+  const ingredientTargetsByName = new Map<string, CatalogEntity>();
+  for (const entity of allEntities) {
+    if (entity.domain === "flora" || entity.domain === "creatures") {
+      if (!ingredientTargetsByName.has(entity.name)) {
+        ingredientTargetsByName.set(entity.name, entity);
+      }
+      if (entity.domain === "flora") {
+        for (const variant of entity.variants) {
+          if (!ingredientTargetsByName.has(variant.name)) {
+            ingredientTargetsByName.set(variant.name, entity);
+          }
+        }
+      }
+    }
+  }
+
+  for (const entity of allEntities) {
+    if (entity.domain !== "recipes") continue;
+    for (const slot of entity.ingredients) {
+      if (slot.kind === "entity" && !slot.ref) {
+        const matched = ingredientTargetsByName.get(slot.label);
+        if (matched) slot.ref = matched.id;
+      } else if (slot.kind === "any-of" && slot.options) {
+        for (const opt of slot.options) {
+          if (opt.kind === "entity" && !opt.ref) {
+            const matched = ingredientTargetsByName.get(opt.label);
+            if (matched) opt.ref = matched.id;
+          }
+        }
+      }
+    }
+  }
 }
 
 function main() {
@@ -132,7 +230,9 @@ function main() {
     allEntities.push(...merged.items);
   }
 
-  // Clean and recreate generated output dirs
+  // Link concrete recipe ingredient labels to flora/creature entity IDs before building relations
+  resolveRecipeEntityLinks(allEntities);
+
   rmSync(PUBLIC_DATA_DIR, { recursive: true, force: true });
   mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
   mkdirSync(GENERATED_DIR, { recursive: true });
@@ -185,8 +285,23 @@ function main() {
   }
 
   const pinyinMap: Record<string, { pinyin: string; initials: string }> = {};
+  const entityLinkById: Record<string, { name: string; path: string; domain: CatalogDomain }> = {};
+  const entityLinkByName: Record<
+    string,
+    { id: string; name: string; path: string; domain: CatalogDomain }
+  > = {};
+
   for (const entry of searchIndex) {
     pinyinMap[entry.id] = { pinyin: entry.pinyin, initials: entry.initials };
+    entityLinkById[entry.id] = { name: entry.name, path: entry.path, domain: entry.domain };
+    if (!entityLinkByName[entry.name]) {
+      entityLinkByName[entry.name] = {
+        id: entry.id,
+        name: entry.name,
+        path: entry.path,
+        domain: entry.domain,
+      };
+    }
   }
 
   const buildHash = createHash("sha256")
@@ -202,10 +317,23 @@ function main() {
     .slice(0, 12);
 
   const recipes = (byDomain.get("recipes") ?? []) as RecipeEntity[];
+  const creatures = (byDomain.get("creatures") ?? []) as CreatureEntity[];
+  const flora = (byDomain.get("flora") ?? []) as FloraEntity[];
+  const neighbors = (byDomain.get("neighbors") ?? []) as NeighborEntity[];
+  const explore = (byDomain.get("explore") ?? []) as ExploreEntity[];
 
   const manifestTs = `// Generated by scripts/build-catalog.ts — do not edit manually.
 import type { CatalogDomain } from "../../shared/routes";
-import type { EntityRelations, IngredientTag, RecipeEntity, SearchIndexEntry } from "../../shared/catalog/schema";
+import type {
+  CreatureEntity,
+  EntityRelations,
+  ExploreEntity,
+  FloraEntity,
+  IngredientTag,
+  NeighborEntity,
+  RecipeEntity,
+  SearchIndexEntry,
+} from "../../shared/catalog/schema";
 
 export const catalogBuildHash = ${JSON.stringify(buildHash)} as const;
 
@@ -231,9 +359,19 @@ export const mediaUrlById: Readonly<Record<string, string>> = ${JSON.stringify(m
 
 export const legacyIdMap: Readonly<Record<string, string>> = ${JSON.stringify(legacyIdMap, null, 2)};
 
-export const recipePinyinMap: Readonly<Record<string, { pinyin: string; initials: string }>> = ${JSON.stringify(pinyinMap, null, 2)};
+export const entityPinyinMap: Readonly<Record<string, { pinyin: string; initials: string }>> = ${JSON.stringify(pinyinMap, null, 2)};
+
+export const recipePinyinMap = entityPinyinMap;
+
+export const entityLinkById: Readonly<Record<string, { name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkById, null, 2)};
+
+export const entityLinkByName: Readonly<Record<string, { id: string; name: string; path: string; domain: CatalogDomain }>> = ${JSON.stringify(entityLinkByName, null, 2)};
 
 export const ssrRecipes: readonly RecipeEntity[] = ${JSON.stringify(recipes)};
+export const ssrCreatures: readonly CreatureEntity[] = ${JSON.stringify(creatures)};
+export const ssrFlora: readonly FloraEntity[] = ${JSON.stringify(flora)};
+export const ssrNeighbors: readonly NeighborEntity[] = ${JSON.stringify(neighbors)};
+export const ssrExplore: readonly ExploreEntity[] = ${JSON.stringify(explore)};
 
 export const ssrIngredientTags: readonly IngredientTag[] = ${JSON.stringify(taxonomy.tags)};
 
