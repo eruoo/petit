@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { entityPinyinMap, ssrFlora } from "~/generated/catalog-manifest";
+import { ssrFlora } from "~/generated/catalog-flora";
+import { entityPinyinMap } from "~/generated/catalog-links";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityDetailDrawer from "~/components/catalog/EntityDetailDrawer.vue";

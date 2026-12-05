@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import {
-  catalogIdsByDomain,
-  ssrCreatures,
-  ssrExplore,
-  ssrFlora,
-  ssrNeighbors,
-  ssrRecipes,
-} from "~/generated/catalog-manifest";
+import { catalogIdsByDomain, collectibleExploreIds } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 
@@ -22,40 +15,36 @@ const importText = ref("");
 const feedback = ref<string | null>(null);
 const confirmClear = ref(false);
 
-const lucaIds = computed(() =>
-  ssrExplore.filter((e) => e.exploreCategory === "luca-fruit").map((e) => e.id),
-);
-
 const sections = computed(() => [
   {
     key: "recipes",
     label: "料理菜谱",
     path: "/recipes",
-    ids: ssrRecipes.map((x) => x.id),
+    ids: [...(catalogIdsByDomain.recipes ?? [])],
   },
   {
     key: "creatures",
     label: "生物图鉴",
     path: "/creatures",
-    ids: ssrCreatures.map((x) => x.id),
+    ids: [...(catalogIdsByDomain.creatures ?? [])],
   },
   {
     key: "flora",
     label: "种植与采集",
     path: "/flora",
-    ids: ssrFlora.map((x) => x.id),
+    ids: [...(catalogIdsByDomain.flora ?? [])],
   },
   {
     key: "neighbors",
     label: "友邻居民",
     path: "/neighbors",
-    ids: ssrNeighbors.map((x) => x.id),
+    ids: [...(catalogIdsByDomain.neighbors ?? [])],
   },
   {
     key: "explore",
     label: "露卡果实",
     path: "/explore",
-    ids: lucaIds.value,
+    ids: [...collectibleExploreIds],
   },
   {
     key: "furniture",

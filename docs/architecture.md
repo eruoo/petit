@@ -18,7 +18,9 @@ Petit 是面向《星布谷地》（Petit Planet）2026 年公测版本的非官
        ├──► public/data/<domain>.<hash8>.json      (带内容哈希，防发版缓存撕裂，不入仓)
        ├──► public/data/search-index.<hash8>.json  (含拼音与首字母，全局搜索使用)
        ├──► public/data/relations.<hash8>.json     (双向关联图谱)
-       ├──► app/generated/catalog-manifest.ts      (前端类型化清单与 SSR 首屏数据)
+       ├──► app/generated/catalog-manifest.ts      (轻量全局元数据、分片哈希与筛选项)
+       ├──► app/generated/catalog-<domain>.ts      (按栏目拆分的独立模块，避免单 chunk 膨胀)
+       ├──► app/generated/catalog-relations.ts     (仅服务端 SSG 按页读取，不打入客户端包)
        └──► shared/catalog/generated-routes.ts     (静态详情页预渲染与 sitemap 清单)
        ▼
   [Nuxt 4 SSG]  ──► .output/public  ──► Cloudflare Workers Static Assets

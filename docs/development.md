@@ -28,19 +28,20 @@ pnpm install
 
 ## 常用命令
 
-| 命令               | 用途                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------ |
-| `pnpm dev`         | 先生成编译期数据分片与清单，再启动 Nuxt 开发服务（默认 `http://localhost:3000`）。         |
-| `pnpm data:ingest` | 离线同步外部社区源（`xbgdwiki.com`），更新 `data/canonical/`、`data/ids/` 与 WebP 图标。   |
-| `pnpm data:build`  | 纯离线合并底表与补丁，生成带内容哈希的 `public/data/`、`app/generated/` 与预渲染路由清单。 |
-| `pnpm data:diff`   | 输出各领域覆盖率、图标覆盖、版本核验统计与补丁状态报告。                                   |
-| `pnpm data:check`  | 校验所有底表 Zod schema、ID 唯一性、三方补丁冲突、孤儿补丁、食材标签引用与媒体文件哈希。   |
-| `pnpm check`       | 依次执行 `data:check`、`data:build`、`lint`、`format:check`、`typecheck` 与 `test`。       |
-| `pnpm test`        | 运行 Vitest 单元测试。                                                                     |
-| `pnpm test:e2e`    | 构建静态站点后运行 Chromium 端到端测试。                                                   |
-| `pnpm build`       | 执行 `data:build`、`nuxt generate --preset static` 与 `cf-wrangler build`。                |
-| `pnpm preview`     | 通过 `cf-wrangler dev` 本地预览静态构建产物（默认端口 8787）。                             |
-| `pnpm deploy`      | 重新构建并通过 `cf deploy --prebuilt` 发布到 Cloudflare。                                  |
+| 命令                   | 用途                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------ |
+| `pnpm dev`             | 先生成编译期数据分片与清单，再启动 Nuxt 开发服务（默认 `http://localhost:3000`）。         |
+| `pnpm data:ingest`     | 离线同步外部社区源（`xbgdwiki.com`），更新 `data/canonical/`、`data/ids/` 与 WebP 图标。   |
+| `pnpm data:build`      | 纯离线合并底表与补丁，生成带内容哈希的 `public/data/`、`app/generated/` 与预渲染路由清单。 |
+| `pnpm data:diff`       | 输出各领域覆盖率、跨图鉴反查覆盖、三测归档对比与补丁状态报告。                             |
+| `pnpm data:crosscheck` | 可选只读核对次级公开站（`petitplanetdb.wiki`）的公测兑换码与友邻名单差异（支持缓存回退）。 |
+| `pnpm data:check`      | 校验所有底表 Zod schema、ID 唯一性、三方补丁冲突、孤儿补丁、食材标签引用与媒体文件哈希。   |
+| `pnpm check`           | 依次执行 `data:check`、`data:build`、`lint`、`format:check`、`typecheck` 与 `test`。       |
+| `pnpm test`            | 运行 Vitest 单元测试。                                                                     |
+| `pnpm test:e2e`        | 构建静态站点后运行 Chromium 端到端测试。                                                   |
+| `pnpm build`           | 执行 `data:build`、`nuxt generate --preset static` 与 `cf-wrangler build`。                |
+| `pnpm preview`         | 通过 `cf-wrangler dev` 本地预览静态构建产物（默认端口 8787）。                             |
+| `pnpm deploy`          | 重新构建并通过 `cf deploy --prebuilt` 发布到 Cloudflare。                                  |
 
 `scripts/*.ts` 直接使用 Node.js 原生 TypeScript 支持运行，不引入额外 TS 运行器。
 

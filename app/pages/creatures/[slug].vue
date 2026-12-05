@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { ssrCreatures } from "~/generated/catalog-manifest";
+import { ssrCreatures } from "~/generated/catalog-creatures";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import CreatureDetailBody from "~/components/catalog/CreatureDetailBody.vue";
 import { creatureSubCategoryLabels } from "#shared/catalog/search";

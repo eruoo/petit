@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { ssrRecipes } from "~/generated/catalog-manifest";
+import { ssrRecipes } from "~/generated/catalog-recipes";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import RecipeDetailBody from "~/components/catalog/RecipeDetailBody.vue";
 
