@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { ssrExplore } from "~/generated/catalog-manifest";
+import { ssrExplore } from "~/generated/catalog-explore";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityIcon from "~/components/catalog/EntityIcon.vue";

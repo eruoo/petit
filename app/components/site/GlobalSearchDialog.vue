@@ -9,7 +9,6 @@ import {
   DialogRoot,
   DialogTitle,
 } from "reka-ui";
-import { ssrSearchIndex } from "~/generated/catalog-manifest";
 import { useCatalogShards } from "~/composables/useCatalogShards";
 import EntityIcon from "../catalog/EntityIcon.vue";
 import { filterSearchIndex } from "#shared/catalog/search";
@@ -20,13 +19,17 @@ const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
 const inputRef = ref<HTMLInputElement | null>(null);
 const { searchIndexItems, loadSearchIndexShard } = useCatalogShards();
-const entries = computed<readonly SearchIndexEntry[]>(
-  () => searchIndexItems.value ?? ssrSearchIndex,
-);
+const loadingIndex = ref(false);
+const entries = computed<readonly SearchIndexEntry[]>(() => searchIndexItems.value ?? []);
 
 watch(open, async (isOpen) => {
   if (isOpen) {
-    void loadSearchIndexShard();
+    if (!searchIndexItems.value) {
+      loadingIndex.value = true;
+      void loadSearchIndexShard().finally(() => {
+        loadingIndex.value = false;
+      });
+    }
     await nextTick();
     inputRef.value?.focus();
   } else {
@@ -84,7 +87,8 @@ function selectEntry(entry: SearchIndexEntry) {
           </DialogClose>
         </div>
         <div class="search-results">
-          <p v-if="results.length === 0" class="empty-tip">
+          <p v-if="loadingIndex && entries.length === 0" class="empty-tip">正在加载全站检索索引…</p>
+          <p v-else-if="results.length === 0" class="empty-tip">
             没有找到匹配的条目，试试更换关键词或拼音。
           </p>
           <ul v-else class="result-list">

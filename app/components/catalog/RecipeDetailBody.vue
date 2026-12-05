@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { entityLinkById, entityLinkByName, ssrIngredientTags } from "~/generated/catalog-manifest";
+import { entityLinkById, entityLinkByName } from "~/generated/catalog-links";
+import { ssrIngredientTags } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import EntityIcon from "./EntityIcon.vue";
 import EntityRelationsSection from "./EntityRelationsSection.vue";

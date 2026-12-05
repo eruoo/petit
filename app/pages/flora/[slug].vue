@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { ssrFlora } from "~/generated/catalog-manifest";
+import { ssrFlora } from "~/generated/catalog-flora";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import FloraDetailBody from "~/components/catalog/FloraDetailBody.vue";
 import { floraSubCategoryLabels } from "#shared/catalog/search";

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { recipePinyinMap, ssrRecipes } from "~/generated/catalog-manifest";
+import { recipePinyinMap } from "~/generated/catalog-links";
+import { ssrRecipes } from "~/generated/catalog-recipes";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import EntityDetailDrawer from "~/components/catalog/EntityDetailDrawer.vue";

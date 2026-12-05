@@ -5,8 +5,8 @@ import {
   catalogIdsByDomain,
   catalogShards,
   outfitFacets,
-  ssrOutfitsPreview,
 } from "~/generated/catalog-manifest";
+import { ssrOutfitsPreview } from "~/generated/catalog-previews";
 import { useCatalogShards } from "~/composables/useCatalogShards";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";

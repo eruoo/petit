@@ -40,13 +40,13 @@ try {
 <body>
   <main>
     <div class="copy">
-      <p class="eyebrow">非官方资料站</p>
+      <p class="eyebrow">非官方公测资料站</p>
       <h1>${siteMetadata.name}<span class="dot">.</span></h1>
-      <h2>星布谷地资料手册</h2>
-      <p class="description">目前提供菜谱速查<br>按菜名、食材、词条与烹饪方式查找配方</p>
+      <h2>星布谷地公测资料手册</h2>
+      <p class="description">料理 · 生物 · 植采 · 友邻 · 探索 · 家具 · 服饰<br>全站拼音检索、跨图鉴反查与本地收集追踪</p>
     </div>
     <img src="data:image/svg+xml;base64,${artwork.toString("base64")}" alt="">
-    <p class="note">查阅配方，从这里开始。</p>
+    <p class="note">纯静态构建 · 零登录本机进度备份</p>
   </main>
 </body>
 </html>`);

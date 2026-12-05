@@ -14,6 +14,7 @@
     "data:ingest": "node scripts/ingest-xbgdwiki.ts",
     "data:build": "node scripts/build-catalog.ts",
     "data:diff": "node scripts/diff-catalog.ts",
+    "data:crosscheck": "node scripts/crosscheck-sources.ts",
     "data:check": "node scripts/check-catalog.ts",
     "lint": "oxlint --deny-warnings .",
     "lint:fix": "oxlint --deny-warnings --fix .",

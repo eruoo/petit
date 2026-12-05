@@ -1,14 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Locator } from "@playwright/test";
-import { getDomainRoute } from "../../shared/routes.ts";
+import { catalogDomains } from "../../shared/routes.ts";
 import { aboutPageMetadata, siteMetadata } from "../../shared/site.ts";
 
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL?.trim() ?? siteMetadata.origin;
 const siteOrigin = siteUrl ? new URL(siteUrl).origin : undefined;
 const imageUrl = siteOrigin ? `${siteOrigin}/og-image.png` : undefined;
-const recipesRoute = getDomainRoute("recipes");
-const furnitureRoute = getDomainRoute("furniture");
-const outfitsRoute = getDomainRoute("outfits");
 
 async function expectOptionalAttribute(
   locator: Locator,
@@ -28,33 +25,27 @@ for (const { path, title, description } of [
     title: siteMetadata.title,
     description: siteMetadata.description,
   },
-  {
-    path: "/recipes",
-    title: recipesRoute.seoTitle,
-    description: recipesRoute.seoDescription,
-  },
-  {
-    path: "/furniture",
-    title: furnitureRoute.seoTitle,
-    description: furnitureRoute.seoDescription,
-  },
-  {
-    path: "/outfits",
-    title: outfitsRoute.seoTitle,
-    description: outfitsRoute.seoDescription,
-  },
+  ...catalogDomains
+    .filter((d) => d.status === "active")
+    .map((d) => ({
+      path: d.path,
+      title: d.seoTitle,
+      description: d.seoDescription,
+    })),
   {
     path: "/about",
     title: aboutPageMetadata.title,
     description: aboutPageMetadata.description,
   },
 ]) {
-  test(`${path} 的静态 HTML 为无脚本抓取提供完整分享元数据`, async ({ browser }) => {
+  test(`${path} 的静态 HTML 为无脚本抓取提供完整分享元数据与语义地标`, async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     try {
       const page = await context.newPage();
       await page.goto(path);
       await expect(page).toHaveTitle(title);
+      await expect(page.locator("main#main-content")).toHaveCount(1);
+      await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
         "content",
         description,

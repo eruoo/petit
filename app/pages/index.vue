@@ -3,11 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import {
   catalogCounts,
   catalogIdsByDomain,
-  ssrCreatures,
-  ssrExplore,
-  ssrFlora,
-  ssrNeighbors,
-  ssrRecipes,
+  collectibleExploreIds,
 } from "~/generated/catalog-manifest";
 import { useChecklist } from "~/composables/useChecklist";
 import { useSiteSeo } from "~/composables/useSiteSeo";
@@ -23,11 +19,11 @@ const checklist = useChecklist();
 const searchOpen = ref(false);
 
 const collectibleIds = computed(() => [
-  ...ssrRecipes.map((r) => r.id),
-  ...ssrCreatures.map((c) => c.id),
-  ...ssrFlora.map((f) => f.id),
-  ...ssrNeighbors.map((n) => n.id),
-  ...ssrExplore.filter((e) => e.exploreCategory === "luca-fruit").map((e) => e.id),
+  ...(catalogIdsByDomain.recipes ?? []),
+  ...(catalogIdsByDomain.creatures ?? []),
+  ...(catalogIdsByDomain.flora ?? []),
+  ...(catalogIdsByDomain.neighbors ?? []),
+  ...collectibleExploreIds,
   ...(catalogIdsByDomain.furniture ?? []),
   ...(catalogIdsByDomain.outfits ?? []),
 ]);

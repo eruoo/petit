@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { ssrNeighbors } from "~/generated/catalog-manifest";
+import { ssrNeighbors } from "~/generated/catalog-neighbors";
 import { useSiteSeo } from "~/composables/useSiteSeo";
 import NeighborDetailBody from "~/components/catalog/NeighborDetailBody.vue";
 

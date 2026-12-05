@@ -1,5 +1,6 @@
 import { ref, shallowRef } from "vue";
-import { catalogShards, entityPinyinMap } from "~/generated/catalog-manifest";
+import { catalogShards } from "~/generated/catalog-manifest";
+import { entityPinyinMap } from "~/generated/catalog-links";
 import type {
   EntityRelations,
   FurnitureEntity,
