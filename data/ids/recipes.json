@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "domain": "recipes",
+  "entries": [
+    {
+      "id": "recipe:he-xu-hua-guo-cha",
+      "slug": "he-xu-hua-guo-cha",
+      "sourceKey": "和煦花果茶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:tian-gua-hua-cha",
+      "slug": "tian-gua-hua-cha",
+      "sourceKey": "甜瓜花茶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:fu-yu-gua-guo-cha",
+      "slug": "fu-yu-gua-guo-cha",
+      "sourceKey": "馥郁瓜果茶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:shi-yu-tang",
+      "slug": "shi-yu-tang",
+      "sourceKey": "时鱼汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zheng-hai-xian",
+      "slug": "zheng-hai-xian",
+      "sourceKey": "蒸海鲜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:chao-xian-shu",
+      "slug": "chao-xian-shu",
+      "sourceKey": "炒鲜蔬",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:gu-wu-zhou",
+      "slug": "gu-wu-zhou",
+      "sourceKey": "谷物粥",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-xian-feng-long-xia-guo",
+      "slug": "meng-huan-xian-feng-long-xia-guo",
+      "sourceKey": "梦幻鲜风龙虾锅",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:fan-qie-long-xia-tang",
+      "slug": "fan-qie-long-xia-tang",
+      "sourceKey": "番茄龙虾汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:guo-shu-sha-la",
+      "slug": "guo-shu-sha-la",
+      "sourceKey": "果蔬沙拉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xiang-ye-zhou",
+      "slug": "xiang-ye-zhou",
+      "sourceKey": "乡野粥",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:wo-yu-da-shou-juan",
+      "slug": "wo-yu-da-shou-juan",
+      "sourceKey": "握鱼大手卷",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:chao-xie-bei",
+      "slug": "chao-xie-bei",
+      "sourceKey": "炒蟹贝",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:liang-zai-yu-xia-tang",
+      "slug": "liang-zai-yu-xia-tang",
+      "sourceKey": "靓仔鱼虾汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-hai-an-xia-yu-yan",
+      "slug": "meng-huan-hai-an-xia-yu-yan",
+      "sourceKey": "梦幻海岸虾鱼筵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:shi-bei-zhou",
+      "slug": "shi-bei-zhou",
+      "sourceKey": "拾贝粥",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:ci-guo-hai-dan-zheng-dan",
+      "slug": "ci-guo-hai-dan-zheng-dan",
+      "sourceKey": "刺锅海胆蒸蛋",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jun-gu-xian-yu-geng",
+      "slug": "jun-gu-xian-yu-geng",
+      "sourceKey": "菌菇鲜鱼羹",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hai-xian-zhou",
+      "slug": "hai-xian-zhou",
+      "sourceKey": "海鲜粥",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:man-man-da-hui-cai",
+      "slug": "man-man-da-hui-cai",
+      "sourceKey": "满满大烩菜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:duo-guo-liu-cai-lao-fan",
+      "slug": "duo-guo-liu-cai-lao-fan",
+      "sourceKey": "多果流彩捞饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jing-cai-zheng-yu-fan",
+      "slug": "jing-cai-zheng-yu-fan",
+      "sourceKey": "晶彩蒸鱼饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:tang-zhi-fan-qie-yu",
+      "slug": "tang-zhi-fan-qie-yu",
+      "sourceKey": "汤汁番茄鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-jin-xiu-xiang-shu-yan",
+      "slug": "meng-huan-jin-xiu-xiang-shu-yan",
+      "sourceKey": "梦幻锦绣香蔬宴",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hua-xiang-mi-gua-pai",
+      "slug": "hua-xiang-mi-gua-pai",
+      "sourceKey": "花香蜜瓜派",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:guo-xiang-yu-hu",
+      "slug": "guo-xiang-yu-hu",
+      "sourceKey": "果香鱼壶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-shuang-se-sheng-yu-yan",
+      "slug": "meng-huan-shuang-se-sheng-yu-yan",
+      "sourceKey": "梦幻双色升鱼筵",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-hai-bei-hai-xian-hui",
+      "slug": "meng-huan-hai-bei-hai-xian-hui",
+      "sourceKey": "梦幻海贝海鲜烩",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xian-du-yu-tang",
+      "slug": "xian-du-yu-tang",
+      "sourceKey": "鲜笃鱼汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:guo-guo-xia-zha-yu",
+      "slug": "guo-guo-xia-zha-yu",
+      "sourceKey": "裹裹虾炸鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhen-xie-yan-du-xian",
+      "slug": "zhen-xie-yan-du-xian",
+      "sourceKey": "珍蟹腌笃鲜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-san-xian-guo-hai-yu",
+      "slug": "meng-huan-san-xian-guo-hai-yu",
+      "sourceKey": "梦幻三仙过海鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhu-xiang-ping-guo-bing",
+      "slug": "zhu-xiang-ping-guo-bing",
+      "sourceKey": "竹香苹果冰",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:du-jiao-xian-mi-mian-bao",
+      "slug": "du-jiao-xian-mi-mian-bao",
+      "sourceKey": "独角仙米面包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hong-zha-da-gu-rou",
+      "slug": "hong-zha-da-gu-rou",
+      "sourceKey": "轰炸大菇肉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:dong-chong-xia-cao-bao",
+      "slug": "dong-chong-xia-cao-bao",
+      "sourceKey": "冬虫夏草煲",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:liu-li-shui-guo-pai",
+      "slug": "liu-li-shui-guo-pai",
+      "sourceKey": "琉璃水果派",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:fan-sun-hong-song-tang",
+      "slug": "fan-sun-hong-song-tang",
+      "sourceKey": "番笋红宋汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:wai-po-cai-fan",
+      "slug": "wai-po-cai-fan",
+      "sourceKey": "外婆菜饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-yu-xian-shou-si",
+      "slug": "meng-huan-yu-xian-shou-si",
+      "sourceKey": "梦幻鱼鲜寿司",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhen-xi-shi-jin-sha-guo",
+      "slug": "zhen-xi-shi-jin-sha-guo",
+      "sourceKey": "珍稀什锦砂锅",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jun-gu-tang",
+      "slug": "jun-gu-tang",
+      "sourceKey": "菌菇汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jia-chang-shi-jin-sha-guo",
+      "slug": "jia-chang-shi-jin-sha-guo",
+      "sourceKey": "家常什锦砂锅",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-shi-jin-sha-guo",
+      "slug": "meng-huan-shi-jin-sha-guo",
+      "sourceKey": "梦幻什锦砂锅",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:ka-la-hong-zhi-dun-rou",
+      "slug": "ka-la-hong-zhi-dun-rou",
+      "sourceKey": "卡拉红汁炖肉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:tian-bing-guo-cha",
+      "slug": "tian-bing-guo-cha",
+      "sourceKey": "甜饼果茶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:di-san-xian",
+      "slug": "di-san-xian",
+      "sourceKey": "地三鲜",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hai-dan-long-xia-tang",
+      "slug": "hai-dan-long-xia-tang",
+      "sourceKey": "海胆龙虾汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hu-luo-bo-dun-rou",
+      "slug": "hu-luo-bo-dun-rou",
+      "sourceKey": "胡萝卜炖肉",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qie-qie-lei-la-fan",
+      "slug": "qie-qie-lei-la-fan",
+      "sourceKey": "茄茄擂辣饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-jin-yu-man-tang-fan",
+      "slug": "meng-huan-jin-yu-man-tang-fan",
+      "sourceKey": "梦幻金玉满堂饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:cheng-xiang-tao-bao",
+      "slug": "cheng-xiang-tao-bao",
+      "sourceKey": "橙香桃包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:ban-lan-tao-bao",
+      "slug": "ban-lan-tao-bao",
+      "sourceKey": "斑斓桃包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:lan-mei-tao-bao",
+      "slug": "lan-mei-tao-bao",
+      "sourceKey": "蓝莓桃包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xuan-lan-guo-zhi",
+      "slug": "xuan-lan-guo-zhi",
+      "sourceKey": "绚烂果汁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:man-xiang-guo-mai-nai",
+      "slug": "man-xiang-guo-mai-nai",
+      "sourceKey": "漫香果麦奶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:tian-tian-mei-mi-niang",
+      "slug": "tian-tian-mei-mi-niang",
+      "sourceKey": "恬恬莓米酿",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qing-shu-guo-zhi",
+      "slug": "qing-shu-guo-zhi",
+      "sourceKey": "青蔬果汁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:mian-mian-mai-nai",
+      "slug": "mian-mian-mai-nai",
+      "sourceKey": "绵绵麦奶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:he-xia-mi-mai-nai",
+      "slug": "he-xia-mi-mai-nai",
+      "sourceKey": "禾夏米麦奶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhen-shu-mai-yin",
+      "slug": "zhen-shu-mai-yin",
+      "sourceKey": "珍蔬麦饮",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:he-xia-guo-mi-niang",
+      "slug": "he-xia-guo-mi-niang",
+      "sourceKey": "禾夏果米酿",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:gan-shu-mi-lao",
+      "slug": "gan-shu-mi-lao",
+      "sourceKey": "甘蔬米酪",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:duo-cai-cui-shu-zhi",
+      "slug": "duo-cai-cui-shu-zhi",
+      "sourceKey": "多彩萃蔬汁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:chao-xi-you-ge",
+      "slug": "chao-xi-you-ge",
+      "sourceKey": "潮汐优格",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-bai-xiang-yi-man-bei",
+      "slug": "meng-huan-bai-xiang-yi-man-bei",
+      "sourceKey": "梦幻百香溢满杯",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:ta-fa-guo-yi-bei",
+      "slug": "ta-fa-guo-yi-bei",
+      "sourceKey": "塔法果一杯",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:guo-su-kao-yu",
+      "slug": "guo-su-kao-yu",
+      "sourceKey": "果酥烤鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhi-yu-kao-xia-bei",
+      "slug": "zhi-yu-kao-xia-bei",
+      "sourceKey": "炙鱼烤虾贝",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:bo-xiang-kao-yu-chuan",
+      "slug": "bo-xiang-kao-yu-chuan",
+      "sourceKey": "菠香烤鱼串",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:fan-qie-zha-yu-pi-sa",
+      "slug": "fan-qie-zha-yu-pi-sa",
+      "sourceKey": "番茄炸鱼披萨",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:yu-xiang-ju-fan",
+      "slug": "yu-xiang-ju-fan",
+      "sourceKey": "鱼香焗饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:shu-feng-kao-yu",
+      "slug": "shu-feng-kao-yu",
+      "sourceKey": "蔬风烤鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:shui-guo-kao-xia-pin-pan",
+      "slug": "shui-guo-kao-xia-pin-pan",
+      "sourceKey": "水果烤虾拼盘",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hai-an-feng-qing-kao-chuan",
+      "slug": "hai-an-feng-qing-kao-chuan",
+      "sourceKey": "海岸风情烤串",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:mei-wei-hai-feng-pi-sa",
+      "slug": "mei-wei-hai-feng-pi-sa",
+      "sourceKey": "美味海风披萨",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hai-hui-ju-fan",
+      "slug": "hai-hui-ju-fan",
+      "sourceKey": "海烩焗饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-qi-ji-suan-long-xia",
+      "slug": "meng-huan-qi-ji-suan-long-xia",
+      "sourceKey": "梦幻奇迹蒜龙虾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:chi-zhi-duo-guo-kao-chuan",
+      "slug": "chi-zhi-duo-guo-kao-chuan",
+      "sourceKey": "炽汁多果烤串",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:cao-mei-nai-dan-gao",
+      "slug": "cao-mei-nai-dan-gao",
+      "sourceKey": "草莓奶蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:san-se-guo-mi-gao",
+      "slug": "san-se-guo-mi-gao",
+      "sourceKey": "三色果米糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:mo-gu-guo-shu-kao-chuan",
+      "slug": "mo-gu-guo-shu-kao-chuan",
+      "sourceKey": "蘑菇果蔬烤串",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:mai-hong-dan-gao",
+      "slug": "mai-hong-dan-gao",
+      "sourceKey": "麦烘蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xiang-mi-gao",
+      "slug": "xiang-mi-gao",
+      "sourceKey": "香米糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:tian-yuan-shu-hui-pi-sa",
+      "slug": "tian-yuan-shu-hui-pi-sa",
+      "sourceKey": "田园蔬荟披萨",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:kao-mi-bu-ding",
+      "slug": "kao-mi-bu-ding",
+      "sourceKey": "烤米布丁",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:san-se-shu-ju-fan",
+      "slug": "san-se-shu-ju-fan",
+      "sourceKey": "三色蔬焗饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:shi-shu-shao-kao-pai-dui",
+      "slug": "shi-shu-shao-kao-pai-dui",
+      "sourceKey": "时蔬烧烤派对",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:lu-ying-fang-bian-kao-yu",
+      "slug": "lu-ying-fang-bian-kao-yu",
+      "sourceKey": "露营方便烤鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:yun-duo-xiao-bing-gan",
+      "slug": "yun-duo-xiao-bing-gan",
+      "sourceKey": "云朵小饼干",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:bai-guo-tian-tian-quan",
+      "slug": "bai-guo-tian-tian-quan",
+      "sourceKey": "百果甜甜圈",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hong-sui-jiang-tao-bao",
+      "slug": "hong-sui-jiang-tao-bao",
+      "sourceKey": "红穗绛桃包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-cao-mei-nai-dan-gao",
+      "slug": "meng-huan-cao-mei-nai-dan-gao",
+      "sourceKey": "梦幻草莓奶蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-xing-mei-man-you-pai",
+      "slug": "meng-huan-xing-mei-man-you-pai",
+      "sourceKey": "梦幻星莓漫游派",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:suan-xiang-liu-xin-nai-mian-bao",
+      "slug": "suan-xiang-liu-xin-nai-mian-bao",
+      "sourceKey": "蒜香流心奶面包",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xian-mei-mu-xue-dan-gao",
+      "slug": "xian-mei-mu-xue-dan-gao",
+      "sourceKey": "鲜莓慕雪蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:yang-guang-bo-bo-dan-gao",
+      "slug": "yang-guang-bo-bo-dan-gao",
+      "sourceKey": "阳光菠菠蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:yuan-xiang-chun-mai-dan-gao",
+      "slug": "yuan-xiang-chun-mai-dan-gao",
+      "sourceKey": "原香醇麦蛋糕",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:yu-shu-da-la-mian",
+      "slug": "yu-shu-da-la-mian",
+      "sourceKey": "鱼蔬大拉面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:hai-xian-da-pu-mian",
+      "slug": "hai-xian-da-pu-mian",
+      "sourceKey": "海鲜大铺面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:la-long-xia-guo-hai",
+      "slug": "la-long-xia-guo-hai",
+      "sourceKey": "辣龙虾过海",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qin-liang-shui-guo-mian",
+      "slug": "qin-liang-shui-guo-mian",
+      "sourceKey": "沁凉水果面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:si-shi-shu-guo-tang",
+      "slug": "si-shi-shu-guo-tang",
+      "sourceKey": "四时蔬果汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:nuan-nuan-yang-tang-mian",
+      "slug": "nuan-nuan-yang-tang-mian",
+      "sourceKey": "暖暖阳汤面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:nian-gao-shu-gu-mian",
+      "slug": "nian-gao-shu-gu-mian",
+      "sourceKey": "年糕蔬菇面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:xiang-shu-xiao-mai-mian",
+      "slug": "xiang-shu-xiao-mai-mian",
+      "sourceKey": "乡蔬小麦面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-fan-qie-tang-zhi-mian",
+      "slug": "meng-huan-fan-qie-tang-zhi-mian",
+      "sourceKey": "梦幻番茄汤汁面",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jia-chang-shi-jin-yin",
+      "slug": "jia-chang-shi-jin-yin",
+      "sourceKey": "家常什锦饮",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhen-xi-shi-jin-yin",
+      "slug": "zhen-xi-shi-jin-yin",
+      "sourceKey": "珍稀什锦饮",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-shi-jin-yin",
+      "slug": "meng-huan-shi-jin-yin",
+      "sourceKey": "梦幻什锦饮",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:jia-chang-shi-jin-shao-kao",
+      "slug": "jia-chang-shi-jin-shao-kao",
+      "sourceKey": "家常什锦烧烤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:zhen-xi-shi-jin-shao-kao",
+      "slug": "zhen-xi-shi-jin-shao-kao",
+      "sourceKey": "珍稀什锦烧烤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:meng-huan-shi-jin-shao-kao",
+      "slug": "meng-huan-shi-jin-shao-kao",
+      "sourceKey": "梦幻什锦烧烤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-da-guo-dun",
+      "slug": "qi-ji-sheng-yan-da-guo-dun",
+      "sourceKey": "奇迹盛宴大锅炖",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-da-kao-chuan",
+      "slug": "qi-ji-sheng-yan-da-kao-chuan",
+      "sourceKey": "奇迹盛宴大烤串",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-feng-nian-fan",
+      "slug": "qi-ji-sheng-yan-feng-nian-fan",
+      "sourceKey": "奇迹盛宴丰年饭",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-ji-huo-chao",
+      "slug": "qi-ji-sheng-yan-ji-huo-chao",
+      "sourceKey": "奇迹盛宴极火炒",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-tian-dian-ta",
+      "slug": "qi-ji-sheng-yan-tian-dian-ta",
+      "sourceKey": "奇迹盛宴甜点塔",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-wa-guan-tang",
+      "slug": "qi-ji-sheng-yan-wa-guan-tang",
+      "sourceKey": "奇迹盛宴瓦罐汤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-zha-chuan-wan",
+      "slug": "qi-ji-sheng-yan-zha-chuan-wan",
+      "sourceKey": "奇迹盛宴炸串碗",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "recipe:qi-ji-sheng-yan-chang-yin-tong",
+      "slug": "qi-ji-sheng-yan-chang-yin-tong",
+      "sourceKey": "奇迹盛宴畅饮桶",
+      "legacyIds": [],
+      "aliases": []
+    }
+  ]
+}
