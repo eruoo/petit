@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { canonicalDomainFileSchema } from "../shared/catalog/schema.ts";
+import { loadMergedDomainCatalog } from "./lib/load-catalog.ts";
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, ".cache", "ingest", "petitplanetdb");
@@ -63,34 +63,44 @@ function main() {
     console.log(`  · ${u.loc} (lastmod: ${u.lastmod})`);
   }
 
-  // 1. Cross-check redeem codes (Global vs CN xbgdwiki canonical)
+  // 1. Cross-check redeem codes (Global active table vs local Global-tagged codes)
   const codesHtml = fetchText("/codes", "codes.html", fromCache);
   if (codesHtml) {
     const text = stripHtml(codesHtml);
-    const globalCodes = [
-      ...new Set(
-        [...text.matchAll(/\b(?:PTPL[A-Z0-9]{4,}|CUPTPL[A-Z0-9]{4,}|[A-Z0-9]{12})\b/gu)]
-          .map((m) => m[0]!)
-          .filter((c) => /[A-Z]/u.test(c) && /\d/u.test(c)),
-      ),
-    ];
+    const startIdx = text.indexOf("Code &amp; Status");
+    const endIdx = text.indexOf("Expired Codes Archive");
+    if (startIdx === -1 || endIdx <= startIdx) {
+      console.log("- Redeem codes: 未识别有效码表边界，跳过比对。");
+    } else {
+      const activeSection = text.slice(startIdx, endIdx);
+      const globalCodes = [
+        ...new Set(
+          [...activeSection.matchAll(/\b(?:PTPL[A-Z0-9]{4,}|CUPTPL[A-Z0-9]{4,}|[A-Z0-9]{12})\b/gu)]
+            .map((m) => m[0]!)
+            .filter((c) => /[A-Z]/u.test(c) && /\d/u.test(c)),
+        ),
+      ];
 
-    const exploreFile = canonicalDomainFileSchema.parse(
-      JSON.parse(readFileSync(path.join(ROOT, "data", "canonical", "explore.json"), "utf8")),
-    );
-    const localCodes = new Set(
-      exploreFile.items
-        .filter((i) => i.domain === "explore" && i.exploreCategory === "redeem-code" && i.code)
-        .map((i) => (i.domain === "explore" ? (i.code ?? "") : "")),
-    );
+      const exploreMerged = loadMergedDomainCatalog(ROOT, "explore");
+      const allLocalCodes = (exploreMerged?.items ?? []).filter(
+        (i) => i.domain === "explore" && i.exploreCategory === "redeem-code" && i.code,
+      );
+      const localGlobalCodes = new Set(
+        allLocalCodes
+          .filter((i) => i.tags.includes("国际服"))
+          .map((i) => (i.domain === "explore" ? (i.code ?? "") : "")),
+      );
 
-    const overlap = globalCodes.filter((c) => localCodes.has(c));
-    const globalOnly = globalCodes.filter((c) => !localCodes.has(c));
-    console.log(
-      `- Redeem codes: local(CN xbgdwiki)=${localCodes.size}, petitplanetdb(Global)=${globalCodes.length}, overlap=${overlap.length}`,
-    );
-    if (globalOnly.length > 0) {
-      console.log(`  · Global-only codes observed: ${globalOnly.slice(0, 12).join(", ")}`);
+      const overlap = globalCodes.filter((c) => localGlobalCodes.has(c));
+      const globalOnly = globalCodes.filter((c) => !localGlobalCodes.has(c));
+      console.log(
+        `- Redeem codes: localTotal=${allLocalCodes.length} (localGlobal=${localGlobalCodes.size}), petitplanetdb(Active Global)=${globalCodes.length}, overlap=${overlap.length}`,
+      );
+      if (globalOnly.length > 0) {
+        console.log(
+          `  · Active Global codes not yet in local catalog: ${globalOnly.slice(0, 12).join(", ")}`,
+        );
+      }
     }
   }
 
@@ -100,9 +110,7 @@ function main() {
     const text = stripHtml(neighborsHtml);
     const launchMatch = text.match(/Dec 4 Launch\s*\((\d+)\)/u);
     const snowfallMatch = text.match(/Dec 11 Snowfall\s*\((\d+)\)/u);
-    const localNeighbors = canonicalDomainFileSchema.parse(
-      JSON.parse(readFileSync(path.join(ROOT, "data", "canonical", "neighbors.json"), "utf8")),
-    ).items.length;
+    const localNeighbors = loadMergedDomainCatalog(ROOT, "neighbors")?.items.length ?? 0;
     console.log(
       `- Neighbors roster: local=${localNeighbors}, petitplanetdb Dec4Launch=${launchMatch?.[1] ?? "?"}, Dec11Snowfall=${snowfallMatch?.[1] ?? "?"}`,
     );

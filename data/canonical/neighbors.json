@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "neighbors",
-  "generatedAt": "2026-12-05T09:08:29.912Z",
+  "generatedAt": "2026-12-05T16:02:01.213Z",
   "sourceSummary": [
     {
       "site": "xbgdwiki.com",
@@ -9,7 +9,7 @@
       "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
       "revision": "2",
       "updatedAt": "2026-10-10 14:03:20",
-      "retrievedAt": "2026-12-05T09:08:29.912Z"
+      "retrievedAt": "2026-12-05T16:02:01.213Z"
     },
     {
       "site": "xbgdwiki.com",
@@ -17,7 +17,7 @@
       "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
       "revision": "2",
       "updatedAt": "2026-12-04 12:51:35",
-      "retrievedAt": "2026-12-05T09:08:29.912Z"
+      "retrievedAt": "2026-12-05T16:02:01.213Z"
     }
   ],
   "items": [
@@ -44,7 +44,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -52,7 +52,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -97,7 +97,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -105,7 +105,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -137,7 +137,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-71922a0ca310",
       "description": "没有人知道我是谁，从哪里来，于是她们照顾了我……给我起名，幻雪。",
       "acquisition": "星海相遇 · 微光小星球",
       "tags": ["沐雪季", "友邻"],
@@ -150,7 +150,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -158,7 +158,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -203,7 +203,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -211,7 +211,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -243,7 +243,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-3cd7871bd556",
       "description": "初次见面，我是伊佐奇，请多指教——",
       "acquisition": "星海相遇 · 山野小星球",
       "tags": ["沐雪季", "友邻"],
@@ -256,7 +256,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -264,7 +264,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -309,7 +309,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -317,7 +317,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -349,7 +349,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-4f30e697866f",
       "description": "这是多杰朗学制帽的第五年。他在窗口，严肃地观察手上两朵帽花。",
       "acquisition": "星海相遇 · 云霞小星球",
       "tags": ["沐雪季", "友邻"],
@@ -362,7 +362,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -370,7 +370,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -415,7 +415,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -423,7 +423,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -461,7 +461,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-827dbdeaebcf",
       "description": "啵！初次见面，要自我介绍。你好，我叫纳蕾娜。",
       "acquisition": "星海相遇 · 纳蕾娜的星球",
       "tags": ["沐雪季", "友邻"],
@@ -474,7 +474,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -482,7 +482,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -527,7 +527,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -535,7 +535,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -580,7 +580,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -588,7 +588,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -633,7 +633,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%98%9F%E6%B9%BE",
           "revision": "2",
           "updatedAt": "2026-10-10 14:03:20",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         },
         {
           "site": "xbgdwiki.com",
@@ -641,7 +641,7 @@
           "url": "https://xbgdwiki.com/p/%E5%8F%8B%E9%82%BB%E9%80%9F%E6%9F%A5%E8%A1%A8",
           "revision": "2",
           "updatedAt": "2026-12-04 12:51:35",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {

@@ -98,6 +98,15 @@ test("规范地址返回 200，尾斜杠与 HTML 别名统一重定向", async (
     expect(redirect.status()).toBe(307);
     expect(redirect.headers().location).toBe(`${path}?utm_source=seo-check`);
   }
+
+  for (const [legacyPath, targetPath] of [
+    ["/creatures/you-du", "/creatures/hu-ban-die"],
+    ["/creatures/hong-gui", "/creatures/hong-gui-2"],
+  ] as const) {
+    const migrated = await request.get(legacyPath, { maxRedirects: 0 });
+    expect(migrated.status()).toBe(301);
+    expect(migrated.headers().location).toBe(targetPath);
+  }
 });
 
 test("分享图、robots 与 sitemap 收录规范入口与静态详情页", async ({ request, page }) => {

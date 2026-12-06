@@ -106,7 +106,11 @@ async function copyCode(code: string) {
           :class="{ 'is-highlighted': highlightedSlug === item.slug }"
         >
           <div class="code-top">
-            <code class="code-value">{{ item.code }}</code>
+            <div class="code-head">
+              <code class="code-value">{{ item.code }}</code>
+              <span v-if="item.tags.includes('国际服')" class="sub-chip">国际服</span>
+              <span v-else class="sub-chip">国服</span>
+            </div>
             <button type="button" class="copy-btn" @click="item.code && copyCode(item.code)">
               <template v-if="copyStatus?.code === item.code">
                 {{ copyStatus.ok ? "已复制" : "请手动复制" }}
@@ -163,9 +167,12 @@ async function copyCode(code: string) {
           class="event-card"
           :class="{ 'is-highlighted': highlightedSlug === ev.slug }"
         >
-          <div>
-            <strong>{{ ev.name }}</strong>
-            <span class="event-dates">{{ ev.startDate ?? "?" }} — {{ ev.endDate ?? "?" }}</span>
+          <div class="event-lead">
+            <EntityIcon v-if="ev.icon" :icon-id="ev.icon" :name="ev.name" size="sm" decorative />
+            <div class="event-info">
+              <strong>{{ ev.name }}</strong>
+              <span class="event-dates">{{ ev.startDate ?? "?" }} — {{ ev.endDate ?? "?" }}</span>
+            </div>
           </div>
           <VersionBadge :status="ev.versionStatus" />
         </article>
@@ -272,6 +279,13 @@ async function copyCode(code: string) {
   justify-content: space-between;
   gap: 0.5rem;
 }
+.code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  min-width: 0;
+}
 .code-value {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 1rem;
@@ -279,6 +293,8 @@ async function copyCode(code: string) {
   color: var(--petit-color-foreground-heading);
 }
 .copy-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0.25rem 0.65rem;
   border-radius: var(--petit-radius-sm);
   border: 1px solid var(--petit-color-border-strong);
@@ -346,7 +362,13 @@ async function copyCode(code: string) {
   border: 1px solid var(--petit-color-border);
   background: var(--petit-color-surface);
 }
-.event-card > div {
+.event-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.event-info {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -382,6 +404,8 @@ async function copyCode(code: string) {
   gap: 0.45rem;
 }
 .sub-chip {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   font-size: 0.72rem;

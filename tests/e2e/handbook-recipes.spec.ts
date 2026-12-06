@@ -68,8 +68,13 @@ test("本地收集勾选跨刷新持久化，全局搜索可跳转至详情页",
 test("移动端 375px 窄屏导航抽屉与两列卡片布局可用", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/recipes");
-  await page.getByRole("button", { name: "打开导航菜单" }).click();
-  await expect(page.getByRole("navigation", { name: "移动端主导航" })).toBeVisible();
+  await expect(async () => {
+    const nav = page.getByRole("navigation", { name: "移动端主导航" });
+    if (!(await nav.isVisible())) {
+      await page.getByRole("button", { name: "打开导航菜单" }).click();
+    }
+    await expect(nav).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 5000 });
   await page.getByRole("button", { name: "关闭导航菜单" }).click();
   await expect(page.getByRole("heading", { name: "料理菜谱" })).toBeVisible();
 });

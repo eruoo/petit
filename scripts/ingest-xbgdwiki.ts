@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { pinyin } from "pinyin-pro";
@@ -28,33 +28,81 @@ import {
   type RecipeEntity,
   type SourceRef,
 } from "../shared/catalog/schema.ts";
-import type { CatalogDomain } from "../shared/routes.ts";
+import { catalogDomains, type CatalogDomain } from "../shared/routes.ts";
+import { loadMergedDomainCatalog } from "./lib/load-catalog.ts";
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, ".cache", "ingest", "xbgdwiki");
+const MEDIA_CACHE_DIR = path.join(ROOT, ".cache", "ingest", "xbgdwiki-media");
 const MIRROR_ASSETS_DIR = path.join(ROOT, ".cache", "ingest", "xbgd-wiki-mirror", "docs", "assets");
 const MEDIA_DIR = path.join(ROOT, "public", "media");
 const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "ingredient-tags.json");
 const MEDIA_MANIFEST_PATH = path.join(ROOT, "data", "media-manifest.json");
 const XBG_BASE = "https://xbgdwiki.com";
 
+const TRAD_TO_SIMP: Record<string, string> = {
+  鮭: "鲑",
+  紅: "红",
+  漿: "浆",
+  鯽: "鲫",
+  鰉: "鳇",
+  鏘: "鳉",
+};
+
+function normalizeMirrorKey(raw: string): string {
+  return raw.trim().replace(/[鮭紅漿鯽鰉鏘]/gu, (ch) => TRAD_TO_SIMP[ch] ?? ch);
+}
+
+/** Verified upstream mirror filename typos/shorthands mapped to canonical names. */
+const FURNITURE_MIRROR_ALIASES: Record<string, string> = {
+  得闲木桶: "得闲水桶",
+  绒绒雪菇菇: "绒绒雪蘑菇",
+  落日原地图架: "落日原图架",
+  新生活绿菱小床: "新生活绿蓑小床",
+  暖雪书箱: "暖雪书籍",
+  深木三角边柜: "深水三角边柜",
+  超市购物篮架: "超市购物篮",
+};
+
+const OUTFIT_MIRROR_ALIASES: Record<string, string> = {
+  露草农服: "露草衣服",
+  向阳上衣: "向上衣",
+  萌草挚友服: "萌芽挚友服",
+  蜂蜜熊卫衣: "蜜蜂熊卫衣",
+  银叶如秋灯笼袴: "银叶如秋灯笼裤",
+  星空贴贴手灯: "星空粘贴手灯",
+  向阳葵花头饰: "向日葵花头饰",
+};
+
+const CREATURE_MIRROR_ALIASES: Record<string, string> = {
+  革修: "革鲹",
+  红斑新岩鲨蟹: "红斑新岩瓷蟹",
+};
+
+const EXPLORE_LUCA_MIRROR_ALIASES: Record<string, string> = {
+  眠角落云: "眼角落云",
+};
+
 function parseNamedTemplates(
   content: string,
   templateName: string,
-): Array<{ head: string; fields: Record<string, string> }> {
-  const results: Array<{ head: string; fields: Record<string, string> }> = [];
+): Array<{ head: string; rawHead: string; fields: Record<string, string> }> {
+  const results: Array<{ head: string; rawHead: string; fields: Record<string, string> }> = [];
   const regex = new RegExp(`\\{\\{${templateName}\\|([\\s\\S]*?)\\}\\}`, "gu");
   let match: RegExpExecArray | null;
   while ((match = regex.exec(content)) !== null) {
     const parts = match[1]!.split("|");
-    const head = parts[0]?.trim().replace(/^'|'$/gu, "") ?? "";
+    const rawPart = parts[0]?.trim() ?? "";
+    const rawHead = rawPart.replace(/^'|'$/gu, "");
+    // Convert balanced leading single-quoted titles like `'云摇晴空'套装池` -> `「云摇晴空」套装池`
+    const head = rawPart.replace(/^'([^']+)'/u, "「$1」").replace(/^'|'$/gu, "");
     if (!head) continue;
     const fields: Record<string, string> = {};
     for (let i = 1; i < parts.length; i++) {
       const eq = parts[i]!.indexOf("=");
       if (eq > 0) fields[parts[i]!.slice(0, eq).trim()] = parts[i]!.slice(eq + 1).trim();
     }
-    results.push({ head, fields });
+    results.push({ head, rawHead, fields });
   }
   return results;
 }
@@ -67,7 +115,7 @@ async function resolveMirrorIcon(
   let mirrorPath: string | undefined;
   for (const key of keys) {
     if (!key) continue;
-    const hit = mirrorFiles.get(key);
+    const hit = mirrorFiles.get(key) ?? mirrorFiles.get(normalizeMirrorKey(key));
     if (hit) {
       mirrorPath = hit;
       break;
@@ -84,33 +132,121 @@ async function resolveMirrorIcon(
   return asset.id;
 }
 
-function curlText(url: string): string {
+let mediaFetchFailures = 0;
+
+async function fetchWithRetry<T>(
+  url: string,
+  readBody: (res: Response) => Promise<T>,
+  attempts = 3,
+  timeoutMs = 15_000,
+): Promise<T> {
   let lastError: unknown;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = 1; attempt <= attempts; attempt++) {
     try {
-      return execFileSync("curl", ["-sSL", "-m", "10", url], {
-        encoding: "utf8",
-        maxBuffer: 25 * 1024 * 1024,
-      });
+      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      return await readBody(res);
     } catch (error) {
       lastError = error;
+      if (attempt < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 400 * attempt));
+      }
     }
   }
   throw new Error(`Failed to fetch ${url}: ${String(lastError)}`);
 }
 
-function curlBuffer(url: string): Buffer {
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+async function fetchText(url: string): Promise<string> {
+  return fetchWithRetry(url, (res) => res.text());
+}
+
+async function fetchCachedMediaBuffer(url: string, offlineMedia = false): Promise<Buffer> {
+  const cacheKey = createHash("sha256").update(url).digest("hex").slice(0, 16);
+  const cachePath = path.join(MEDIA_CACHE_DIR, `${cacheKey}.bin`);
+  if (existsSync(cachePath)) {
+    const cached = readFileSync(cachePath);
     try {
-      return execFileSync("curl", ["-sSL", "-m", "6", url], {
-        maxBuffer: 25 * 1024 * 1024,
-      });
-    } catch (error) {
-      lastError = error;
+      // Full pixel decode catches truncated/corrupt streams that header-only metadata() can miss
+      await sharp(cached).toBuffer();
+      return cached;
+    } catch {
+      // Evict corrupted/truncated cached response so online fetch can recover
+      rmSync(cachePath, { force: true });
+      if (offlineMedia) {
+        throw new Error(`Corrupted cached media evicted in offline mode: ${url}`);
+      }
     }
   }
-  throw new Error(`Failed to download binary ${url}: ${String(lastError)}`);
+  if (offlineMedia) {
+    throw new Error(`Media cache miss in offline mode: ${url}`);
+  }
+  const buf = await fetchWithRetry(
+    url,
+    async (res) => Buffer.from(await res.arrayBuffer()),
+    3,
+    15_000,
+  );
+  // Validate full decodable image BEFORE persisting to local binary cache
+  await sharp(buf).toBuffer();
+  mkdirSync(MEDIA_CACHE_DIR, { recursive: true });
+  writeFileSync(cachePath, buf);
+  return buf;
+}
+
+async function resolveXbgMediaIcon(
+  url: string | undefined,
+  offlineMedia: boolean,
+  mediaManifest: MediaManifest,
+): Promise<string | null> {
+  if (!url) return null;
+  const cacheKey = createHash("sha256").update(url).digest("hex").slice(0, 16);
+  const cachePath = path.join(MEDIA_CACHE_DIR, `${cacheKey}.bin`);
+  if (offlineMedia && !existsSync(cachePath)) return null;
+  try {
+    const rawBuf = await fetchCachedMediaBuffer(url, offlineMedia);
+    const asset = await encodeDeterministicWebp(rawBuf, 256, "xbgdwiki.com", url);
+    mediaManifest.assets[asset.id] = asset;
+    return asset.id;
+  } catch {
+    if (!offlineMedia) mediaFetchFailures++;
+    return null;
+  }
+}
+
+async function prefetchXbgMediaUrls(
+  urls: readonly string[],
+  offlineMedia: boolean,
+  concurrency = 6,
+): Promise<void> {
+  if (offlineMedia) return;
+  const pending = [...new Set(urls)].filter((url) => {
+    const cacheKey = createHash("sha256").update(url).digest("hex").slice(0, 16);
+    return !existsSync(path.join(MEDIA_CACHE_DIR, `${cacheKey}.bin`));
+  });
+  if (pending.length === 0) return;
+
+  let cursor = 0;
+  let okCount = 0;
+  let failCount = 0;
+  async function worker() {
+    while (cursor < pending.length) {
+      const idx = cursor++;
+      const url = pending[idx]!;
+      try {
+        await fetchCachedMediaBuffer(url, false);
+        okCount++;
+      } catch {
+        failCount++;
+        mediaFetchFailures++;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, pending.length) }, () => worker()));
+  console.log(
+    `[ingest:media] prefetched ${okCount}/${pending.length} xbgdwiki /media/ assets${failCount > 0 ? ` (${failCount} failed)` : ""}`,
+  );
 }
 
 interface XbgPageResponse {
@@ -123,13 +259,17 @@ interface XbgPageResponse {
   };
 }
 
-function loadPage(title: string, cacheDir: string, useCacheOnly: boolean): XbgPageResponse {
+async function loadPage(
+  title: string,
+  cacheDir: string,
+  useCacheOnly: boolean,
+): Promise<XbgPageResponse> {
   const cachedFile = path.join(cacheDir, `${title}.json`);
   if (useCacheOnly && existsSync(cachedFile)) {
     return JSON.parse(readFileSync(cachedFile, "utf8")) as XbgPageResponse;
   }
   const url = `${XBG_BASE}/api/pages/${encodeURIComponent(title)}`;
-  const raw = curlText(url);
+  const raw = await fetchText(url);
   const parsed = JSON.parse(raw) as XbgPageResponse;
   if (!parsed?.page?.content) {
     throw new Error(`Invalid xbgdwiki response for page "${title}"`);
@@ -139,13 +279,17 @@ function loadPage(title: string, cacheDir: string, useCacheOnly: boolean): XbgPa
   return parsed;
 }
 
-function loadRenderedHtml(title: string, cacheDir: string, useCacheOnly: boolean): string {
+async function loadRenderedHtml(
+  title: string,
+  cacheDir: string,
+  useCacheOnly: boolean,
+): Promise<string> {
   const cachedFile = path.join(cacheDir, `${title}.html`);
   if (useCacheOnly && existsSync(cachedFile)) {
     return readFileSync(cachedFile, "utf8");
   }
   const url = `${XBG_BASE}/p/${encodeURIComponent(title)}`;
-  const html = curlText(url);
+  const html = await fetchText(url);
   mkdirSync(cacheDir, { recursive: true });
   writeFileSync(cachedFile, html);
   return html;
@@ -196,33 +340,94 @@ interface ParsedItemCard {
   fields: Record<string, string>;
 }
 
-function parseItemTemplates(content: string): ParsedItemCard[] {
+function cleanWikiFieldValue(raw: string): string {
+  return raw
+    .replace(/<!--[\s\S]*?-->/gu, "")
+    .replace(/\{\{颜色\|[^|]+\|([^}]+)\}\}/gu, "$1")
+    .trim();
+}
+
+const ITEM_NAMESPACE_PREFIXES = new Set(["星湾", "数据", "生物"]);
+
+function parseRawItemTemplates(content: string): ParsedItemCard[] {
+  // Strip HTML comments before scanning so commented-out templates or stray braces/pipes cannot break cards
+  const stripped = content.replace(/<!--[\s\S]*?-->/gu, "");
   const items: ParsedItemCard[] = [];
-  const regex = /\{\{物品\|([\s\S]*?)\}\}/gu;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(content)) !== null) {
-    const parts = match[1]!.split("|");
+  let idx = 0;
+  while ((idx = stripped.indexOf("{{物品|", idx)) !== -1) {
+    let depth = 0;
+    let end = -1;
+    for (let i = idx; i < stripped.length - 1; i++) {
+      if (stripped[i] === "{" && stripped[i + 1] === "{") {
+        depth++;
+        i++;
+      } else if (stripped[i] === "}" && stripped[i + 1] === "}") {
+        depth--;
+        i++;
+        if (depth === 0) {
+          end = i + 1;
+          break;
+        }
+      }
+    }
+    if (end === -1) break;
+
+    const inner = stripped.slice(idx + "{{物品|".length, end - 2);
+    const parts: string[] = [];
+    let cur = "";
+    let d = 0;
+    for (let i = 0; i < inner.length; i++) {
+      if (inner[i] === "{" && inner[i + 1] === "{") {
+        d++;
+        cur += "{{";
+        i++;
+      } else if (inner[i] === "}" && inner[i + 1] === "}") {
+        d = Math.max(0, d - 1);
+        cur += "}}";
+        i++;
+      } else if (inner[i] === "|" && d === 0) {
+        parts.push(cur);
+        cur = "";
+      } else {
+        cur += inner[i];
+      }
+    }
+    parts.push(cur);
+
     const positional: string[] = [];
     const fields: Record<string, string> = {};
     for (const part of parts) {
       const eq = part.indexOf("=");
       if (eq > 0 && !part.slice(0, eq).includes("{")) {
-        fields[part.slice(0, eq).trim()] = part.slice(eq + 1).trim();
+        const key = part.slice(0, eq).trim();
+        fields[key] = cleanWikiFieldValue(part.slice(eq + 1));
       } else {
-        const trimmed = part.trim();
-        if (trimmed) positional.push(trimmed);
+        positional.push(part.trim());
       }
     }
     const name = positional[positional.length - 1] ?? "";
-    if (!name) continue;
+    idx = end;
     items.push({ name, fields });
   }
   return items;
 }
 
+function parseItemTemplates(content: string): ParsedItemCard[] {
+  return parseRawItemTemplates(content).filter(
+    (card) => card.name.length > 0 && !ITEM_NAMESPACE_PREFIXES.has(card.name),
+  );
+}
+
 function buildMirrorFileIndex(dir: string): Map<string, string> {
   const index = new Map<string, string>();
   if (!existsSync(dir)) return index;
+
+  function addKey(key: string, full: string) {
+    if (!key) return;
+    if (!index.has(key)) index.set(key, full);
+    const normalized = normalizeMirrorKey(key);
+    if (normalized && !index.has(normalized)) index.set(normalized, full);
+  }
 
   function walk(current: string) {
     for (const entry of readdirSync(current, { withFileTypes: true })) {
@@ -232,10 +437,10 @@ function buildMirrorFileIndex(dir: string): Map<string, string> {
       } else if (entry.name.endsWith(".png") || entry.name.endsWith(".jpg")) {
         const stem = entry.name.replace(/\.(png|jpg)$/u, "");
         index.set(stem, full);
+        const normalizedStem = normalizeMirrorKey(stem);
+        if (normalizedStem && !index.has(normalizedStem)) index.set(normalizedStem, full);
         const strippedPrefix = stem.replace(/^(头像_|图标_|\d+_)/u, "");
-        if (strippedPrefix && !index.has(strippedPrefix)) {
-          index.set(strippedPrefix, full);
-        }
+        addKey(strippedPrefix, full);
       }
     }
   }
@@ -633,14 +838,97 @@ function loadLegacyArchiveDishImages(): Map<string, { gitRefPath: string; source
   return result;
 }
 
-function parseXbgHtmlMediaMap(html: string): Map<string, string> {
+function parseXbgHtmlMediaMap(
+  html: string,
+  rawCards?: readonly ParsedItemCard[],
+): Map<string, string> {
   const map = new Map<string, string>();
-  const regex = /data-name="([^"]+)"[^>]*>[\s\S]*?<img[^>]+src="(\/media\/[^"]+)"/gu;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(html)) !== null) {
-    map.set(match[1]!.trim(), `${XBG_BASE}${match[2]!.trim()}`);
+  if (!html) return map;
+
+  const chunks = html.split('<div class="item-card"').slice(1);
+  // 1. Direct data-name extraction (reliable when data-name is not a namespace placeholder)
+  for (const chunk of chunks) {
+    const nameMatch = chunk.match(/data-name="([^"]+)"/u);
+    const imgMatch = chunk.match(/<img[^>]+src="(\/media\/[^"]+)"/u);
+    if (!nameMatch || !imgMatch) continue;
+    const name = nameMatch[1]!.trim();
+    if (!name || ITEM_NAMESPACE_PREFIXES.has(name)) continue;
+    const url = `${XBG_BASE}${imgMatch[1]!.trim()}`;
+    if (!map.has(name)) map.set(name, url);
+    const norm = normalizeMirrorKey(name);
+    if (norm && !map.has(norm)) map.set(norm, url);
+  }
+
+  // 2. Unambiguous prefix + suffix positional alignment fallback (needed for creature pages where xbgdwiki renders data-name="数据"/"生物")
+  // Strictly restricted to at most 1 unrendered card (offset 0 or 1): mathematically guarantees every assigned index maps to a unique raw card,
+  // leaving any ambiguous identical-tag run around the single missing card unmapped.
+  if (
+    rawCards &&
+    chunks.length > 0 &&
+    rawCards.length >= chunks.length &&
+    rawCards.length - chunks.length <= 1
+  ) {
+    const htmlTagsList = chunks.map((chunk) => chunk.match(/data-tags="([^"]*)"/u)?.[1] ?? "");
+    const cardTagsList = rawCards.map((card) => card.fields.tags ?? "");
+    const m = chunks.length;
+    const n = rawCards.length;
+
+    let prefixLen = 0;
+    while (prefixLen < m && htmlTagsList[prefixLen] === cardTagsList[prefixLen]) {
+      prefixLen++;
+    }
+    let suffixLen = 0;
+    while (suffixLen < m && htmlTagsList[m - 1 - suffixLen] === cardTagsList[n - 1 - suffixLen]) {
+      suffixLen++;
+    }
+
+    // Only accept when prefix + suffix fully cover all rendered cards (no unexplained mid-page divergence)
+    if (prefixLen + suffixLen >= m) {
+      const unambiguousPrefixEnd = Math.min(prefixLen, m - suffixLen);
+      const unambiguousSuffixStart = Math.max(prefixLen, m - suffixLen);
+      const offset = n - m;
+
+      function assignCard(hi: number, ci: number) {
+        const card = rawCards![ci]!;
+        if (!card.name || ITEM_NAMESPACE_PREFIXES.has(card.name)) return;
+        const imgMatch = chunks[hi]!.match(/<img[^>]+src="(\/media\/[^"]+)"/u);
+        if (!imgMatch) return;
+        const url = `${XBG_BASE}${imgMatch[1]!.trim()}`;
+        if (!map.has(card.name)) map.set(card.name, url);
+        if (card.fields.icon && !map.has(card.fields.icon)) {
+          map.set(card.fields.icon, url);
+        }
+      }
+
+      if (offset === 0) {
+        // Exact 1-to-1 match across all cards
+        for (let i = 0; i < m; i++) assignCard(i, i);
+      } else {
+        for (let hi = 0; hi < unambiguousPrefixEnd; hi++) assignCard(hi, hi);
+        for (let hi = unambiguousSuffixStart; hi < m; hi++) assignCard(hi, hi + offset);
+      }
+    }
   }
   return map;
+}
+
+async function loadXbgHtmlMediaMap(
+  title: string,
+  rawCards: readonly ParsedItemCard[],
+  cacheDir: string,
+  useCacheOnly: boolean,
+  offlineMedia: boolean,
+): Promise<Map<string, string>> {
+  const cachedFile = path.join(cacheDir, `${title}.html`);
+  if (offlineMedia && !existsSync(cachedFile)) {
+    return new Map();
+  }
+  try {
+    const html = await loadRenderedHtml(title, cacheDir, useCacheOnly || offlineMedia);
+    return parseXbgHtmlMediaMap(html, rawCards);
+  } catch {
+    return new Map();
+  }
 }
 
 async function ingestRecipes(
@@ -651,20 +939,18 @@ async function ingestRecipes(
   tagLookup: ReadonlyMap<string, IngredientTag>,
   mediaManifest: MediaManifest,
 ) {
-  const dishesPage = loadPage("数据：菜肴", cacheDir, useCacheOnly);
-  const cookingPage = loadPage("烹饪", cacheDir, useCacheOnly);
-  let dishesHtml = "";
-  if (!offlineMedia) {
-    try {
-      dishesHtml = loadRenderedHtml("数据：菜肴", cacheDir, useCacheOnly);
-    } catch {
-      // Fall back to archive icons
-    }
-  }
-
+  const dishesPage = await loadPage("数据：菜肴", cacheDir, useCacheOnly);
+  const cookingPage = await loadPage("烹饪", cacheDir, useCacheOnly);
+  const rawItemCards = parseRawItemTemplates(dishesPage.page.content);
   const itemCards = parseItemTemplates(dishesPage.page.content);
   const cookingRows = parseCookingPage(cookingPage.page.content);
-  const xbgMediaMap = parseXbgHtmlMediaMap(dishesHtml);
+  const xbgMediaMap = await loadXbgHtmlMediaMap(
+    "数据：菜肴",
+    rawItemCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
   const archiveImages = loadLegacyArchiveDishImages();
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("recipes");
 
@@ -677,6 +963,16 @@ async function ingestRecipes(
 
   const cardByName = new Map(itemCards.map((c) => [c.name, c]));
   const orderedNames = [...new Set([...itemCards.map((c) => c.name), ...cookingRows.keys()])];
+
+  // Prefetch missing recipe /media/ URLs in parallel
+  const missingUrls: string[] = [];
+  for (const name of orderedNames) {
+    if (!archiveImages.has(name)) {
+      const url = xbgMediaMap.get(name);
+      if (url) missingUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingUrls, offlineMedia);
 
   const recipes: RecipeEntity[] = [];
   let iconCount = 0;
@@ -709,18 +1005,8 @@ async function ingestRecipes(
         // Fallback below
       }
     }
-    if (!iconId && !offlineMedia) {
-      const xbgUrl = xbgMediaMap.get(name);
-      if (xbgUrl) {
-        try {
-          const rawBuf = curlBuffer(xbgUrl);
-          const asset = await encodeDeterministicWebp(rawBuf, 256, "xbgdwiki.com", xbgUrl);
-          mediaManifest.assets[asset.id] = asset;
-          iconId = asset.id;
-        } catch {
-          // Ignore network blip
-        }
-      }
+    if (!iconId) {
+      iconId = await resolveXbgMediaIcon(xbgMediaMap.get(name), offlineMedia, mediaManifest);
     }
     if (iconId) iconCount++;
 
@@ -763,7 +1049,15 @@ async function ingestRecipes(
     });
   }
 
-  saveCanonicalAndIds("recipes", idsPath, registry, [dishSource, cookingSource], recipes, nowIso);
+  saveCanonicalAndIds(
+    "recipes",
+    idsPath,
+    registry,
+    [dishSource, cookingSource],
+    recipes,
+    nowIso,
+    mediaManifest,
+  );
   console.log(`[ingest] recipes=${recipes.length}, icons=${iconCount}/${recipes.length}`);
 }
 
@@ -797,6 +1091,7 @@ function parseSeasons(raw: string | undefined): string[] {
 async function ingestCreatures(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mirrorFiles: ReadonlyMap<string, string>,
   mediaManifest: MediaManifest,
@@ -814,10 +1109,34 @@ async function ingestCreatures(
   let iconCount = 0;
 
   for (const spec of specs) {
-    const page = loadPage(spec.title, cacheDir, useCacheOnly);
+    const page = await loadPage(spec.title, cacheDir, useCacheOnly);
     const srcRef = makeSourceRef(page, nowIso);
     sourceSummary.push(srcRef);
+    const rawCards = parseRawItemTemplates(page.page.content);
     const cards = parseItemTemplates(page.page.content);
+    const xbgMediaMap = await loadXbgHtmlMediaMap(
+      spec.title,
+      rawCards,
+      cacheDir,
+      useCacheOnly,
+      offlineMedia,
+    );
+
+    // Prefetch missing creature /media/ URLs in parallel
+    const missingUrls: string[] = [];
+    for (const card of cards) {
+      const alias = CREATURE_MIRROR_ALIASES[card.name];
+      const hasMirror = [card.fields.icon, card.name, alias].some(
+        (k) => k && (mirrorFiles.has(k) || mirrorFiles.has(normalizeMirrorKey(k))),
+      );
+      if (!hasMirror) {
+        const url =
+          xbgMediaMap.get(card.name) ??
+          (card.fields.icon ? xbgMediaMap.get(card.fields.icon) : undefined);
+        if (url) missingUrls.push(url);
+      }
+    }
+    await prefetchXbgMediaUrls(missingUrls, offlineMedia);
 
     for (const card of cards) {
       const dedupeKey = `${spec.subCategory}::${card.name}`;
@@ -844,16 +1163,41 @@ async function ingestCreatures(
         if (!existing.habit && card.fields["习性"]?.trim()) {
           existing.habit = card.fields["习性"].trim();
         }
+        if (!existing.icon) {
+          const fallbackIcon =
+            (await resolveMirrorIcon(
+              mirrorFiles,
+              [card.fields.icon, card.name, CREATURE_MIRROR_ALIASES[card.name]],
+              mediaManifest,
+            )) ??
+            (await resolveXbgMediaIcon(
+              xbgMediaMap.get(card.name) ??
+                (card.fields.icon ? xbgMediaMap.get(card.fields.icon) : undefined),
+              offlineMedia,
+              mediaManifest,
+            ));
+          if (fallbackIcon) {
+            existing.icon = fallbackIcon;
+            iconCount++;
+          }
+        }
         continue;
       }
 
       const regEntry = allocate(dedupeKey, card.name);
 
-      const iconId = await resolveMirrorIcon(
-        mirrorFiles,
-        [card.fields.icon, card.name],
-        mediaManifest,
-      );
+      const iconId =
+        (await resolveMirrorIcon(
+          mirrorFiles,
+          [card.fields.icon, card.name, CREATURE_MIRROR_ALIASES[card.name]],
+          mediaManifest,
+        )) ??
+        (await resolveXbgMediaIcon(
+          xbgMediaMap.get(card.name) ??
+            (card.fields.icon ? xbgMediaMap.get(card.fields.icon) : undefined),
+          offlineMedia,
+          mediaManifest,
+        ));
       if (iconId) iconCount++;
 
       const sizeMin = card.fields["大小min"] ? Number(card.fields["大小min"]) : null;
@@ -895,7 +1239,15 @@ async function ingestCreatures(
     }
   }
 
-  saveCanonicalAndIds("creatures", idsPath, registry, sourceSummary, creatures, nowIso);
+  saveCanonicalAndIds(
+    "creatures",
+    idsPath,
+    registry,
+    sourceSummary,
+    creatures,
+    nowIso,
+    mediaManifest,
+  );
   console.log(`[ingest] creatures=${creatures.length}, icons=${iconCount}/${creatures.length}`);
 }
 
@@ -915,17 +1267,50 @@ const CROP_VARIANT_PREFIXES: Array<{ prefix: string; key: string; quality: Entit
 async function ingestFlora(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mirrorFiles: ReadonlyMap<string, string>,
   mediaManifest: MediaManifest,
 ) {
-  const plantsPage = loadPage("数据：植物", cacheDir, useCacheOnly);
-  const miscPage = loadPage("数据：杂物", cacheDir, useCacheOnly);
+  const plantsPage = await loadPage("数据：植物", cacheDir, useCacheOnly);
+  const miscPage = await loadPage("数据：杂物", cacheDir, useCacheOnly);
   const plantsSrc = makeSourceRef(plantsPage, nowIso);
   const miscSrc = makeSourceRef(miscPage, nowIso);
 
+  const rawPlantCards = parseRawItemTemplates(plantsPage.page.content);
+  const rawMiscCards = parseRawItemTemplates(miscPage.page.content);
   const plantCards = parseItemTemplates(plantsPage.page.content);
   const miscCards = parseItemTemplates(miscPage.page.content);
+  const plantMediaMap = await loadXbgHtmlMediaMap(
+    "数据：植物",
+    rawPlantCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
+  const miscMediaMap = await loadXbgHtmlMediaMap(
+    "数据：杂物",
+    rawMiscCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
+  const combinedMediaMap = new Map<string, string>([...miscMediaMap, ...plantMediaMap]);
+
+  // Prefetch all missing flora /media/ URLs (including crop variants) in parallel
+  const missingUrls: string[] = [];
+  for (const card of [...plantCards, ...miscCards]) {
+    const iconKey = card.fields.icon || card.name;
+    const hasMirror = [iconKey, card.name].some(
+      (k) => k && (mirrorFiles.has(k) || mirrorFiles.has(normalizeMirrorKey(k))),
+    );
+    if (!hasMirror) {
+      const url = combinedMediaMap.get(iconKey) ?? combinedMediaMap.get(card.name);
+      if (url) missingUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingUrls, offlineMedia);
+
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("flora");
 
   // Group crops by base name into Parent + variants[]
@@ -955,11 +1340,17 @@ async function ingestFlora(
   }
 
   const floraList: FloraEntity[] = [];
-  let iconCount = 0;
+  let entityIconCount = 0;
 
-  async function resolveFloraIcon(name: string): Promise<string | null> {
-    const iconId = await resolveMirrorIcon(mirrorFiles, [name], mediaManifest);
-    if (iconId) iconCount++;
+  async function resolveFloraIcon(name: string, countForEntity = true): Promise<string | null> {
+    const iconId =
+      (await resolveMirrorIcon(mirrorFiles, [name], mediaManifest)) ??
+      (await resolveXbgMediaIcon(
+        combinedMediaMap.get(name) ?? combinedMediaMap.get(normalizeMirrorKey(name)),
+        offlineMedia,
+        mediaManifest,
+      ));
+    if (iconId && countForEntity) entityIconCount++;
     return iconId;
   }
 
@@ -967,7 +1358,7 @@ async function ingestFlora(
   for (const [baseName, group] of cropGroups.entries()) {
     const primary = group.baseCard ?? group.variantCards[0]!.card;
     const regEntry = allocate(baseName);
-    const iconId = await resolveFloraIcon(baseName);
+    const iconId = await resolveFloraIcon(baseName, true);
 
     const variants: FloraEntity["variants"] = [];
     if (group.baseCard) {
@@ -985,7 +1376,7 @@ async function ingestFlora(
         key: v.key,
         name: v.card.name,
         quality: v.quality,
-        icon: await resolveFloraIcon(v.card.name),
+        icon: await resolveFloraIcon(v.card.name, false),
         description: v.card.fields["描述"]?.trim() || null,
         tags: splitList(v.card.fields.tags),
       });
@@ -1088,8 +1479,18 @@ async function ingestFlora(
     });
   }
 
-  saveCanonicalAndIds("flora", idsPath, registry, [plantsSrc, miscSrc], floraList, nowIso);
-  console.log(`[ingest] flora=${floraList.length} (crops=${cropGroups.size}), icons=${iconCount}`);
+  saveCanonicalAndIds(
+    "flora",
+    idsPath,
+    registry,
+    [plantsSrc, miscSrc],
+    floraList,
+    nowIso,
+    mediaManifest,
+  );
+  console.log(
+    `[ingest] flora=${floraList.length} (crops=${cropGroups.size}), icons=${entityIconCount}/${floraList.length}`,
+  );
 }
 
 // ---------- NEIGHBORS ----------
@@ -1114,18 +1515,37 @@ function parseNeighborQuickCards(
 async function ingestNeighbors(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mirrorFiles: ReadonlyMap<string, string>,
   mediaManifest: MediaManifest,
 ) {
-  const starbayPage = loadPage("数据：星湾", cacheDir, useCacheOnly);
-  const quickPage = loadPage("友邻速查表", cacheDir, useCacheOnly);
+  const starbayPage = await loadPage("数据：星湾", cacheDir, useCacheOnly);
+  const quickPage = await loadPage("友邻速查表", cacheDir, useCacheOnly);
   const starbaySrc = makeSourceRef(starbayPage, nowIso);
   const quickSrc = makeSourceRef(quickPage, nowIso);
 
+  const rawCards = parseRawItemTemplates(starbayPage.page.content);
   const cards = parseItemTemplates(starbayPage.page.content);
+  const xbgMediaMap = await loadXbgHtmlMediaMap(
+    "数据：星湾",
+    rawCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
   const quickMap = parseNeighborQuickCards(quickPage.page.content);
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("neighbors");
+
+  const missingUrls: string[] = [];
+  for (const card of cards) {
+    const hasMirror = [`头像_${card.name}`, card.name].some((k) => mirrorFiles.has(k));
+    if (!hasMirror) {
+      const url = xbgMediaMap.get(card.name);
+      if (url) missingUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingUrls, offlineMedia);
 
   const neighbors: NeighborEntity[] = [];
   let iconCount = 0;
@@ -1134,11 +1554,9 @@ async function ingestNeighbors(
     const regEntry = allocate(card.name);
     const quick = quickMap.get(card.name);
 
-    const iconId = await resolveMirrorIcon(
-      mirrorFiles,
-      [`头像_${card.name}`, card.name],
-      mediaManifest,
-    );
+    const iconId =
+      (await resolveMirrorIcon(mirrorFiles, [`头像_${card.name}`, card.name], mediaManifest)) ??
+      (await resolveXbgMediaIcon(xbgMediaMap.get(card.name), offlineMedia, mediaManifest));
     if (iconId) iconCount++;
 
     neighbors.push({
@@ -1175,7 +1593,15 @@ async function ingestNeighbors(
     });
   }
 
-  saveCanonicalAndIds("neighbors", idsPath, registry, [starbaySrc, quickSrc], neighbors, nowIso);
+  saveCanonicalAndIds(
+    "neighbors",
+    idsPath,
+    registry,
+    [starbaySrc, quickSrc],
+    neighbors,
+    nowIso,
+    mediaManifest,
+  );
   console.log(`[ingest] neighbors=${neighbors.length}, icons=${iconCount}/${neighbors.length}`);
 }
 
@@ -1184,17 +1610,29 @@ async function ingestNeighbors(
 async function ingestExplore(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mirrorFiles: ReadonlyMap<string, string>,
   mediaManifest: MediaManifest,
 ) {
-  const lucaPage = loadPage("数据：露卡果实", cacheDir, useCacheOnly);
-  const eventsPage = loadPage("活动日历", cacheDir, useCacheOnly);
-  const codesPage = loadPage("兑换码", cacheDir, useCacheOnly);
+  const lucaPage = await loadPage("数据：露卡果实", cacheDir, useCacheOnly);
+  const eventsPage = await loadPage("活动日历", cacheDir, useCacheOnly);
+  const codesPage = await loadPage("兑换码", cacheDir, useCacheOnly);
 
   const lucaSrc = makeSourceRef(lucaPage, nowIso);
   const eventsSrc = makeSourceRef(eventsPage, nowIso);
   const codesSrc = makeSourceRef(codesPage, nowIso);
+
+  const rawLucaCards = parseRawItemTemplates(lucaPage.page.content);
+  const lucaCards = parseItemTemplates(lucaPage.page.content);
+  const lucaMediaMap = await loadXbgHtmlMediaMap(
+    "数据：露卡果实",
+    rawLucaCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
+  const upMirrorFiles = buildMirrorFileIndex(path.join(MIRROR_ASSETS_DIR, "up"));
 
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("explore");
   const exploreItems: ExploreEntity[] = [];
@@ -1231,9 +1669,16 @@ async function ingestExplore(
   }
 
   // 2. 限时活动日历
-  for (const { head: title, fields } of parseNamedTemplates(eventsPage.page.content, "活动")) {
+  for (const { head: title, rawHead, fields } of parseNamedTemplates(
+    eventsPage.page.content,
+    "活动",
+  )) {
     const isCbt = title.includes("三测");
-    const regEntry = allocate(`event:${title}`, `event-${title}`);
+    // Preserve rawHead as sourceKey so existing data/ids/explore.json IDs remain 100% stable
+    const regEntry = allocate(`event:${rawHead}`, `event-${title}`);
+    const poolTitleMatch = title.match(/^「([^」]+)」/u);
+    const poolCandidates = poolTitleMatch ? poolTitleMatch[1]!.split("/").map((s) => s.trim()) : [];
+    const eventIconId = await resolveMirrorIcon(upMirrorFiles, poolCandidates, mediaManifest);
     exploreItems.push({
       id: regEntry.id,
       slug: regEntry.slug,
@@ -1244,14 +1689,14 @@ async function ingestExplore(
       enName: null,
       aliases: [],
       quality: mapColorToQuality(fields["颜色"] || null),
-      icon: null,
+      icon: eventIconId,
       description: fields["说明"]?.trim() || null,
       acquisition: null,
       tags: splitList(fields["标签"]),
       versionStatus: isCbt ? "cbt-only" : "ob-verified",
       verifiedFields: isCbt ? [] : ["startDate", "endDate"],
       sources: [eventsSrc],
-      externalRefs: { xbgdwiki: { title: "活动日历", key: title } },
+      externalRefs: { xbgdwiki: { title: "活动日历", key: rawHead } },
       exploreCategory: "event",
       subType: fields["标签"]?.trim() || "限时活动",
       startDate: fields["开始"]?.trim() || null,
@@ -1263,10 +1708,25 @@ async function ingestExplore(
   }
 
   // 3. 露卡果实 (23)
-  const lucaCards = parseItemTemplates(lucaPage.page.content);
+  const missingLucaUrls: string[] = [];
+  for (const card of lucaCards) {
+    const alias = EXPLORE_LUCA_MIRROR_ALIASES[card.name];
+    const hasMirror = [card.name, alias].some((k) => k && mirrorFiles.has(k));
+    if (!hasMirror) {
+      const url = lucaMediaMap.get(card.name);
+      if (url) missingLucaUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingLucaUrls, offlineMedia);
+
   for (const card of lucaCards) {
     const regEntry = allocate(`luca:${card.name}`, `luca-${card.name}`);
-    const iconId = await resolveMirrorIcon(mirrorFiles, [card.name], mediaManifest);
+    const iconId =
+      (await resolveMirrorIcon(
+        mirrorFiles,
+        [card.name, EXPLORE_LUCA_MIRROR_ALIASES[card.name]],
+        mediaManifest,
+      )) ?? (await resolveXbgMediaIcon(lucaMediaMap.get(card.name), offlineMedia, mediaManifest));
     exploreItems.push({
       id: regEntry.id,
       slug: regEntry.slug,
@@ -1365,8 +1825,12 @@ async function ingestExplore(
     [codesSrc, eventsSrc, lucaSrc],
     exploreItems,
     nowIso,
+    mediaManifest,
   );
-  console.log(`[ingest] explore=${exploreItems.length}`);
+  const exploreIcons = exploreItems.filter((i) => i.icon).length;
+  console.log(
+    `[ingest] explore=${exploreItems.length}, icons=${exploreIcons}/${exploreItems.length}`,
+  );
 }
 
 // ---------- FURNITURE ----------
@@ -1393,14 +1857,44 @@ function parseCraftMaterials(raw: string | undefined): Array<{ name: string; qua
 async function ingestFurniture(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mediaManifest: MediaManifest,
 ) {
-  const page = loadPage("数据：家具", cacheDir, useCacheOnly);
+  const page = await loadPage("数据：家具", cacheDir, useCacheOnly);
   const srcRef = makeSourceRef(page, nowIso);
+  const rawCards = parseRawItemTemplates(page.page.content);
   const cards = parseItemTemplates(page.page.content);
   const mirrorFiles = buildMirrorFileIndex(path.join(MIRROR_ASSETS_DIR, "furniture"));
+  const xbgMediaMap = await loadXbgHtmlMediaMap(
+    "数据：家具",
+    rawCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("furniture");
+
+  function furnitureMirrorKeys(card: ParsedItemCard): Array<string | undefined> {
+    return [
+      card.fields.icon,
+      card.name,
+      FURNITURE_MIRROR_ALIASES[card.name],
+      card.name.startsWith("裁荷") ? card.name.replace(/^裁荷/u, "载荷") : undefined,
+    ];
+  }
+
+  const missingUrls: string[] = [];
+  for (const card of cards) {
+    const hasMirror = furnitureMirrorKeys(card).some(
+      (k) => k && (mirrorFiles.has(k) || mirrorFiles.has(normalizeMirrorKey(k))),
+    );
+    if (!hasMirror) {
+      const url = xbgMediaMap.get(card.name);
+      if (url) missingUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingUrls, offlineMedia);
 
   const items: FurnitureEntity[] = [];
   const byName = new Map<string, FurnitureEntity>();
@@ -1429,11 +1923,9 @@ async function ingestFurniture(
     }
 
     const regEntry = allocate(card.name);
-    const iconId = await resolveMirrorIcon(
-      mirrorFiles,
-      [card.fields.icon, card.name],
-      mediaManifest,
-    );
+    const iconId =
+      (await resolveMirrorIcon(mirrorFiles, furnitureMirrorKeys(card), mediaManifest)) ??
+      (await resolveXbgMediaIcon(xbgMediaMap.get(card.name), offlineMedia, mediaManifest));
     if (iconId) iconCount++;
 
     const setName = card.fields["所属套组"]?.trim() || null;
@@ -1471,7 +1963,7 @@ async function ingestFurniture(
     byName.set(card.name, entity);
   }
 
-  saveCanonicalAndIds("furniture", idsPath, registry, [srcRef], items, nowIso);
+  saveCanonicalAndIds("furniture", idsPath, registry, [srcRef], items, nowIso, mediaManifest);
   console.log(
     `[ingest] furniture=${items.length}, craftable=${items.filter((i) => i.craftMaterials.length > 0).length}, icons=${iconCount}/${items.length}`,
   );
@@ -1482,14 +1974,35 @@ async function ingestFurniture(
 async function ingestOutfits(
   cacheDir: string,
   useCacheOnly: boolean,
+  offlineMedia: boolean,
   nowIso: string,
   mediaManifest: MediaManifest,
 ) {
-  const page = loadPage("数据：服饰", cacheDir, useCacheOnly);
+  const page = await loadPage("数据：服饰", cacheDir, useCacheOnly);
   const srcRef = makeSourceRef(page, nowIso);
+  const rawCards = parseRawItemTemplates(page.page.content);
   const cards = parseItemTemplates(page.page.content);
   const mirrorFiles = buildMirrorFileIndex(path.join(MIRROR_ASSETS_DIR, "clothing"));
+  const xbgMediaMap = await loadXbgHtmlMediaMap(
+    "数据：服饰",
+    rawCards,
+    cacheDir,
+    useCacheOnly,
+    offlineMedia,
+  );
   const { filePath: idsPath, registry, allocate } = loadOrCreateRegistry("outfits");
+
+  const missingUrls: string[] = [];
+  for (const card of cards) {
+    const hasMirror = [card.fields.icon, card.name, OUTFIT_MIRROR_ALIASES[card.name]].some(
+      (k) => k && (mirrorFiles.has(k) || mirrorFiles.has(normalizeMirrorKey(k))),
+    );
+    if (!hasMirror) {
+      const url = xbgMediaMap.get(card.name);
+      if (url) missingUrls.push(url);
+    }
+  }
+  await prefetchXbgMediaUrls(missingUrls, offlineMedia);
 
   const items: OutfitEntity[] = [];
   const seenNames = new Set<string>();
@@ -1500,11 +2013,12 @@ async function ingestOutfits(
     seenNames.add(card.name);
 
     const regEntry = allocate(card.name);
-    const iconId = await resolveMirrorIcon(
-      mirrorFiles,
-      [card.fields.icon, card.name],
-      mediaManifest,
-    );
+    const iconId =
+      (await resolveMirrorIcon(
+        mirrorFiles,
+        [card.fields.icon, card.name, OUTFIT_MIRROR_ALIASES[card.name]],
+        mediaManifest,
+      )) ?? (await resolveXbgMediaIcon(xbgMediaMap.get(card.name), offlineMedia, mediaManifest));
     if (iconId) iconCount++;
 
     const setName = card.fields["所属套装"]?.trim() || null;
@@ -1537,8 +2051,46 @@ async function ingestOutfits(
     });
   }
 
-  saveCanonicalAndIds("outfits", idsPath, registry, [srcRef], items, nowIso);
+  saveCanonicalAndIds("outfits", idsPath, registry, [srcRef], items, nowIso, mediaManifest);
   console.log(`[ingest] outfits=${items.length}, icons=${iconCount}/${items.length}`);
+}
+
+function preserveExistingCanonicalIcons(
+  canonicalPath: string,
+  items: unknown[],
+  mediaManifest: MediaManifest,
+): void {
+  if (!existsSync(canonicalPath)) return;
+  const previous = canonicalDomainFileSchema.parse(JSON.parse(readFileSync(canonicalPath, "utf8")));
+  const prevById = new Map(previous.items.map((item) => [item.id, item]));
+  const isAssetAvailable = (iconId: string | null): iconId is string => {
+    if (!iconId) return false;
+    const asset = mediaManifest.assets[iconId];
+    return Boolean(asset && existsSync(path.join(MEDIA_DIR, asset.filename)));
+  };
+
+  for (const rawItem of items) {
+    const item = rawItem as {
+      id: string;
+      domain?: string;
+      icon: string | null;
+      variants?: Array<{ key: string; icon: string | null }>;
+    };
+    const prev = prevById.get(item.id);
+    if (!prev) continue;
+    if (!item.icon && isAssetAvailable(prev.icon)) {
+      item.icon = prev.icon;
+    }
+    if (item.domain === "flora" && prev.domain === "flora" && item.variants) {
+      const prevVariants = new Map(prev.variants.map((v) => [v.key, v.icon]));
+      for (const variant of item.variants) {
+        const prevVariantIcon = prevVariants.get(variant.key) ?? null;
+        if (!variant.icon && isAssetAvailable(prevVariantIcon)) {
+          variant.icon = prevVariantIcon;
+        }
+      }
+    }
+  }
 }
 
 function saveCanonicalAndIds(
@@ -1548,10 +2100,15 @@ function saveCanonicalAndIds(
   sourceSummary: SourceRef[],
   items: unknown[],
   nowIso: string,
+  mediaManifest?: MediaManifest,
 ) {
   const canonicalPath = path.join(ROOT, "data", "canonical", `${domain}.json`);
   mkdirSync(path.dirname(idsPath), { recursive: true });
   mkdirSync(path.dirname(canonicalPath), { recursive: true });
+
+  if (mediaManifest) {
+    preserveExistingCanonicalIcons(canonicalPath, items, mediaManifest);
+  }
 
   writeFileSync(idsPath, `${JSON.stringify(idRegistryFileSchema.parse(registry), null, 2)}\n`);
   const canonicalFile = canonicalDomainFileSchema.parse({
@@ -1562,6 +2119,72 @@ function saveCanonicalAndIds(
     items,
   });
   writeFileSync(canonicalPath, `${JSON.stringify(canonicalFile, null, 2)}\n`);
+}
+
+function pruneUnreferencedMedia(mediaManifest: MediaManifest): void {
+  const referencedIds = new Set<string>();
+  const collect = (
+    items: ReadonlyArray<{
+      icon: string | null;
+      domain: string;
+      variants?: Array<{ icon: string | null }>;
+    }>,
+  ) => {
+    for (const item of items) {
+      if (item.icon) referencedIds.add(item.icon);
+      if (item.domain === "flora" && item.variants) {
+        for (const variant of item.variants) {
+          if (variant.icon) referencedIds.add(variant.icon);
+        }
+      }
+    }
+  };
+
+  for (const domainDef of catalogDomains) {
+    const canonicalPath = path.join(ROOT, "data", "canonical", `${domainDef.domain}.json`);
+    if (existsSync(canonicalPath)) {
+      const parsed = canonicalDomainFileSchema.parse(
+        JSON.parse(readFileSync(canonicalPath, "utf8")),
+      );
+      collect(parsed.items);
+    }
+    // Also preserve any media referenced exclusively by add/override patches; abort pruning if any domain has patch conflicts
+    const merged = loadMergedDomainCatalog(ROOT, domainDef.domain);
+    if (merged) {
+      if (merged.conflicts.length > 0) {
+        console.warn(
+          `[ingest:media] skipped orphan pruning due to ${merged.conflicts.length} patch conflict(s) in ${domainDef.domain}`,
+        );
+        return;
+      }
+      collect(merged.items);
+    }
+  }
+
+  let prunedEntries = 0;
+  for (const assetId of Object.keys(mediaManifest.assets)) {
+    if (!referencedIds.has(assetId)) {
+      delete mediaManifest.assets[assetId];
+      prunedEntries++;
+    }
+  }
+
+  const activeFilenames = new Set(Object.values(mediaManifest.assets).map((a) => a.filename));
+  let prunedFiles = 0;
+  if (existsSync(MEDIA_DIR)) {
+    for (const file of readdirSync(MEDIA_DIR)) {
+      if (file.startsWith(".")) continue;
+      if (!activeFilenames.has(file)) {
+        rmSync(path.join(MEDIA_DIR, file));
+        prunedFiles++;
+      }
+    }
+  }
+  if (prunedEntries > 0 || prunedFiles > 0) {
+    console.log(
+      `[ingest:media] pruned ${prunedEntries} unreferenced manifest entries and ${prunedFiles} orphan files`,
+    );
+  }
 }
 
 async function main() {
@@ -1599,22 +2222,30 @@ async function main() {
     await ingestRecipes(cacheDir, useCacheOnly, offlineMedia, nowIso, tagLookup, mediaManifest);
   }
   if (targets.includes("creatures")) {
-    await ingestCreatures(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+    await ingestCreatures(cacheDir, useCacheOnly, offlineMedia, nowIso, mirrorFiles, mediaManifest);
   }
   if (targets.includes("flora")) {
-    await ingestFlora(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+    await ingestFlora(cacheDir, useCacheOnly, offlineMedia, nowIso, mirrorFiles, mediaManifest);
   }
   if (targets.includes("neighbors")) {
-    await ingestNeighbors(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+    await ingestNeighbors(cacheDir, useCacheOnly, offlineMedia, nowIso, mirrorFiles, mediaManifest);
   }
   if (targets.includes("explore")) {
-    await ingestExplore(cacheDir, useCacheOnly, nowIso, mirrorFiles, mediaManifest);
+    await ingestExplore(cacheDir, useCacheOnly, offlineMedia, nowIso, mirrorFiles, mediaManifest);
   }
   if (targets.includes("furniture")) {
-    await ingestFurniture(cacheDir, useCacheOnly, nowIso, mediaManifest);
+    await ingestFurniture(cacheDir, useCacheOnly, offlineMedia, nowIso, mediaManifest);
   }
   if (targets.includes("outfits")) {
-    await ingestOutfits(cacheDir, useCacheOnly, nowIso, mediaManifest);
+    await ingestOutfits(cacheDir, useCacheOnly, offlineMedia, nowIso, mediaManifest);
+  }
+
+  if (domainArg === "all" && !offlineMedia && mediaFetchFailures === 0) {
+    pruneUnreferencedMedia(mediaManifest);
+  } else if (domainArg === "all" && (offlineMedia || mediaFetchFailures > 0)) {
+    console.log(
+      `[ingest:media] skipped orphan pruning (offlineMedia=${offlineMedia}, fetchFailures=${mediaFetchFailures})`,
+    );
   }
 
   writeFileSync(
