@@ -46,10 +46,22 @@ test("友邻居民页支持双向跳转至偏爱料理与专属秘制料理", as
 test("探索页展示公测兑换码、星系跳转生物筛选与收集进度中心联动", async ({ page }) => {
   await page.goto("/explore");
   await expect(page.getByRole("heading", { name: "星屿与探索" })).toBeVisible();
-  await expect(page.getByText("MWDX1204")).toBeVisible();
+  const cnCard = page.locator("#explore-code-mwdx1204");
+  await expect(cnCard.getByText("MWDX1204", { exact: true })).toBeVisible();
+  await expect(cnCard.getByText("国服", { exact: true })).toBeVisible();
+  const globalCard = page.locator("#explore-code-ptpl1204");
+  await expect(globalCard.getByText("PTPL1204", { exact: true })).toBeVisible();
+  await expect(globalCard.getByText("国际服", { exact: true })).toBeVisible();
   await expect(page.getByText("星纹草地")).toBeVisible();
 
-  await page.getByRole("button", { name: "标记已解锁 星纹草地" }).click();
+  await expect(async () => {
+    const btn = page.getByRole("button", { name: "标记已解锁 星纹草地" });
+    if (await btn.isVisible()) await btn.click();
+    await expect(page.getByRole("button", { name: "取消标记 星纹草地" })).toBeVisible({
+      timeout: 500,
+    });
+  }).toPass({ timeout: 5000 });
+
   await page.goto("/checklist");
   await expect(page.getByRole("heading", { name: "本地收集进度中心" })).toBeVisible();
   await expect(page.getByText(/1 \/ 23/)).toBeVisible();

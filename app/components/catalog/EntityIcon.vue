@@ -10,11 +10,13 @@ const props = withDefaults(
     quality?: EntityQuality | null;
     size?: "sm" | "md" | "lg";
     eager?: boolean;
+    decorative?: boolean;
   }>(),
   {
     quality: null,
     size: "md",
     eager: false,
+    decorative: false,
   },
 );
 
@@ -28,11 +30,16 @@ watch(src, () => {
 </script>
 
 <template>
-  <div class="entity-icon" :data-size="props.size" :data-quality="props.quality ?? 'unknown'">
+  <div
+    class="entity-icon"
+    :data-size="props.size"
+    :data-quality="props.quality ?? 'unknown'"
+    :aria-hidden="props.decorative ? 'true' : undefined"
+  >
     <img
       v-if="src && !failed"
       :src="src"
-      :alt="props.name"
+      :alt="props.decorative ? '' : props.name"
       :loading="props.eager ? 'eager' : 'lazy'"
       decoding="async"
       @error="failed = true"

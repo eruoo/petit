@@ -129,6 +129,15 @@ function main() {
       if (entity.icon && !mediaManifest.assets[entity.icon]) {
         errors.push(`Entity ${entity.id} references missing media asset: ${entity.icon}`);
       }
+      if (entity.domain === "flora") {
+        for (const variant of entity.variants) {
+          if (variant.icon && !mediaManifest.assets[variant.icon]) {
+            errors.push(
+              `Flora ${entity.id} variant "${variant.key}" references missing media asset: ${variant.icon}`,
+            );
+          }
+        }
+      }
 
       if (entity.domain === "recipes") {
         for (const slot of entity.ingredients) {

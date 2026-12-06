@@ -1,5 +1,267 @@
 {
   "schemaVersion": 1,
   "domain": "creatures",
-  "patches": []
+  "patches": [
+    {
+      "id": "ob-creature-dedupe-hong-gui",
+      "entityId": "creature:hong-gui",
+      "op": "exclude",
+      "reason": "上游繁简空壳重复条目（与编号 #18「红鲑」creature:hong-gui-2 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-gui-yu",
+      "entityId": "creature:gui-yu",
+      "op": "exclude",
+      "reason": "上游繁简空壳重复条目（与编号 #67「鲑鱼」creature:gui-yu-2 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-hei-zhen-zhu-qiang",
+      "entityId": "creature:hei-zhen-zhu-qiang",
+      "op": "exclude",
+      "reason": "上游 OCR 空壳重复条目（与编号 #29「黑珍珠鳉」creature:hei-zhen-zhu-jiang 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-cai-hong",
+      "entityId": "creature:cai-hong",
+      "op": "exclude",
+      "reason": "上游生僻字空壳重复条目（与编号 #100「彩虹鱥」creature:cai-hong-gui 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-chi-hong",
+      "entityId": "creature:chi-hong",
+      "op": "exclude",
+      "reason": "上游 OCR 空壳重复条目（与编号 #122「赤魟」creature:chi-hong-2 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-jiang-hui-die",
+      "entityId": "creature:jiang-hui-die",
+      "op": "exclude",
+      "reason": "上游漏字空壳重复条目（与编号 #76「酢浆灰蝶」creature:cu-jiang-hui-die 重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E9%99%86%E5%9C%B0%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-hua-yu-zhi",
+      "entityId": "creature:hua-yu-zhi",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 拆字重复条目（「花魚旨」与已有「花鮨」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-gui-zhui",
+      "entityId": "creature:gui-zhui",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「鲑隹」与已有「鲑鱼」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-xiang-gui",
+      "entityId": "creature:xiang-gui",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「箱鲑」与已有「箱鲀」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-huang-jiao",
+      "entityId": "creature:huang-jiao",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「鰉角」与已有「鳇鱼」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-ji-yu-2",
+      "entityId": "creature:ji-yu-2",
+      "op": "exclude",
+      "reason": "上游 r17 繁简重复条目（「鯽鱼」与已有「鲫鱼」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-xue-zhui",
+      "entityId": "creature:xue-zhui",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「鳕隹」与已有「鳕鱼」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-chi-jiang",
+      "entityId": "creature:chi-jiang",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「赤豇」与已有「赤魟」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-fan-che-yu-tun",
+      "entityId": "creature:fan-che-yu-tun",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 拆字重复条目（「翻车魚屯」与已有「翻车鲀」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-dedupe-ge-e",
+      "entityId": "creature:ge-e",
+      "op": "exclude",
+      "reason": "上游 r17 OCR 重复条目（「革鳄」与已有「革鲹」重复）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-tags-hong-gui-2",
+      "entityId": "creature:hong-gui-2",
+      "op": "override",
+      "path": "tags",
+      "expectedBase": ["水生生物", "鱼荡四季", "全地区", "河流", "全年", "白天", "任意天气"],
+      "value": ["水生生物", "鱼荡四季", "淡水", "全地区", "河流", "全年", "白天", "任意天气"],
+      "reason": "排除重复条目「红鮭」（creature:hong-gui）前，保留其「淡水」检索标签",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-series-xiang-tun",
+      "entityId": "creature:xiang-tun",
+      "op": "override",
+      "path": "series",
+      "expectedBase": null,
+      "value": "海阔任鱼跃",
+      "reason": "合并自重复条目「箱鲑」（creature:xiang-gui）的图鉴系列信息",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-tags-xiang-tun",
+      "entityId": "creature:xiang-tun",
+      "op": "override",
+      "path": "tags",
+      "expectedBase": ["水生生物", "海阔任鱼跃", "海水", "全地区", "海洋", "全年", "白天", "雨天"],
+      "value": ["水生生物", "海阔任鱼跃", "海水", "全地区", "海洋", "近海", "全年", "白天", "雨天"],
+      "reason": "排除重复条目「箱鲑」（creature:xiang-gui）前，补充其「近海」检索标签并保留「海洋」栖息地",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-series-ge-xiu",
+      "entityId": "creature:ge-xiu",
+      "op": "override",
+      "path": "series",
+      "expectedBase": null,
+      "value": "春水鱼游",
+      "reason": "排除重复条目「革鳄」（creature:ge-e）前，合并其有效图鉴系列信息",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-spawns-ge-xiu",
+      "entityId": "creature:ge-xiu",
+      "op": "override",
+      "path": "spawns",
+      "expectedBase": [
+        {
+          "region": null,
+          "habitat": null,
+          "seasons": [],
+          "timeOfDay": null,
+          "weather": null
+        }
+      ],
+      "value": [
+        {
+          "region": "塔法",
+          "habitat": "近海",
+          "seasons": ["春", "夏"],
+          "timeOfDay": "all",
+          "weather": "any"
+        }
+      ],
+      "reason": "排除重复条目「革鳄」（creature:ge-e）前，合并其塔法/近海/春夏出没条件",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-merge-tags-ge-xiu",
+      "entityId": "creature:ge-xiu",
+      "op": "override",
+      "path": "tags",
+      "expectedBase": ["水生生物", "春水鱼游"],
+      "value": ["水生生物", "春水鱼游", "塔法", "近海", "春季", "夏季", "全天", "任意天气"],
+      "reason": "排除重复条目「革鳄」（creature:ge-e）前，合并其地区/季节/天气检索标签",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-fix-name-ku-lou-xiong-mao-hai-qiao",
+      "entityId": "creature:ku-lou-xiong-mao-hai-qiao",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "、骷髅熊猫海鞘",
+      "value": "骷髅熊猫海鞘",
+      "reason": "修正上游条目名多余前导顿号",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B5%B7%E5%B2%B8%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-fix-name-ge-xiu",
+      "entityId": "creature:ge-xiu",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "革修",
+      "value": "革鲹",
+      "reason": "修正上游 OCR 错字（对照镜像素材 革鲹.png 核实）",
+      "source": "https://github.com/qingyanghuabendan/xbgd-wiki"
+    },
+    {
+      "id": "ob-creature-fix-name-hong-ban-xin-yan-sha-xie",
+      "entityId": "creature:hong-ban-xin-yan-sha-xie",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "红斑新岩鲨蟹",
+      "value": "红斑新岩瓷蟹",
+      "reason": "修正上游 OCR 错字（对照镜像素材 红斑新岩瓷蟹.png 核实）",
+      "source": "https://github.com/qingyanghuabendan/xbgd-wiki"
+    },
+    {
+      "id": "ob-creature-fix-name-cu-jiang-hui-die",
+      "entityId": "creature:cu-jiang-hui-die",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "酢漿灰蝶",
+      "value": "酢浆灰蝶",
+      "reason": "统一繁简用字（对照镜像素材 酢浆灰蝶.png 核实）",
+      "source": "https://github.com/qingyanghuabendan/xbgd-wiki"
+    },
+    {
+      "id": "ob-creature-fix-name-zhe-luo-gui",
+      "entityId": "creature:zhe-luo-gui",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "哲罗鮭",
+      "value": "哲罗鲑",
+      "reason": "统一繁简用字（对照镜像素材 哲罗鲑.png 核实）",
+      "source": "https://github.com/qingyanghuabendan/xbgd-wiki"
+    },
+    {
+      "id": "ob-creature-fix-name-bao-wen-jiang",
+      "entityId": "creature:bao-wen-jiang",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "豹纹豇",
+      "value": "豹纹魟",
+      "reason": "修正上游 r17 OCR 偏旁错字（「豇」→「魟」）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-fix-name-xiang-ni-hua-yu-zhi",
+      "entityId": "creature:xiang-ni-hua-yu-zhi",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "香拟花魚旨",
+      "value": "香拟花鮨",
+      "reason": "修正上游 r17 OCR 拆字错字（「魚旨」→「鮨」）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    },
+    {
+      "id": "ob-creature-fix-name-bian-wei-jiang",
+      "entityId": "creature:bian-wei-jiang",
+      "op": "override",
+      "path": "name",
+      "expectedBase": "鞭尾豇",
+      "value": "鞭尾魟",
+      "reason": "修正上游 r17 OCR 偏旁错字（「豇」→「魟」）",
+      "source": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%B0%B4%E7%94%9F%E7%94%9F%E7%89%A9"
+    }
+  ]
 }

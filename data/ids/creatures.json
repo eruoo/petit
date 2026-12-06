@@ -762,7 +762,7 @@
       "id": "creature:hong-gui-2",
       "slug": "hong-gui-2",
       "sourceKey": "aquatic::红鲑",
-      "legacyIds": [],
+      "legacyIds": ["creature:hong-gui"],
       "aliases": []
     },
     {
@@ -783,7 +783,7 @@
       "id": "creature:cai-hong-gui",
       "slug": "cai-hong-gui",
       "sourceKey": "aquatic::彩虹鱥",
-      "legacyIds": [],
+      "legacyIds": ["creature:cai-hong"],
       "aliases": []
     },
     {
@@ -825,7 +825,7 @@
       "id": "creature:hei-zhen-zhu-jiang",
       "slug": "hei-zhen-zhu-jiang",
       "sourceKey": "aquatic::黑珍珠鳉",
-      "legacyIds": [],
+      "legacyIds": ["creature:hei-zhen-zhu-qiang"],
       "aliases": []
     },
     {
@@ -867,7 +867,7 @@
       "id": "creature:gui-yu-2",
       "slug": "gui-yu-2",
       "sourceKey": "aquatic::鲑鱼",
-      "legacyIds": [],
+      "legacyIds": ["creature:gui-yu"],
       "aliases": []
     },
     {
@@ -902,7 +902,7 @@
       "id": "creature:chi-hong-2",
       "slug": "chi-hong-2",
       "sourceKey": "aquatic::赤魟",
-      "legacyIds": [],
+      "legacyIds": ["creature:chi-hong"],
       "aliases": []
     },
     {
@@ -937,7 +937,7 @@
       "id": "creature:cu-jiang-hui-die",
       "slug": "cu-jiang-hui-die",
       "sourceKey": "terrestrial::酢漿灰蝶",
-      "legacyIds": [],
+      "legacyIds": ["creature:jiang-hui-die"],
       "aliases": []
     },
     {
@@ -1098,13 +1098,6 @@
       "id": "creature:ji-lan-xing-tian-niu",
       "slug": "ji-lan-xing-tian-niu",
       "sourceKey": "terrestrial::姬蓝星天牛",
-      "legacyIds": [],
-      "aliases": []
-    },
-    {
-      "id": "creature:you-du",
-      "slug": "you-du",
-      "sourceKey": "terrestrial::有毒",
       "legacyIds": [],
       "aliases": []
     },
@@ -1935,13 +1928,6 @@
       "aliases": []
     },
     {
-      "id": "creature:xing-wan",
-      "slug": "xing-wan",
-      "sourceKey": "coastal::星湾",
-      "legacyIds": [],
-      "aliases": []
-    },
-    {
       "id": "creature:pan-bao",
       "slug": "pan-bao",
       "sourceKey": "coastal::盘鲍",
@@ -1994,6 +1980,230 @@
       "id": "creature:hong-ban-xin-yan-sha-xie",
       "slug": "hong-ban-xin-yan-sha-xie",
       "sourceKey": "coastal::红斑新岩鲨蟹",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:hua-yu-zhi",
+      "slug": "hua-yu-zhi",
+      "sourceKey": "aquatic::花魚旨",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:li-yu",
+      "slug": "li-yu",
+      "sourceKey": "aquatic::鳢鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:gui-zhui",
+      "slug": "gui-zhui",
+      "sourceKey": "aquatic::鲑隹",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:xiang-gui",
+      "slug": "xiang-gui",
+      "sourceKey": "aquatic::箱鲑",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:huang-jiao",
+      "slug": "huang-jiao",
+      "sourceKey": "aquatic::鰉角",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ji-yu-2",
+      "slug": "ji-yu-2",
+      "sourceKey": "aquatic::鯽鱼",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:xue-zhui",
+      "slug": "xue-zhui",
+      "sourceKey": "aquatic::鳕隹",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:chi-jiang",
+      "slug": "chi-jiang",
+      "sourceKey": "aquatic::赤豇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:fan-che-yu-tun",
+      "slug": "fan-che-yu-tun",
+      "sourceKey": "aquatic::翻车魚屯",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ge-e",
+      "slug": "ge-e",
+      "sourceKey": "aquatic::革鳄",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:fei-shi-she-ta",
+      "slug": "fei-shi-she-ta",
+      "sourceKey": "aquatic::费氏舌鳎",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:da-tou-yin-man",
+      "slug": "da-tou-yin-man",
+      "sourceKey": "aquatic::大头蚓鳗",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:bao-wen-jiang",
+      "slug": "bao-wen-jiang",
+      "sourceKey": "aquatic::豹纹豇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:xiang-ni-hua-yu-zhi",
+      "slug": "xiang-ni-hua-yu-zhi",
+      "sourceKey": "aquatic::香拟花魚旨",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:bian-wei-jiang",
+      "slug": "bian-wei-jiang",
+      "sourceKey": "aquatic::鞭尾豇",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:hu-ban-die",
+      "slug": "hu-ban-die",
+      "sourceKey": "terrestrial::虎斑蝶",
+      "legacyIds": ["creature:you-du"],
+      "aliases": []
+    },
+    {
+      "id": "creature:lan-hua-tang-lang",
+      "slug": "lan-hua-tang-lang",
+      "sourceKey": "terrestrial::兰花螳螂",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:guang-ming-n-shen-shan-die",
+      "slug": "guang-ming-n-shen-shan-die",
+      "sourceKey": "terrestrial::光明女神闪蝶",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:yue-liang-e",
+      "slug": "yue-liang-e",
+      "sourceKey": "terrestrial::月亮蛾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ling-e",
+      "slug": "ling-e",
+      "sourceKey": "terrestrial::灵蛾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:hai-xian-ren-zhang",
+      "slug": "hai-xian-ren-zhang",
+      "sourceKey": "coastal::海仙人掌",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ge-da-quan-xie",
+      "slug": "ge-da-quan-xie",
+      "sourceKey": "coastal::疙瘩拳蟹",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:hai-kui-yan-xia",
+      "slug": "hai-kui-yan-xia",
+      "sourceKey": "coastal::海葵岩虾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:n-shen-niao-wei-ha",
+      "slug": "n-shen-niao-wei-ha",
+      "sourceKey": "coastal::女神鸟尾蛤",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:zhu-cheng",
+      "slug": "zhu-cheng",
+      "sourceKey": "coastal::竹蛏",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:bo-bi-te-chong",
+      "slug": "bo-bi-te-chong",
+      "sourceKey": "coastal::博比特虫",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:shi-san-chi-qin-xia-gu",
+      "slug": "shi-san-chi-qin-xia-gu",
+      "sourceKey": "coastal::十三齿琴虾蛄",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ku-lou-xiong-mao-hai-qiao",
+      "slug": "ku-lou-xiong-mao-hai-qiao",
+      "sourceKey": "coastal::、骷髅熊猫海鞘",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:tang-guo-tiao-wen-xia",
+      "slug": "tang-guo-tiao-wen-xia",
+      "sourceKey": "coastal::糖果条纹虾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:cai-hong-tang-lang-xia",
+      "slug": "cai-hong-tang-lang-xia",
+      "sourceKey": "coastal::彩虹螳螂虾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:ban-ma-tang-lang-xia",
+      "slug": "ban-ma-tang-lang-xia",
+      "sourceKey": "coastal::斑马螳螂虾",
+      "legacyIds": [],
+      "aliases": []
+    },
+    {
+      "id": "creature:que-wei-tang-lang-xia",
+      "slug": "que-wei-tang-lang-xia",
+      "sourceKey": "coastal::雀尾螳螂虾",
       "legacyIds": [],
       "aliases": []
     }

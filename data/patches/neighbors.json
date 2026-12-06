@@ -1,5 +1,138 @@
 {
   "schemaVersion": 1,
   "domain": "neighbors",
-  "patches": []
+  "patches": [
+    {
+      "id": "ob-neighbor-en-man-man",
+      "entityId": "neighbor:man-man",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Manna",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-mian-duo-li",
+      "entityId": "neighbor:mian-duo-li",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Medowlyn",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-huan-xue",
+      "entityId": "neighbor:huan-xue",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Frostia",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-re-bei-er",
+      "entityId": "neighbor:re-bei-er",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Rebella",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-yi-zuo-qi",
+      "entityId": "neighbor:yi-zuo-qi",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Isaki",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-yun-guo",
+      "entityId": "neighbor:yun-guo",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Yunguo",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-duo-jie-lang",
+      "entityId": "neighbor:duo-jie-lang",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Dorjelang",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-sa-fei-li",
+      "entityId": "neighbor:sa-fei-li",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Msafiri",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-na-lei-na",
+      "entityId": "neighbor:na-lei-na",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Nerina",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-ha-pei-nuo",
+      "entityId": "neighbor:ha-pei-nuo",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Harpeno",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-ti-ka",
+      "entityId": "neighbor:ti-ka",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Tika",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    },
+    {
+      "id": "ob-neighbor-en-he-yu",
+      "entityId": "neighbor:he-yu",
+      "op": "override",
+      "path": "enName",
+      "expectedBase": null,
+      "value": "Heyu",
+      "markVerified": true,
+      "reason": "补充公测官方英文名（跨站核对 petitplanetdb.wiki/neighbors）",
+      "source": "https://petitplanetdb.wiki/neighbors"
+    }
+  ]
 }

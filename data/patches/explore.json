@@ -1,5 +1,335 @@
 {
   "schemaVersion": 1,
   "domain": "explore",
-  "patches": []
+  "patches": [
+    {
+      "id": "ob-global-code-ptpl1204",
+      "entityId": "explore:code-ptpl1204",
+      "op": "add",
+      "value": {
+        "id": "explore:code-ptpl1204",
+        "slug": "code-ptpl1204",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "PTPL1204",
+        "enName": "PTPL1204",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服公测前瞻兑换码：奇物海哨 ×10（限时卡池 10 连）",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards", "endDate"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "PTPL1204"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 2027-01-03 截止",
+        "startDate": "2026-12-04",
+        "endDate": "2027-01-03 10:00 (UTC+8)",
+        "code": "PTPL1204",
+        "rewards": "奇物海哨 ×10（Curio Sea Whistle ×10）",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 公测已核实前瞻兑换码（与国服兑换码分标签展示）",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-eb6bzw2fk4yv",
+      "entityId": "explore:code-eb6bzw2fk4yv",
+      "op": "add",
+      "value": {
+        "id": "explore:code-eb6bzw2fk4yv",
+        "slug": "code-eb6bzw2fk4yv",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "EB6BZW2FK4YV",
+        "enName": "EB6BZW2FK4YV",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服开服礼兑换码：小海哨 ×1、露芽 ×60",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards", "endDate"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "EB6BZW2FK4YV"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 2027-02-24 截止",
+        "startDate": "2026-12-04",
+        "endDate": "2027-02-24 23:59 (UTC+8)",
+        "code": "EB6BZW2FK4YV",
+        "rewards": "小海哨 ×1、露芽 ×60",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 开服礼兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-cuptpl1204",
+      "entityId": "explore:code-cuptpl1204",
+      "op": "add",
+      "value": {
+        "id": "explore:code-cuptpl1204",
+        "slug": "code-cuptpl1204",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "CUPTPL1204",
+        "enName": "CUPTPL1204",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服倒计时活动兑换码：石英 ×1、碎石 ×10、碎钱 ×100",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards", "endDate"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "CUPTPL1204"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 2027-02-24 截止",
+        "startDate": "2026-12-04",
+        "endDate": "2027-02-24 23:59 (UTC+8)",
+        "code": "CUPTPL1204",
+        "rewards": "石英 ×1、碎石 ×10、碎钱 ×100",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 倒计时活动兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-ptpl1204cozy",
+      "entityId": "explore:code-ptpl1204cozy",
+      "op": "add",
+      "value": {
+        "id": "explore:code-ptpl1204cozy",
+        "slug": "code-ptpl1204cozy",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "PTPL1204COZY",
+        "enName": "PTPL1204COZY",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服创作者合作兑换码：露芽 ×60",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards", "endDate"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "PTPL1204COZY"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 2027-02-24 截止",
+        "startDate": "2026-12-04",
+        "endDate": "2027-02-24 23:59 (UTC+8)",
+        "code": "PTPL1204COZY",
+        "rewards": "露芽 ×60",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 创作者合作兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-ptpl1204chiitan",
+      "entityId": "explore:code-ptpl1204chiitan",
+      "op": "add",
+      "value": {
+        "id": "explore:code-ptpl1204chiitan",
+        "slug": "code-ptpl1204chiitan",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "PTPL1204CHIITAN",
+        "enName": "PTPL1204CHIITAN",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服创作者合作兑换码：碎钱 ×100、石英 ×2",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "PTPL1204CHIITAN"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 开服期间有效",
+        "startDate": "2026-12-04",
+        "endDate": "公测开服期间",
+        "code": "PTPL1204CHIITAN",
+        "rewards": "碎钱 ×100、石英 ×2",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 创作者合作兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-ptpl1204smurfs",
+      "entityId": "explore:code-ptpl1204smurfs",
+      "op": "add",
+      "value": {
+        "id": "explore:code-ptpl1204smurfs",
+        "slug": "code-ptpl1204smurfs",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "PTPL1204SMURFS",
+        "enName": "PTPL1204SMURFS",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服创作者合作兑换码：碎钱 ×100、热木 ×10",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "PTPL1204SMURFS"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 开服期间有效",
+        "startDate": "2026-12-04",
+        "endDate": "公测开服期间",
+        "code": "PTPL1204SMURFS",
+        "rewards": "碎钱 ×100、热木 ×10",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 创作者合作兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    },
+    {
+      "id": "ob-global-code-ptpl1204muffin",
+      "entityId": "explore:code-ptpl1204muffin",
+      "op": "add",
+      "value": {
+        "id": "explore:code-ptpl1204muffin",
+        "slug": "code-ptpl1204muffin",
+        "legacyIds": [],
+        "domain": "explore",
+        "facets": ["collectible"],
+        "name": "PTPL1204MUFFIN",
+        "enName": "PTPL1204MUFFIN",
+        "aliases": [],
+        "quality": "gold",
+        "icon": null,
+        "description": "国际服创作者合作兑换码：碎钱 ×100、原木 ×10",
+        "acquisition": "国际服游戏内设置 → 兑换码 或 HoYoverse 官方兑换页",
+        "tags": ["公测兑换码", "国际服"],
+        "versionStatus": "ob-verified",
+        "verifiedFields": ["code", "rewards", "endDate"],
+        "sources": [
+          {
+            "site": "petitplanetdb.wiki",
+            "page": "codes",
+            "url": "https://petitplanetdb.wiki/codes",
+            "revision": null,
+            "updatedAt": "2026-12-05",
+            "retrievedAt": "2026-12-05T15:12:00.000Z"
+          }
+        ],
+        "externalRefs": {
+          "petitplanetdb": {
+            "title": "codes",
+            "key": "PTPL1204MUFFIN"
+          }
+        },
+        "exploreCategory": "redeem-code",
+        "subType": "国际服 · 2027-02-24 截止",
+        "startDate": "2026-12-04",
+        "endDate": "2027-02-24 23:59 (UTC+8)",
+        "code": "PTPL1204MUFFIN",
+        "rewards": "碎钱 ×100、原木 ×10",
+        "unlockCondition": null
+      },
+      "reason": "补充国际服 v1.0.0 创作者合作兑换码",
+      "source": "https://petitplanetdb.wiki/codes"
+    }
+  ]
 }

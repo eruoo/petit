@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "domain": "flora",
-  "generatedAt": "2026-12-05T09:08:29.912Z",
+  "generatedAt": "2026-12-05T16:02:01.213Z",
   "sourceSummary": [
     {
       "site": "xbgdwiki.com",
@@ -9,7 +9,7 @@
       "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
       "revision": "1",
       "updatedAt": "2026-10-10 14:02:32",
-      "retrievedAt": "2026-12-05T09:08:29.912Z"
+      "retrievedAt": "2026-12-05T16:02:01.213Z"
     },
     {
       "site": "xbgdwiki.com",
@@ -17,7 +17,7 @@
       "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
       "revision": "9",
       "updatedAt": "2026-12-05 05:06:38",
-      "retrievedAt": "2026-12-05T09:08:29.912Z"
+      "retrievedAt": "2026-12-05T16:02:01.213Z"
     }
   ],
   "items": [
@@ -31,7 +31,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-5637cbc0fdac",
       "description": "从小麦株上采摘下来的小麦， 很常见，烹饪时常作为主食。",
       "acquisition": "种植",
       "tags": ["作物", "小麦", "一般果实", "横版果实"],
@@ -44,7 +44,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -60,7 +60,7 @@
           "key": "normal",
           "name": "小麦",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-5637cbc0fdac",
           "description": "从小麦株上采摘下来的小麦， 很常见，烹饪时常作为主食。",
           "tags": ["作物", "小麦", "一般果实", "横版果实"]
         },
@@ -68,7 +68,7 @@
           "key": "small",
           "name": "瘦小小麦",
           "quality": "white",
-          "icon": null,
+          "icon": "media-ef3063405322",
           "description": "从小麦株上采摘下来的小麦， 有些瘦小，不影响食用。",
           "tags": ["作物", "小麦", "瘦弱果实", "横版果实"]
         },
@@ -76,7 +76,7 @@
           "key": "exotic",
           "name": "奇异小麦",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-273bddbfa298",
           "description": "从小麦株采摘下来的小麦， 形色奇异，涂上了丰收的“腮红”。",
           "tags": ["作物", "小麦", "异形果实", "横版果实"]
         },
@@ -84,7 +84,7 @@
           "key": "bountiful",
           "name": "丰硕小麦",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-7568e6cac9b3",
           "description": "从小麦株采摘下来的小麦， 非常丰硕，粒粒皆……能煮一碗粥！",
           "tags": ["作物", "小麦", "巨大果实", "横版果实"]
         },
@@ -92,7 +92,7 @@
           "key": "dream-king",
           "name": "梦幻果王小麦",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-e75eab8575f1",
           "description": "人人梦寐以求的果王！ 谁，在丰收的梦里，探出了头？",
           "tags": ["作物", "小麦", "奇特果实", "横版果实"]
         }
@@ -108,7 +108,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-7d0fa00e1372",
       "description": "从番茄株上采摘下来的果实， 很常见，看起来，生了“一堆”气。",
       "acquisition": "种植",
       "tags": ["作物", "番茄", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -121,7 +121,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -137,7 +137,7 @@
           "key": "normal",
           "name": "番茄",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-7d0fa00e1372",
           "description": "从番茄株上采摘下来的果实， 很常见，看起来，生了“一堆”气。",
           "tags": ["作物", "番茄", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -145,7 +145,7 @@
           "key": "small",
           "name": "瘦小番茄",
           "quality": "white",
-          "icon": null,
+          "icon": "media-19204e65abe0",
           "description": "从番茄株上采摘下来的果实， 有些瘦小，不影响食用。",
           "tags": ["作物", "番茄", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -153,7 +153,7 @@
           "key": "exotic",
           "name": "奇异番茄",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-719ccd39c622",
           "description": "从番茄株上采摘下来的果实， 形色奇异，“鼻子”圆圆。",
           "tags": ["作物", "番茄", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -161,7 +161,7 @@
           "key": "bountiful",
           "name": "丰硕番茄",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-2c71bd1375b1",
           "description": "从番茄株上采摘下来的果实， 非常丰硕，在发自己的“光”。",
           "tags": ["作物", "番茄", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -169,7 +169,7 @@
           "key": "dream-king",
           "name": "梦幻果王番茄",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-dd9b7e48d4b1",
           "description": "人人梦寐以求的果王！ 被自然，雕刻出“生气勃勃”的模样。",
           "tags": ["作物", "番茄", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -185,7 +185,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-bfd21d72cc55",
       "description": "从百香果株上采摘下来的百香果， 很常见，自带百般香气。",
       "acquisition": "种植",
       "tags": ["作物", "百香果", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -198,7 +198,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -214,7 +214,7 @@
           "key": "normal",
           "name": "百香果",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-bfd21d72cc55",
           "description": "从百香果株上采摘下来的百香果， 很常见，自带百般香气。",
           "tags": ["作物", "百香果", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -222,7 +222,7 @@
           "key": "small",
           "name": "瘦小百香果",
           "quality": "white",
-          "icon": null,
+          "icon": "media-38b46c99f09f",
           "description": "从百香果株上采摘下来的百香果， 有些瘦小，不影响食用。",
           "tags": ["作物", "百香果", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -230,7 +230,7 @@
           "key": "exotic",
           "name": "奇异百香果",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-3155f211f504",
           "description": "从百香果株上采摘下来的百香果， 形色奇异，鼻子……是闻到了香味吗？",
           "tags": ["作物", "百香果", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -238,7 +238,7 @@
           "key": "bountiful",
           "name": "丰硕百香果",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-03457f6dc0c6",
           "description": "从百香果株上采摘下来的百香果， 非常丰硕，这颗“星球”里，也住着香气扑鼻的居民吗？",
           "tags": ["作物", "百香果", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -246,7 +246,7 @@
           "key": "dream-king",
           "name": "梦幻果王百香果",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-e3f211872251",
           "description": "人人梦寐以求的果王！ 金灿灿的果实，比黄金更香甜！",
           "tags": ["作物", "百香果", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -262,7 +262,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-c955e28215e5",
       "description": "从藤蔓处采摘下来的甜瓜， 很常见，适合做果饮或配菜。",
       "acquisition": "种植",
       "tags": ["作物", "甜瓜", "一般果实", "屏蔽自动装备", "手持食物", "禾夏"],
@@ -275,7 +275,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -291,7 +291,7 @@
           "key": "normal",
           "name": "甜瓜",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-c955e28215e5",
           "description": "从藤蔓处采摘下来的甜瓜， 很常见，适合做果饮或配菜。",
           "tags": ["作物", "甜瓜", "一般果实", "屏蔽自动装备", "手持食物", "禾夏"]
         },
@@ -299,7 +299,7 @@
           "key": "small",
           "name": "瘦小甜瓜",
           "quality": "white",
-          "icon": null,
+          "icon": "media-2423a036b3ad",
           "description": "从藤蔓处采摘下来的甜瓜， 有些瘦小，不影响食用。",
           "tags": ["作物", "甜瓜", "瘦弱果实", "屏蔽自动装备", "手持食物", "禾夏"]
         },
@@ -307,7 +307,7 @@
           "key": "exotic",
           "name": "奇异甜瓜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-be7e42ddc9b7",
           "description": "从藤蔓处采摘下来的甜瓜， 形色奇异，吃前，最好摘下它的“小帽子”。",
           "tags": ["作物", "甜瓜", "异形果实", "屏蔽自动装备", "手持食物", "禾夏"]
         },
@@ -315,7 +315,7 @@
           "key": "bountiful",
           "name": "丰硕甜瓜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-49e6310d0739",
           "description": "从藤蔓处采摘下来的丰硕甜瓜， 非常丰硕，一只手抱不住……不过、一根藤可以！",
           "tags": ["作物", "甜瓜", "巨大果实", "屏蔽自动装备", "手持食物", "禾夏"]
         },
@@ -323,7 +323,7 @@
           "key": "dream-king",
           "name": "梦幻果王甜瓜",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-9ebb86c5e79c",
           "description": "人人梦寐以求的果王！ 被自己甜甜的成长惊艳了。",
           "tags": ["作物", "甜瓜", "奇特果实", "屏蔽自动装备", "手持食物", "禾夏"]
         }
@@ -339,7 +339,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-55562594e9f5",
       "description": "从水稻株上采摘下来的水稻， 很常见，是禾夏人钟爱的主食。",
       "acquisition": "种植",
       "tags": ["作物", "水稻", "一般果实", "横版果实", "禾夏"],
@@ -352,7 +352,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -368,7 +368,7 @@
           "key": "normal",
           "name": "水稻",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-55562594e9f5",
           "description": "从水稻株上采摘下来的水稻， 很常见，是禾夏人钟爱的主食。",
           "tags": ["作物", "水稻", "一般果实", "横版果实", "禾夏"]
         },
@@ -376,7 +376,7 @@
           "key": "small",
           "name": "瘦小水稻",
           "quality": "white",
-          "icon": null,
+          "icon": "media-2aa1bcc5216f",
           "description": "从水稻株上采摘下来的水稻， 有些瘦小，不影响食用。",
           "tags": ["作物", "水稻", "瘦弱果实", "横版果实", "禾夏"]
         },
@@ -384,7 +384,7 @@
           "key": "exotic",
           "name": "奇异水稻",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-d3ae94439f85",
           "description": "从水稻株采摘下来的水稻， 形色奇异，是吸饱了阳光的缘故吗？",
           "tags": ["作物", "水稻", "异形果实", "横版果实", "禾夏"]
         },
@@ -392,7 +392,7 @@
           "key": "bountiful",
           "name": "丰硕水稻",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-4c225495685a",
           "description": "从水稻株采摘下来的水稻， 非常丰硕，与一位老人共享禾下乘凉的梦。",
           "tags": ["作物", "水稻", "巨大果实", "横版果实", "禾夏"]
         },
@@ -400,7 +400,7 @@
           "key": "dream-king",
           "name": "梦幻果王水稻",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-1a494dcfa0a1",
           "description": "人人梦寐以求的果王！ 稻穗抬起头，唤醒了丰收的梦。",
           "tags": ["作物", "水稻", "奇特果实", "横版果实", "禾夏"]
         }
@@ -416,7 +416,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-e56d30a3af9e",
       "description": "从根茎处采摘下来的土豆， 很常见，烤或煮都很合适。",
       "acquisition": "种植",
       "tags": ["作物", "土豆", "一般果实"],
@@ -429,7 +429,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -445,7 +445,7 @@
           "key": "normal",
           "name": "土豆",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-e56d30a3af9e",
           "description": "从根茎处采摘下来的土豆， 很常见，烤或煮都很合适。",
           "tags": ["作物", "土豆", "一般果实"]
         },
@@ -453,7 +453,7 @@
           "key": "small",
           "name": "瘦小土豆",
           "quality": "white",
-          "icon": null,
+          "icon": "media-03a15b003612",
           "description": "从根茎处采摘下来的土豆， 有些瘦小，不影响食用。",
           "tags": ["作物", "土豆", "瘦弱果实"]
         },
@@ -461,7 +461,7 @@
           "key": "exotic",
           "name": "奇异土豆",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-5e56aeb10277",
           "description": "从根茎处采摘下来的土豆， 形色奇异，聚在一起好像很开心。",
           "tags": ["作物", "土豆", "异形果实"]
         },
@@ -469,7 +469,7 @@
           "key": "bountiful",
           "name": "丰硕土豆",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-48dc6127bd66",
           "description": "从根茎处采摘下来的丰硕土豆， 大得像等不及要从土里冒出来。",
           "tags": ["作物", "土豆", "巨大果实"]
         },
@@ -477,7 +477,7 @@
           "key": "dream-king",
           "name": "梦幻果王土豆",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-71e6936e785f",
           "description": "人人梦寐以求的果王！ 看起来像在做鬼脸。",
           "tags": ["作物", "土豆", "奇特果实"]
         }
@@ -493,7 +493,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-e924031c31c6",
       "description": "从菠萝株上采摘下来的菠萝， 很常见，烹煮烤榨都好吃。",
       "acquisition": "种植",
       "tags": ["作物", "菠萝", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -506,7 +506,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -522,7 +522,7 @@
           "key": "normal",
           "name": "菠萝",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-e924031c31c6",
           "description": "从菠萝株上采摘下来的菠萝， 很常见，烹煮烤榨都好吃。",
           "tags": ["作物", "菠萝", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -530,7 +530,7 @@
           "key": "small",
           "name": "瘦小菠萝",
           "quality": "white",
-          "icon": null,
+          "icon": "media-58ced24637ed",
           "description": "从菠萝株上采摘下来的菠萝， 有些瘦小，不影响食用。",
           "tags": ["作物", "菠萝", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -538,7 +538,7 @@
           "key": "exotic",
           "name": "奇异菠萝",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-46401ce5ed0a",
           "description": "从菠萝株上采摘下来的菠萝， 鲜艳的果实可能有毒，菠萝除外。",
           "tags": ["作物", "菠萝", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -546,7 +546,7 @@
           "key": "bountiful",
           "name": "丰硕菠萝",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-a633a1c87176",
           "description": "从菠萝株上采摘下来的丰硕菠萝， 请小心，被菠萝砸晕的概率不为零。",
           "tags": ["作物", "菠萝", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -554,7 +554,7 @@
           "key": "dream-king",
           "name": "梦幻果王菠萝",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-47080c9a3c2a",
           "description": "人人梦寐以求的果王！ 看起来很和蔼…… 嗯？和蔼？",
           "tags": ["作物", "菠萝", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -570,7 +570,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-f2dd4dfc4f29",
       "description": "从菜从中采摘下来的卷心菜， 很常见，榨汁或烹煮都合适。",
       "acquisition": "种植",
       "tags": ["作物", "卷心菜", "一般果实"],
@@ -583,7 +583,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -599,7 +599,7 @@
           "key": "normal",
           "name": "卷心菜",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-f2dd4dfc4f29",
           "description": "从菜从中采摘下来的卷心菜， 很常见，榨汁或烹煮都合适。",
           "tags": ["作物", "卷心菜", "一般果实"]
         },
@@ -607,7 +607,7 @@
           "key": "small",
           "name": "瘦小卷心菜",
           "quality": "white",
-          "icon": null,
+          "icon": "media-cb26d83a75c9",
           "description": "从菜丛里采摘下来的卷心菜， 有些瘦小，不影响食用。",
           "tags": ["作物", "卷心菜", "瘦弱果实"]
         },
@@ -615,7 +615,7 @@
           "key": "exotic",
           "name": "奇异卷心菜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-afca61e68150",
           "description": "从菜从中采摘下来的卷心菜， 形色奇异，叶片仿佛在画心。",
           "tags": ["作物", "卷心菜", "异形果实"]
         },
@@ -623,7 +623,7 @@
           "key": "bountiful",
           "name": "丰硕卷心菜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-d84c3f229ae9",
           "description": "从菜从中采摘下来的卷心菜， 大得像一盆绽开的盆景。",
           "tags": ["作物", "卷心菜", "巨大果实"]
         },
@@ -631,7 +631,7 @@
           "key": "dream-king",
           "name": "梦幻果王卷心菜",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-c440d77ddae7",
           "description": "人人梦寐以求的果王！ 卷心菜卧在其中。",
           "tags": ["作物", "卷心菜", "奇特果实"]
         }
@@ -647,7 +647,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-b52d780d6735",
       "description": "从辣椒株上采摘下来的辣椒， 很常见，烹饪时带来特殊滋味。",
       "acquisition": "种植",
       "tags": ["作物", "辣椒", "一般果实", "塔法"],
@@ -660,7 +660,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -676,7 +676,7 @@
           "key": "normal",
           "name": "辣椒",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-b52d780d6735",
           "description": "从辣椒株上采摘下来的辣椒， 很常见，烹饪时带来特殊滋味。",
           "tags": ["作物", "辣椒", "一般果实", "塔法"]
         },
@@ -684,7 +684,7 @@
           "key": "small",
           "name": "瘦小辣椒",
           "quality": "white",
-          "icon": null,
+          "icon": "media-658bc57ff241",
           "description": "从辣椒株上采摘下来的辣椒， 有些瘦小，不影响食用。",
           "tags": ["作物", "辣椒", "瘦弱果实", "塔法"]
         },
@@ -692,7 +692,7 @@
           "key": "exotic",
           "name": "奇异辣椒",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-de9dddc08ddf",
           "description": "从辣椒株上采摘下来的辣椒， 形色奇异，像点亮田地的小灯笼。",
           "tags": ["作物", "辣椒", "异形果实", "塔法"]
         },
@@ -700,7 +700,7 @@
           "key": "bountiful",
           "name": "丰硕辣椒",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-47764fa0c39c",
           "description": "从辣椒株上采摘下来的丰硕辣椒， 远看像一大团火在燃烧。",
           "tags": ["作物", "辣椒", "巨大果实", "塔法"]
         },
@@ -708,7 +708,7 @@
           "key": "dream-king",
           "name": "梦幻果王辣椒",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-20d90552bfc4",
           "description": "人人梦寐以求的果王！ 像戴着个小帽子。",
           "tags": ["作物", "辣椒", "奇特果实", "塔法"]
         }
@@ -724,7 +724,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-de65f1198dce",
       "description": "从玉米株上采摘下来的玉米， 很常见，是主食，是配菜，是一切可能。",
       "acquisition": "种植",
       "tags": ["作物", "玉米", "一般果实", "塔法"],
@@ -737,7 +737,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -753,7 +753,7 @@
           "key": "normal",
           "name": "玉米",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-de65f1198dce",
           "description": "从玉米株上采摘下来的玉米， 很常见，是主食，是配菜，是一切可能。",
           "tags": ["作物", "玉米", "一般果实", "塔法"]
         },
@@ -761,7 +761,7 @@
           "key": "small",
           "name": "瘦小玉米",
           "quality": "white",
-          "icon": null,
+          "icon": "media-c103e7ad82de",
           "description": "从玉米株上采摘下来的玉米， 有些瘦小，不影响食用。",
           "tags": ["作物", "玉米", "瘦弱果实", "塔法"]
         },
@@ -769,7 +769,7 @@
           "key": "exotic",
           "name": "奇异玉米",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-5e1e8dbbaff1",
           "description": "从玉米株上采摘下来的玉米， 它看起来很热，但这应该是错觉。",
           "tags": ["作物", "玉米", "异形果实", "塔法"]
         },
@@ -777,7 +777,7 @@
           "key": "bountiful",
           "name": "丰硕玉米",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-b76a12117634",
           "description": "从玉米株上采摘下来的丰硕玉米， 玉米粒饱满到快要蹦出来。",
           "tags": ["作物", "玉米", "巨大果实", "塔法"]
         },
@@ -785,7 +785,7 @@
           "key": "dream-king",
           "name": "梦幻果王玉米",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-51b681c97008",
           "description": "人人梦寐以求的果王！ 有股帝王般的气势， 不能低头，王冠会掉。",
           "tags": ["作物", "玉米", "奇特果实", "塔法"]
         }
@@ -801,7 +801,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-a03dd578253d",
       "description": "从草莓株上采摘下来的草莓， 甜甜的，很适合用来烹饪甜蜜的食物。",
       "acquisition": "种植",
       "tags": ["作物", "草莓", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -814,7 +814,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -830,7 +830,7 @@
           "key": "normal",
           "name": "草莓",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-a03dd578253d",
           "description": "从草莓株上采摘下来的草莓， 甜甜的，很适合用来烹饪甜蜜的食物。",
           "tags": ["作物", "草莓", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -838,7 +838,7 @@
           "key": "small",
           "name": "瘦小草莓",
           "quality": "white",
-          "icon": null,
+          "icon": "media-b1f68c0409f0",
           "description": "从草莓株上采摘下来的草莓， 有些瘦小，不影响食用。",
           "tags": ["作物", "草莓", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -846,7 +846,7 @@
           "key": "exotic",
           "name": "奇异草莓",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-d28cd95f2e7b",
           "description": "从草莓株采摘下来的草莓， 形色奇异，拥有白巧克力一般的色彩。",
           "tags": ["作物", "草莓", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -854,7 +854,7 @@
           "key": "bountiful",
           "name": "丰硕草莓",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-073cb94c6727",
           "description": "从草莓株上采摘下来的丰硕草莓， 饱满多汁，仿佛一触即破。",
           "tags": ["作物", "草莓", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -862,7 +862,7 @@
           "key": "dream-king",
           "name": "梦幻果王草莓",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-837a37afc33a",
           "description": "人人梦寐以求的果王！ 白宝石一般珠圆玉润，画出甜甜爱心。",
           "tags": ["作物", "草莓", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -878,7 +878,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-5561b3986177",
       "description": "从黄瓜藤上采摘下来的黄瓜， 清新爽口，烹饪后别有一番滋味。",
       "acquisition": "种植",
       "tags": ["作物", "黄瓜", "一般果实"],
@@ -891,7 +891,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -907,7 +907,7 @@
           "key": "normal",
           "name": "黄瓜",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-5561b3986177",
           "description": "从黄瓜藤上采摘下来的黄瓜， 清新爽口，烹饪后别有一番滋味。",
           "tags": ["作物", "黄瓜", "一般果实"]
         },
@@ -915,7 +915,7 @@
           "key": "small",
           "name": "瘦小黄瓜",
           "quality": "white",
-          "icon": null,
+          "icon": "media-d73e2d7c4adc",
           "description": "从黄瓜藤采摘下来的黄瓜， 有些瘦小，不影响食用。",
           "tags": ["作物", "黄瓜", "瘦弱果实"]
         },
@@ -923,7 +923,7 @@
           "key": "exotic",
           "name": "奇异黄瓜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-68cb87be052f",
           "description": "从黄瓜藤上采摘下来的黄瓜， 形色奇异，亮亮的，感觉像在发光。",
           "tags": ["作物", "黄瓜", "异形果实"]
         },
@@ -931,7 +931,7 @@
           "key": "bountiful",
           "name": "丰硕黄瓜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-8cbf625a7528",
           "description": "从黄瓜藤上采摘下来的丰硕黄瓜， 从很远就能闻到清新的气息。",
           "tags": ["作物", "黄瓜", "巨大果实"]
         },
@@ -939,7 +939,7 @@
           "key": "dream-king",
           "name": "梦幻果王黄瓜",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-78c4d61e4477",
           "description": "人人梦寐以求的果王！ 在田地里，点亮一盏黄色的光。",
           "tags": ["作物", "黄瓜", "奇特果实"]
         }
@@ -955,7 +955,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-3290af64fec3",
       "description": "从地里拔起的胡萝卜， 很健康，长势很健康，食用起来也是。",
       "acquisition": "种植",
       "tags": ["作物", "胡萝卜", "一般果实"],
@@ -968,7 +968,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -984,7 +984,7 @@
           "key": "normal",
           "name": "胡萝卜",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-3290af64fec3",
           "description": "从地里拔起的胡萝卜， 很健康，长势很健康，食用起来也是。",
           "tags": ["作物", "胡萝卜", "一般果实"]
         },
@@ -992,7 +992,7 @@
           "key": "small",
           "name": "瘦小胡萝卜",
           "quality": "white",
-          "icon": null,
+          "icon": "media-d5fa0e748c8c",
           "description": "从地里拔起的胡萝卜， 有些瘦小，不影响食用。",
           "tags": ["作物", "胡萝卜", "瘦弱果实"]
         },
@@ -1000,7 +1000,7 @@
           "key": "exotic",
           "name": "奇异胡萝卜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-5a4497636352",
           "description": "从地里拔起的胡萝卜， 好像被大地憋红了脸。",
           "tags": ["作物", "胡萝卜", "异形果实"]
         },
@@ -1008,7 +1008,7 @@
           "key": "bountiful",
           "name": "丰硕胡萝卜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-2ca19c4d4dbc",
           "description": "从地里拔起的胡萝卜， 很丰硕，在星空街市应该很受欢迎。",
           "tags": ["作物", "胡萝卜", "巨大果实"]
         },
@@ -1016,7 +1016,7 @@
           "key": "dream-king",
           "name": "梦幻果王胡萝卜",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-bc13770bb78d",
           "description": "人人梦寐以求的果王！ 巨大而梦幻，像一座动画中走出来的小房子。",
           "tags": ["作物", "胡萝卜", "奇特果实"]
         }
@@ -1032,7 +1032,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-81ec80b3f0ce",
       "description": "从茄子株上采摘下来的茄子， 盈盈紫紫，挂满枝。",
       "acquisition": "种植",
       "tags": ["作物", "茄子", "一般果实"],
@@ -1045,7 +1045,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1061,7 +1061,7 @@
           "key": "normal",
           "name": "茄子",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-81ec80b3f0ce",
           "description": "从茄子株上采摘下来的茄子， 盈盈紫紫，挂满枝。",
           "tags": ["作物", "茄子", "一般果实"]
         },
@@ -1069,7 +1069,7 @@
           "key": "small",
           "name": "瘦小茄子",
           "quality": "white",
-          "icon": null,
+          "icon": "media-ebc837b8be1f",
           "description": "从茄子株上采摘下来的茄子， 有些瘦小，不影响食用。",
           "tags": ["作物", "茄子", "瘦弱果实"]
         },
@@ -1077,7 +1077,7 @@
           "key": "exotic",
           "name": "奇异茄子",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-fb9044f53939",
           "description": "从茄子株采摘下来的茄子， 形色奇异，仿佛坐在雪里。",
           "tags": ["作物", "茄子", "异形果实"]
         },
@@ -1085,7 +1085,7 @@
           "key": "bountiful",
           "name": "丰硕茄子",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-70fc4d0a55be",
           "description": "从茄子株上采摘下来的茄子， 很丰硕，几乎直坠大地。",
           "tags": ["作物", "茄子", "巨大果实"]
         },
@@ -1093,7 +1093,7 @@
           "key": "dream-king",
           "name": "梦幻果王茄子",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-46bc86994c09",
           "description": "人人梦寐以求的果王！ 有着梦幻如油画般的色彩。",
           "tags": ["作物", "茄子", "奇特果实"]
         }
@@ -1109,7 +1109,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-76f8afaf2e02",
       "description": "从地里拔起的大蒜， 蒜瓣饱满，辛香浓郁。",
       "acquisition": "种植",
       "tags": ["作物", "大蒜", "一般果实"],
@@ -1122,7 +1122,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1138,7 +1138,7 @@
           "key": "normal",
           "name": "大蒜",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-76f8afaf2e02",
           "description": "从地里拔起的大蒜， 蒜瓣饱满，辛香浓郁。",
           "tags": ["作物", "大蒜", "一般果实"]
         },
@@ -1146,7 +1146,7 @@
           "key": "small",
           "name": "瘦小大蒜",
           "quality": "white",
-          "icon": null,
+          "icon": "media-af69f809788f",
           "description": "从地里拔起的大蒜， 有些瘦小，不影响食用。",
           "tags": ["作物", "大蒜", "瘦弱果实"]
         },
@@ -1154,7 +1154,7 @@
           "key": "exotic",
           "name": "奇异大蒜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-5fc1766058db",
           "description": "从地里拔起的大蒜， 形色奇异，紫色似乎更有风味。",
           "tags": ["作物", "大蒜", "异形果实"]
         },
@@ -1162,7 +1162,7 @@
           "key": "bountiful",
           "name": "丰硕大蒜",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-be6dbd2fccc5",
           "description": "从地里拔起的大蒜， 个头很大，看起来能做很多道菜。",
           "tags": ["作物", "大蒜", "巨大果实"]
         },
@@ -1170,7 +1170,7 @@
           "key": "dream-king",
           "name": "梦幻果王大蒜",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-2c9d4b4ecfa9",
           "description": "人人梦寐以求的果王！ 盈盈紫光，赐予一场辛辣绮梦。",
           "tags": ["作物", "大蒜", "奇特果实"]
         }
@@ -1186,7 +1186,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-052f8dc36fd9",
       "description": "从火龙果株上采摘下来的火龙果， 剥开火红的外皮，果肉清甜爽口。",
       "acquisition": "种植",
       "tags": ["作物", "火龙果", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -1199,7 +1199,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1215,7 +1215,7 @@
           "key": "normal",
           "name": "火龙果",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-052f8dc36fd9",
           "description": "从火龙果株上采摘下来的火龙果， 剥开火红的外皮，果肉清甜爽口。",
           "tags": ["作物", "火龙果", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1223,7 +1223,7 @@
           "key": "small",
           "name": "瘦小火龙果",
           "quality": "white",
-          "icon": null,
+          "icon": "media-ba9d4ecabea3",
           "description": "从火龙果株上采摘下来的火龙果， 有些瘦小，不影响食用。",
           "tags": ["作物", "火龙果", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1231,7 +1231,7 @@
           "key": "exotic",
           "name": "奇异火龙果",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-51f0769d2336",
           "description": "从火龙果株采摘下来的火龙果， 金灿灿的，像被阳光镀过一层。",
           "tags": ["作物", "火龙果", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1239,7 +1239,7 @@
           "key": "bountiful",
           "name": "丰硕火龙果",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-86cdcd46941d",
           "description": "从火龙果株上采摘下来的火龙果， 苞片如鳞层层撑开，暗示着饱满的果肉。",
           "tags": ["作物", "火龙果", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1247,7 +1247,7 @@
           "key": "dream-king",
           "name": "梦幻果王火龙果",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-fc9fdd7d84c5",
           "description": "人人梦寐以求的果王！ 像大地燃起的一团金色火焰。",
           "tags": ["作物", "火龙果", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -1263,7 +1263,7 @@
       "enName": null,
       "aliases": [],
       "quality": "blue",
-      "icon": null,
+      "icon": "media-1d433718c6ab",
       "description": "从蓝莓株上采摘下来的蓝莓， 很常见，酸甜可口。",
       "acquisition": "种植",
       "tags": ["作物", "蓝莓", "一般果实", "屏蔽自动装备", "手持食物"],
@@ -1276,7 +1276,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1292,7 +1292,7 @@
           "key": "normal",
           "name": "蓝莓",
           "quality": "blue",
-          "icon": null,
+          "icon": "media-1d433718c6ab",
           "description": "从蓝莓株上采摘下来的蓝莓， 很常见，酸甜可口。",
           "tags": ["作物", "蓝莓", "一般果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1300,7 +1300,7 @@
           "key": "small",
           "name": "瘦小蓝莓",
           "quality": "white",
-          "icon": null,
+          "icon": "media-b7e6a3d84221",
           "description": "从蓝莓株上采摘下来的蓝莓， 有些瘦小，不影响食用。",
           "tags": ["作物", "蓝莓", "瘦弱果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1308,7 +1308,7 @@
           "key": "exotic",
           "name": "奇异蓝莓",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-88f1271bd83b",
           "description": "从蓝莓株采摘下来的蓝莓， 形色奇异，粉嫩清甜，如一缕清新的春风。",
           "tags": ["作物", "蓝莓", "异形果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1316,7 +1316,7 @@
           "key": "bountiful",
           "name": "丰硕蓝莓",
           "quality": "purple",
-          "icon": null,
+          "icon": "media-b20e0be4e002",
           "description": "从蓝莓株上采摘下来的蓝莓， 鼓鼓囊囊，马上要从枝头滚落。",
           "tags": ["作物", "蓝莓", "巨大果实", "屏蔽自动装备", "手持食物"]
         },
@@ -1324,7 +1324,7 @@
           "key": "dream-king",
           "name": "梦幻果王蓝莓",
           "quality": "gold",
-          "icon": null,
+          "icon": "media-37b63ac9d18e",
           "description": "人人梦寐以求的果王！ 酸酸甜甜，把整个春天，都抱进了怀里。",
           "tags": ["作物", "蓝莓", "奇特果实", "屏蔽自动装备", "手持食物"]
         }
@@ -1353,7 +1353,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1376,7 +1376,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-62ab34821989",
       "description": "「香菇」是蘑菇类条目，收录于植物图鉴的「采摘材料」分类。 配置将其列为蘑菇食材；具体可用配方以配方要求为准。",
       "acquisition": "采集",
       "tags": ["采摘材料", "蘑菇", "采集蘑菇"],
@@ -1389,7 +1389,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1412,7 +1412,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a2520b3e4df9",
       "description": "「金针菇」是蘑菇类条目，收录于植物图鉴的「采摘材料」分类。 配置将其列为蘑菇食材；具体可用配方以配方要求为准。",
       "acquisition": "采集",
       "tags": ["采摘材料", "蘑菇", "采集蘑菇"],
@@ -1425,7 +1425,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1448,7 +1448,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-1a217d235fa3",
       "description": "「平菇」是蘑菇类条目，收录于植物图鉴的「采摘材料」分类。 配置将其列为蘑菇食材；具体可用配方以配方要求为准。",
       "acquisition": "采集",
       "tags": ["采摘材料", "蘑菇", "采集蘑菇"],
@@ -1461,7 +1461,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1484,7 +1484,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c2ece9e73337",
       "description": "成熟的银杏树， 会跟随季节变化而变色。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -1497,7 +1497,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1520,7 +1520,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-f0252d04fc31",
       "description": "成熟的杉树， 耐寒能力很强。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "禾夏", "树木成株"],
@@ -1533,7 +1533,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1556,7 +1556,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-29d5feae4328",
       "description": "成熟的苹果树， 会结出成熟的苹果。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -1569,7 +1569,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1592,7 +1592,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-e7e37ef940b7",
       "description": "从白百合株上采摘下来的白百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "禾夏"],
@@ -1605,7 +1605,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1628,7 +1628,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-66cfa5d4d3db",
       "description": "从黄百合株上采摘下来的黄百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "禾夏"],
@@ -1641,7 +1641,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1664,7 +1664,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-59be773850e3",
       "description": "从白雏菊株上采摘下来的白雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "禾夏"],
@@ -1677,7 +1677,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1700,7 +1700,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-78a63fd99f24",
       "description": "从粉月季株上采摘下来的粉月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "禾夏"],
@@ -1713,7 +1713,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1736,7 +1736,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-1003c5f49391",
       "description": "从黄雏菊株上采摘下来的黄雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "禾夏"],
@@ -1749,7 +1749,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1772,7 +1772,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-4f9eff75dc81",
       "description": "从蓝月季株上采摘下来的蓝月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "蓝色", "演出道具", "禾夏"],
@@ -1785,7 +1785,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1808,7 +1808,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c0c120e8a7a9",
       "description": "从黄小丽花株上采摘下来的黄小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "星屿特产"],
@@ -1821,7 +1821,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1844,7 +1844,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a6d925870b50",
       "description": "从橙小丽花株上采摘下来的橙小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "星屿特产"],
@@ -1857,7 +1857,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1880,7 +1880,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-81b0167cfc7d",
       "description": "从紫罗兰株上采摘下来的紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "星屿特产"],
@@ -1893,7 +1893,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1916,7 +1916,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-01c52bb72ec9",
       "description": "从粉紫罗兰株上采摘下来的粉紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "星屿特产"],
@@ -1929,7 +1929,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1952,7 +1952,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-6a1efe9bb857",
       "description": "从白风铃草株上采摘下来的白风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "星屿特产"],
@@ -1965,7 +1965,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -1988,7 +1988,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-2021172e1c51",
       "description": "从青风铃草株上采摘下来的青风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "星屿特产"],
@@ -2001,7 +2001,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2024,7 +2024,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-345a66fb83ce",
       "description": "完全长大了的灌木丛。 看起来是普通的灌木丛，长大了也是。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "禾夏", "灌木成株"],
@@ -2037,7 +2037,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2060,7 +2060,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-16c61ef07a67",
       "description": "成熟的栀子花丛。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "星屿特产", "灌木成株"],
@@ -2073,7 +2073,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2109,7 +2109,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2132,7 +2132,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a841b10a7921",
       "description": "成熟的杜鹃花丛。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "星屿特产", "灌木成株"],
@@ -2145,7 +2145,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2168,7 +2168,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-d3cf3484accc",
       "description": "成熟的李树， 会结出成熟的李子。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "禾夏", "树木成株"],
@@ -2181,7 +2181,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2204,7 +2204,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-9394e0c350e1",
       "description": "从青百合株上采摘下来的青百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "禾夏"],
@@ -2217,7 +2217,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2240,7 +2240,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-b8906649a584",
       "description": "从青雏菊株上采摘下来的青雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "禾夏"],
@@ -2253,7 +2253,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2276,7 +2276,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-f64d37428675",
       "description": "从青月季株上采摘下来的青月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "禾夏"],
@@ -2289,7 +2289,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2312,7 +2312,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-eb8d5b4dfcf8",
       "description": "成熟的桃花树，禾夏星系的特产， 桃花开时，星球中也下起了粉色的雨。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "禾夏", "树木成株"],
@@ -2325,7 +2325,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2348,7 +2348,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-578c5a33cebf",
       "description": "成熟的火焰树，塔法星系的特产， 火焰树盛放，星球就点燃了火热的焰火。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "塔法", "树木成株"],
@@ -2361,7 +2361,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2384,7 +2384,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-94eaf3650e70",
       "description": "成熟的猴面包树， 猴面包树既是房屋，也提供水源和食物。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "塔法", "树木成株"],
@@ -2397,7 +2397,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2420,7 +2420,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-5b0ea072262f",
       "description": "成熟的龙血树， 龙血树的树盖，就像一把大伞。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -2433,7 +2433,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2456,7 +2456,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-11571dcadd95",
       "description": "成熟的芒果树， 会结出成熟的芒果。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "塔法", "树木成株"],
@@ -2469,7 +2469,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2492,7 +2492,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-ae8fe877b310",
       "description": "成熟的牛油果树， 会结出成熟的牛油果。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -2505,7 +2505,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2528,7 +2528,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-4b51d1ccf34e",
       "description": "成熟的仙人掌， 储存了大量水分。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -2541,7 +2541,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2564,7 +2564,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-654e47d6fcf9",
       "description": "「迎客松」是树类条目，收录于植物图鉴的「环境植物」分类。 区域标签：星屿特产。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "树", "星屿特产", "树木成株"],
@@ -2577,7 +2577,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2600,7 +2600,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-85b80ec4dd2d",
       "description": "完全长大了的龙舌兰丛。 龙舌兰喜欢在干燥的沙土中生长。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "塔法", "灌木成株"],
@@ -2613,7 +2613,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2636,7 +2636,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-3ab1561f4985",
       "description": "「沙漠玫瑰丛」是灌木类条目，收录于植物图鉴的「环境植物」分类。 区域标签：星屿特产。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "星屿特产", "灌木成株"],
@@ -2649,7 +2649,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2672,7 +2672,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-26e6bd3b20aa",
       "description": "「鹤望兰丛」是灌木类条目，收录于植物图鉴的「环境植物」分类。 区域标签：星屿特产。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "星屿特产", "灌木成株"],
@@ -2685,7 +2685,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2708,7 +2708,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-fd6706ebc5b7",
       "description": "「南天竹丛」是灌木类条目，收录于植物图鉴的「环境植物」分类。 区域标签：星屿特产。",
       "acquisition": "挖掘土包 种植",
       "tags": ["环境植物", "灌木", "星屿特产", "灌木成株"],
@@ -2721,7 +2721,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2744,7 +2744,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-2826715ea88d",
       "description": "「红向日葵」是花类条目，收录于植物图鉴的「花」分类。 花色标签为红色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具", "塔法"],
@@ -2757,7 +2757,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2780,7 +2780,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-fe3ea87819d9",
       "description": "「黄向日葵」是花类条目，收录于植物图鉴的「花」分类。 花色标签为黄色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "塔法"],
@@ -2793,7 +2793,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2816,7 +2816,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-1338f52fba2c",
       "description": "「绿向日葵」是花类条目，收录于植物图鉴的「花」分类。 花色标签为绿色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "绿色", "演出道具", "塔法"],
@@ -2829,7 +2829,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2852,7 +2852,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-e621a3752344",
       "description": "「紫帝王花」是花类条目，收录于植物图鉴的「花」分类。 花色标签为紫色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "塔法"],
@@ -2865,7 +2865,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2888,7 +2888,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-afafb700f292",
       "description": "「白帝王花」是花类条目，收录于植物图鉴的「花」分类。 花色标签为白色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "塔法"],
@@ -2901,7 +2901,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2924,7 +2924,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-e807745abb25",
       "description": "「红帝王花」是花类条目，收录于植物图鉴的「花」分类。 花色标签为红色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具", "塔法"],
@@ -2937,7 +2937,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2960,7 +2960,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-88fc660be102",
       "description": "「橘朱顶红」是花类条目，收录于植物图鉴的「花」分类。 花色标签为橙色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "塔法"],
@@ -2973,7 +2973,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -2996,7 +2996,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-bd7199df1408",
       "description": "「红朱顶红」是花类条目，收录于植物图鉴的「花」分类。 花色标签为红色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具", "塔法"],
@@ -3009,7 +3009,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3032,7 +3032,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-abe558781f7f",
       "description": "「白朱顶红」是花类条目，收录于植物图鉴的「花」分类。 花色标签为白色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "塔法"],
@@ -3045,7 +3045,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3068,7 +3068,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-d9a807930f0a",
       "description": "「橙美人蕉」是花类条目，收录于植物图鉴的「花」分类。 花色标签为橙色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "塔法"],
@@ -3081,7 +3081,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3104,7 +3104,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-f983de508290",
       "description": "「黄美人蕉」是花类条目，收录于植物图鉴的「花」分类。 花色标签为黄色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "塔法"],
@@ -3117,7 +3117,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3140,7 +3140,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-8698e99d853c",
       "description": "「红美人蕉」是花类条目，收录于植物图鉴的「花」分类。 花色标签为红色。 区域标签：塔法。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具", "塔法"],
@@ -3153,7 +3153,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3176,7 +3176,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-423810129faf",
       "description": "「白大花马齿苋」是花类条目，收录于植物图鉴的「花」分类。 花色标签为白色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "星屿特产"],
@@ -3189,7 +3189,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3212,7 +3212,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-e418f68f979e",
       "description": "「紫大花马齿苋」是花类条目，收录于植物图鉴的「花」分类。 花色标签为紫色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "星屿特产"],
@@ -3225,7 +3225,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3248,7 +3248,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-9266b8175734",
       "description": "「黄大花马齿苋」是花类条目，收录于植物图鉴的「花」分类。 花色标签为黄色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "星屿特产"],
@@ -3261,7 +3261,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3284,7 +3284,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-f1e614075f08",
       "description": "「蓝百子莲」是花类条目，收录于植物图鉴的「花」分类。 花色标签为蓝色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "蓝色", "演出道具", "星屿特产"],
@@ -3297,7 +3297,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3320,7 +3320,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-73acf4f8a3ac",
       "description": "「紫百子莲」是花类条目，收录于植物图鉴的「花」分类。 花色标签为紫色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "星屿特产"],
@@ -3333,7 +3333,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3356,7 +3356,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-5d14d0234b21",
       "description": "「白百子莲」是花类条目，收录于植物图鉴的「花」分类。 花色标签为白色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "星屿特产"],
@@ -3369,7 +3369,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3392,7 +3392,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-b90342170ea4",
       "description": "「青小丽花」是花类条目，收录于植物图鉴的「花」分类。 花色标签为青色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "星屿特产"],
@@ -3405,7 +3405,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3428,7 +3428,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-6b83088391b8",
       "description": "「青紫罗兰」是花类条目，收录于植物图鉴的「花」分类。 花色标签为青色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "青色", "演出道具", "星屿特产"],
@@ -3441,7 +3441,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3464,7 +3464,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-9b4de8662f1b",
       "description": "「黄风铃草」是花类条目，收录于植物图鉴的「花」分类。 花色标签为黄色。 区域标签：星屿特产。 配置将其列为鲜花食材；具体可用配方以配方要求为准。 同时带有创想制作素材标签。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "星屿特产"],
@@ -3477,7 +3477,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3500,7 +3500,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-fb8a1faec5d8",
       "description": "从橙冰凌花株上采摘下来的橙冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "星屿特产"],
@@ -3513,7 +3513,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3536,7 +3536,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-0a6331e94095",
       "description": "从红冰凌花株上采摘下来的红冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具", "星屿特产"],
@@ -3549,7 +3549,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3572,7 +3572,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-7f66cf9eae30",
       "description": "从白冰凌花株上采摘下来的白冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具", "星屿特产"],
@@ -3585,7 +3585,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3608,7 +3608,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-092fbf795b36",
       "description": "从白矮牵牛株上采摘下来的白矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "白色", "演出道具"],
@@ -3621,7 +3621,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3644,7 +3644,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-74adf10889fc",
       "description": "从红矮牵牛株上采摘下来的红矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "红色", "演出道具"],
@@ -3657,7 +3657,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3680,7 +3680,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-9c8ea28b392a",
       "description": "从紫矮牵牛株上采摘下来的紫矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集",
       "tags": ["花", "Diy素材", "紫色", "演出道具"],
@@ -3693,7 +3693,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3716,7 +3716,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a2d75284fa1c",
       "description": "从灿黄百合株上采摘下来的灿黄百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "禾夏"],
@@ -3729,7 +3729,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3752,7 +3752,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a120f3ae5760",
       "description": "从紫霞百合株上采摘下来的紫霞百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "杂交花", "禾夏"],
@@ -3765,7 +3765,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3788,7 +3788,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-2e4e7c89e3a3",
       "description": "从黑绒百合株上采摘下来的黑绒百合， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "黑色", "演出道具", "杂交花", "禾夏"],
@@ -3801,7 +3801,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3824,7 +3824,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-7c9ceb40399f",
       "description": "从香槟雏菊株上采摘下来的香槟雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "禾夏"],
@@ -3837,7 +3837,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3860,7 +3860,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-d6088c8e61e5",
       "description": "从青夏雏菊株上采摘下来的青夏雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "绿色", "演出道具", "杂交花", "禾夏"],
@@ -3873,7 +3873,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3896,7 +3896,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-accd312b9252",
       "description": "从堇紫雏菊株上采摘下来的堇紫雏菊， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "蓝色", "紫色", "演出道具", "杂交花", "禾夏"],
@@ -3909,7 +3909,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3932,7 +3932,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-cf756019d536",
       "description": "从紫霞月季株上采摘下来的紫霞月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "杂交花", "禾夏"],
@@ -3945,7 +3945,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -3968,7 +3968,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c135acdf70d5",
       "description": "从奶黄月季株上采摘下来的奶黄月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "禾夏"],
@@ -3981,7 +3981,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4004,7 +4004,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-4e7faea94bd0",
       "description": "从黑绒月季株上采摘下来的黑绒月季， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "黑色", "演出道具", "杂交花", "禾夏"],
@@ -4017,7 +4017,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4040,7 +4040,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-10aa08392ac0",
       "description": "从淡粉小丽花株上采摘下来的淡粉小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -4053,7 +4053,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4076,7 +4076,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-8c8ec75a9eb2",
       "description": "从奶黄小丽花株上采摘下来的奶黄小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "星屿特产"],
@@ -4089,7 +4089,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4112,7 +4112,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-d468091d92dc",
       "description": "从嫣紫小丽花株上采摘下来的嫣紫小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "紫色", "演出道具", "杂交花", "星屿特产"],
@@ -4125,7 +4125,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4148,7 +4148,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-1bdc47918a80",
       "description": "从奶桃小丽花株上采摘下来的奶桃小丽花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -4161,7 +4161,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4184,7 +4184,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-57a38d327405",
       "description": "从浅粉风铃草株上采摘下来的浅粉风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -4197,7 +4197,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4220,7 +4220,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-79a8622edce3",
       "description": "从淡蓝风铃草株上采摘下来的淡蓝风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "蓝色", "演出道具", "杂交花", "星屿特产"],
@@ -4233,7 +4233,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4256,7 +4256,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-2dc95038566d",
       "description": "从绯粉风铃草株上采摘下来的绯粉风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -4269,7 +4269,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4292,7 +4292,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-b564fb6e73f9",
       "description": "从星漫风铃草株上采摘下来的星漫风铃草， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "紫色", "演出道具", "杂交花", "星屿特产"],
@@ -4305,7 +4305,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4328,7 +4328,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-90492219c7df",
       "description": "从嫣红紫罗兰株上采摘下来的嫣红紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "演出道具", "杂交花", "星屿特产"],
@@ -4341,7 +4341,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4364,7 +4364,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-636a245288f1",
       "description": "从鹅黄紫罗兰株上采摘下来的鹅黄紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "星屿特产"],
@@ -4377,7 +4377,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4400,7 +4400,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c149cbef254f",
       "description": "从嫣夜紫罗兰株上采摘下来的嫣夜紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "蓝色", "紫色", "演出道具", "杂交花", "星屿特产"],
@@ -4413,7 +4413,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4436,7 +4436,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a67dacefcc32",
       "description": "从黑绒紫罗兰株上采摘下来的黑绒紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "黑色", "演出道具", "杂交花", "星屿特产"],
@@ -4449,7 +4449,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4472,7 +4472,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-57e05eb48eb6",
       "description": "从星什紫罗兰株上采摘下来的星什紫罗兰， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "紫色", "演出道具", "杂交花", "星屿特产"],
@@ -4485,7 +4485,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4508,7 +4508,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c901e69fe9a7",
       "description": "从炽橙向日葵株上采摘下来的炽橙向日葵， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "杂交花", "塔法"],
@@ -4521,7 +4521,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4544,7 +4544,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-2eee83b2db90",
       "description": "从奶黄向日葵株上采摘下来的奶黄向日葵， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "塔法"],
@@ -4557,7 +4557,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4580,7 +4580,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-fd33219f8f9f",
       "description": "从淡粉向日葵株上采摘下来的淡粉向日葵， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "塔法"],
@@ -4593,7 +4593,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4616,7 +4616,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-334de1263d3a",
       "description": "从奶桃帝王花株上采摘下来的奶桃帝王花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "塔法"],
@@ -4629,7 +4629,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4652,7 +4652,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-86eb53bacb20",
       "description": "从瑰茶帝王花株上采摘下来的瑰茶帝王花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "演出道具", "杂交花", "塔法"],
@@ -4665,7 +4665,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4688,7 +4688,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-67199b36f3aa",
       "description": "从炽霞帝王花株上采摘下来的炽霞帝王花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "红色", "演出道具", "杂交花", "塔法"],
@@ -4701,7 +4701,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4724,7 +4724,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a9cd67c241a6",
       "description": "从雀黄朱顶红株上采摘下来的雀黄朱顶红， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "塔法"],
@@ -4737,7 +4737,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4760,7 +4760,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-3458667ca911",
       "description": "从奶桃朱顶红株上采摘下来的奶桃朱顶红， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "塔法"],
@@ -4773,7 +4773,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4796,7 +4796,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-74b003098eb0",
       "description": "从青夏朱顶红株上采摘下来的青夏朱顶红， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "绿色", "演出道具", "杂交花", "塔法"],
@@ -4809,7 +4809,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4832,7 +4832,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-4e9c10b3c6d1",
       "description": "从蓝白百子莲株上采摘下来的蓝白百子莲， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "蓝色", "演出道具", "杂交花", "星屿特产"],
@@ -4845,7 +4845,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4868,7 +4868,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c49a6713b1f1",
       "description": "从奶桃百子莲株上采摘下来的奶桃百子莲， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -4881,7 +4881,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4904,7 +4904,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-b74e3b3fff4e",
       "description": "从摇蓝百子莲株上采摘下来的摇蓝百子莲， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "蓝色", "演出道具", "杂交花", "星屿特产"],
@@ -4917,7 +4917,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4940,7 +4940,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-9c2f34de6d4d",
       "description": "从黑绒百子莲株上采摘下来的黑绒百子莲， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "紫色", "黑色", "演出道具", "杂交花", "星屿特产"],
@@ -4953,7 +4953,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -4976,7 +4976,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-df43ec63b5f0",
       "description": "从炽金美人蕉株上采摘下来的炽金美人蕉， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "星屿特产"],
@@ -4989,7 +4989,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5012,7 +5012,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-7692d4250a6b",
       "description": "从奶桃美人蕉株上采摘下来的奶桃美人蕉， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -5025,7 +5025,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5048,7 +5048,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c8cbb40f5aea",
       "description": "从玉金美人蕉株上采摘下来的玉金美人蕉， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "黄色", "演出道具", "杂交花", "星屿特产"],
@@ -5061,7 +5061,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5084,7 +5084,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-3a3d686d50eb",
       "description": "从香槟美人蕉株上采摘下来的香槟美人蕉， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -5097,7 +5097,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5120,7 +5120,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-79d62acab3a0",
       "description": "从嫣红大花马齿苋株上采摘下来的嫣红大花马齿苋， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "红色", "演出道具", "杂交花", "星屿特产"],
@@ -5133,7 +5133,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5156,7 +5156,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-e9f09fba983a",
       "description": "从炽橙大花马齿苋株上采摘下来的炽橙大花马齿苋， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "橙色", "演出道具", "杂交花", "星屿特产"],
@@ -5169,7 +5169,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5192,7 +5192,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-7c987a5d543b",
       "description": "从奶桃大花马齿苋株上采摘下来的奶桃大花马齿苋， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -5205,7 +5205,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5228,7 +5228,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-f4e09817e176",
       "description": "从霞粉大花马齿苋株上采摘下来的霞粉大花马齿苋， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -5241,7 +5241,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5264,7 +5264,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-1f8eb9e8a514",
       "description": "从炽霞大花马齿苋株上采摘下来的炽霞大花马齿苋， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "红色", "演出道具", "杂交花", "星屿特产"],
@@ -5277,7 +5277,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5300,7 +5300,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-faa3106f446e",
       "description": "从奶黄冰凌花株上采摘下来的奶黄冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "黄色", "演出道具", "杂交花", "星屿特产"],
@@ -5313,7 +5313,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5336,7 +5336,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-04966483c53a",
       "description": "从奶桃冰凌花株上采摘下来的奶桃冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花", "星屿特产"],
@@ -5349,7 +5349,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5372,7 +5372,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-a228be5af38d",
       "description": "从浅蓝冰凌花株上采摘下来的浅蓝冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "蓝色", "演出道具", "杂交花", "星屿特产"],
@@ -5385,7 +5385,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5408,7 +5408,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-69bc6d5ad355",
       "description": "从寒霜冰凌花株上采摘下来的寒霜冰凌花， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "蓝色", "演出道具", "杂交花", "星屿特产"],
@@ -5421,7 +5421,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5444,7 +5444,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-953e230a3c87",
       "description": "从浅紫矮牵牛株上采摘下来的浅紫矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "紫色", "演出道具", "杂交花"],
@@ -5457,7 +5457,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5480,7 +5480,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-c41727abf007",
       "description": "从朝颜矮牵牛株上采摘下来的朝颜矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "粉色", "演出道具", "杂交花"],
@@ -5493,7 +5493,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5516,7 +5516,7 @@
       "enName": null,
       "aliases": [],
       "quality": null,
-      "icon": null,
+      "icon": "media-deb47e66cfab",
       "description": "从浅蓝矮牵牛株上采摘下来的浅蓝矮牵牛， 拿在手上能嗅到芬芳，或许可以赠送给他人。",
       "acquisition": "采集 花卉杂交",
       "tags": ["花", "Diy素材", "白色", "蓝色", "演出道具", "杂交花"],
@@ -5529,7 +5529,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%A4%8D%E7%89%A9",
           "revision": "1",
           "updatedAt": "2026-10-10 14:02:32",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5565,7 +5565,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5602,7 +5602,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5639,7 +5639,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5676,7 +5676,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5713,7 +5713,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5750,7 +5750,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5787,7 +5787,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5824,7 +5824,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5861,7 +5861,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5898,7 +5898,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5935,7 +5935,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -5972,7 +5972,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6009,7 +6009,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6046,7 +6046,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6083,7 +6083,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6120,7 +6120,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6157,7 +6157,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6194,7 +6194,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6231,7 +6231,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
@@ -6268,7 +6268,7 @@
           "url": "https://xbgdwiki.com/p/%E6%95%B0%E6%8D%AE%EF%BC%9A%E6%9D%82%E7%89%A9",
           "revision": "9",
           "updatedAt": "2026-12-05 05:06:38",
-          "retrievedAt": "2026-12-05T09:08:29.912Z"
+          "retrievedAt": "2026-12-05T16:02:01.213Z"
         }
       ],
       "externalRefs": {
